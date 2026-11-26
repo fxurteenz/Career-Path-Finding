@@ -188,7 +188,7 @@
                 <p class="text-xs text-muted mb-4">เข้าถึงฟังก์ชันจัดการหลักได้ทันที</p>
 
                 <div class="space-y-2">
-                    <a href="#" class="flex items-center justify-between p-3 rounded-xl border border-border bg-canvas/40 hover:bg-canvas hover:border-primary/40 transition-colors group">
+                    <a href="{{ route('admin.users.import') }}" class="flex items-center justify-between p-3 rounded-xl border border-border bg-canvas/40 hover:bg-canvas hover:border-primary/40 transition-colors group">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-primary-light text-primary flex items-center justify-center font-bold text-xs">
                                 F01
