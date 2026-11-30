@@ -77,9 +77,13 @@ class UserImportService
      */
     public function validateStudentRows(array $rows): array
     {
-        // ดึงอีเมลและรหัสนักศึกษาที่มีอยู่แล้วในระบบมาเช็คในหน่วยความจำ
+        // ดึงอีเมล รหัสนักศึกษา และรายชื่ออาจารย์ที่ปรึกษาที่มีอยู่แล้วในระบบมาเช็คในหน่วยความจำ
         $existingEmails = User::pluck('email')->map(fn ($e) => strtolower($e))->flip()->toArray();
         $existingCodes = StudentProfile::whereNotNull('student_code')->pluck('student_code')->flip()->toArray();
+        $advisorIdsByEmail = User::whereIn('role', ['faculty', 'dept_head'])
+            ->pluck('id', 'email')
+            ->mapWithKeys(fn ($id, $email) => [strtolower($email) => $id])
+            ->toArray();
 
         $seenEmailsInFile = [];
         $seenCodesInFile = [];
@@ -96,6 +100,8 @@ class UserImportService
             $email = strtolower($row['email'] ?? '');
             $programName = $row['program_name'] ?? 'เทคโนโลยีสารสนเทศ';
             $yearLevel = (int) ($row['year_level'] ?? 1);
+            $advisorEmail = strtolower(trim($row['advisor_email'] ?? ''));
+            $advisorId = null;
 
             // ตรวจสอบฟิลด์จำเป็น
             if ($studentCode === '') {
@@ -111,6 +117,17 @@ class UserImportService
                 $errors[] = 'กรุณาระบุอีเมล';
             } elseif (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errors[] = 'รูปแบบอีเมลไม่ถูกต้อง';
+            }
+
+            // ตรวจสอบอีเมลอาจารย์ที่ปรึกษา (ถ้ามีการระบุ)
+            if ($advisorEmail !== '') {
+                if (! filter_var($advisorEmail, FILTER_VALIDATE_EMAIL)) {
+                    $errors[] = 'รูปแบบอีเมลอาจารย์ที่ปรึกษาไม่ถูกต้อง';
+                } elseif (! isset($advisorIdsByEmail[$advisorEmail])) {
+                    $errors[] = 'ไม่พบอาจารย์ที่ปรึกษาจากอีเมลที่ระบุในระบบ';
+                } else {
+                    $advisorId = $advisorIdsByEmail[$advisorEmail];
+                }
             }
 
             // ตรวจสอบความซ้ำในไฟล์เดียวกัน
@@ -156,6 +173,8 @@ class UserImportService
                 'email' => $email,
                 'program_name' => $programName !== '' ? $programName : 'เทคโนโลยีสารสนเทศ',
                 'year_level' => $yearLevel > 0 && $yearLevel <= 4 ? $yearLevel : 1,
+                'advisor_email' => $advisorEmail,
+                'advisor_id' => $advisorId,
                 'status' => $status,
                 'errors' => $errors,
                 'is_valid' => $isValid,
@@ -284,9 +303,19 @@ class UserImportService
                     'email_verified_at' => now(),
                 ]);
 
+                $advisorId = null;
+                if (! empty($row['advisor_id'])) {
+                    $advisorId = (int) $row['advisor_id'];
+                } elseif (! empty($row['advisor_email'])) {
+                    $advisorId = User::where('email', strtolower(trim((string) $row['advisor_email'])))
+                        ->whereIn('role', ['faculty', 'dept_head'])
+                        ->value('id');
+                }
+
                 // สร้าง StudentProfile
                 StudentProfile::create([
                     'user_id' => $user->id,
+                    'advisor_id' => $advisorId,
                     'student_code' => $studentCode,
                     'first_name' => $row['first_name'],
                     'last_name' => $row['last_name'],
@@ -357,9 +386,9 @@ class UserImportService
     public function generateStudentTemplateCsv(): string
     {
         $bom = "\xEF\xBB\xBF";
-        $header = "student_code,first_name,last_name,email,program_name,year_level\n";
-        $sample1 = "66070002,กิตติศักดิ์,รักการเรียน,kittisak.r@mail.kmutt.ac.th,เทคโนโลยีสารสนเทศ,2\n";
-        $sample2 = "66070003,นภัสสร,เจริญสุข,napatsorn.c@mail.kmutt.ac.th,เทคโนโลยีสารสนเทศ,1\n";
+        $header = "student_code,first_name,last_name,email,program_name,year_level,advisor_email\n";
+        $sample1 = "66070002,กิตติศักดิ์,รักการเรียน,kittisak.r@mail.kmutt.ac.th,เทคโนโลยีสารสนเทศ,2,faculty.sompong@mail.kmutt.ac.th\n";
+        $sample2 = "66070003,นภัสสร,เจริญสุข,napatsorn.c@mail.kmutt.ac.th,เทคโนโลยีสารสนเทศ,1,faculty.sompong@mail.kmutt.ac.th\n";
 
         return $bom.$header.$sample1.$sample2;
     }

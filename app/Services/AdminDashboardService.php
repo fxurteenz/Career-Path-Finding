@@ -17,7 +17,7 @@ use Illuminate\Support\Carbon;
  * บริการรวบรวมข้อมูลสถิติและการทำงานสำหรับแอดมินแดชบอร์ด (Admin Dashboard Service)
  *
  * ทำหน้าที่ประมวลผลตัวชี้วัดเชิงปฏิบัติการ (Operations), การเติบโตและการมีส่วนร่วม (Growth),
- * และความสมบูรณ์ของฐานข้อมูลหลักสูตรและทักษะ SFIA (Catalog Readiness)
+ * และความสมบูรณ์ของฐานข้อมูลหลักสูตรและทักษะ IT ตามกรอบ Bloom's Taxonomy (Catalog Readiness)
  */
 class AdminDashboardService
 {
@@ -112,14 +112,14 @@ class AdminDashboardService
             $alerts[] = [
                 'level' => 'warning',
                 'badge' => 'งานค้างตรวจ',
-                'title' => 'มีผลงานและกิจกรรมรอการตรวจประเมิน SFIA',
+                'title' => 'มีผลงานและกิจกรรมรอการตรวจประเมินทักษะ',
                 'description' => "มีรายการกิจกรรมและหลักฐานจำนวน {$metrics['pending_reviews']} รายการที่ยื่นเข้ามาและรอการพิจารณาจากอาจารย์ผู้สอนหรือหัวหน้าสาขาวิชา",
                 'action_label' => 'ไปที่คิวงานตรวจ',
                 'action_url' => '#',
             ];
         }
 
-        // 2. ตรวจสอบรายวิชาที่ยังไม่ได้จับคู่สมรรถนะ SFIA
+        // 2. ตรวจสอบรายวิชาที่ยังไม่ได้จับคู่สมรรถนะทักษะ IT
         $unmappedCourses = Course::query()
             ->doesntHave('courseSkillMaps')
             ->count();
@@ -128,8 +128,8 @@ class AdminDashboardService
             $alerts[] = [
                 'level' => 'info',
                 'badge' => 'หลักสูตร',
-                'title' => 'พบรายวิชาที่ยังไม่ได้แมปทักษะ SFIA 9',
-                'description' => "มีรายวิชาจำนวน {$unmappedCourses} วิชาในหลักสูตรที่ยังไม่ได้กำหนดทักษะ SFIA เป้าหมาย (ส่งผลต่อการคำนวณ Skill Level อัตโนมัติ)",
+                'title' => 'พบรายวิชาที่ยังไม่ได้แมปทักษะ IT (Bloom)',
+                'description' => "มีรายวิชาจำนวน {$unmappedCourses} วิชาในหลักสูตรที่ยังไม่ได้กำหนดทักษะเป้าหมาย (ส่งผลต่อการคำนวณ Skill Level อัตโนมัติ)",
                 'action_label' => 'จัดการรายวิชา',
                 'action_url' => '#',
             ];

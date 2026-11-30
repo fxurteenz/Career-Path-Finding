@@ -85,6 +85,7 @@
                         @if ($type === 'student')
                             <th class="py-3 px-3">สาขาวิชา</th>
                             <th class="py-3 px-3">ชั้นปี</th>
+                            <th class="py-3 px-3">อาจารย์ที่ปรึกษา</th>
                         @else
                             <th class="py-3 px-3">บทบาท</th>
                         @endif
@@ -109,6 +110,7 @@
                             @if ($type === 'student')
                                 <td class="py-3 px-3 text-muted">{{ $item['program_name'] }}</td>
                                 <td class="py-3 px-3 text-muted">ปี {{ $item['year_level'] }}</td>
+                                <td class="py-3 px-3 font-mono text-muted">{{ $item['advisor_email'] !== '' ? $item['advisor_email'] : '-' }}</td>
                             @else
                                 <td class="py-3 px-3">
                                     <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold {{ $item['role'] === 'dept_head' ? 'bg-neon-lavender text-neon-lavender-text' : 'bg-neon-cyan text-neon-cyan-text' }}">

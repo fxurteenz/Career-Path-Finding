@@ -7,7 +7,7 @@
                 ยินดีต้อนรับ, {{ Auth::user()->name }}
             </h1>
             <p class="text-muted text-sm mt-1">
-                ศูนย์ควบคุมและติดตามงานปฏิบัติการแพลตฟอร์มวัดระดับทักษะและเรซูเม่อิงสมรรถนะ (SFIA 9)
+                ศูนย์ควบคุมและติดตามงานปฏิบัติการแพลตฟอร์มวัดระดับทักษะและเรซูเม่อิงสมรรถนะ (Bloom's Taxonomy)
             </p>
         </div>
 
@@ -75,7 +75,7 @@
                 </div>
                 <div>
                     <span class="font-bold">ระบบทำงานสมบูรณ์ ไม่มีงานค้างตรวจ</span>
-                    <p class="text-emerald-700 text-[11px] mt-0.5">ทุกกิจกรรมได้รับการอนุมัติ และข้อมูลรายวิชามีการจับคู่ทักษะ SFIA ครบถ้วน</p>
+                    <p class="text-emerald-700 text-[11px] mt-0.5">ทุกกิจกรรมได้รับการอนุมัติ และข้อมูลรายวิชามีการจับคู่ทักษะ IT ครบถ้วน</p>
                 </div>
             </div>
             <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-300">
@@ -139,7 +139,7 @@
             </div>
             <p class="text-xs text-muted mt-2 flex items-center gap-1.5">
                 @if ($summaryMetrics['pending_reviews'] > 0)
-                    <span class="text-rose-600 font-medium">รอการตรวจประเมิน SFIA</span>
+                    <span class="text-rose-600 font-medium">รอการตรวจประเมินทักษะ</span>
                 @else
                     <span class="text-emerald-600 font-medium">ไม่มีงานตกค้าง</span>
                 @endif
@@ -199,7 +199,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                     </svg>
-                    <span>ความพร้อมของหลักสูตร & SFIA</span>
+                    <span>ความพร้อมของหลักสูตร & ทักษะ</span>
                 </button>
             </div>
 
@@ -216,7 +216,7 @@
                 <div class="flex items-center justify-between mb-5">
                     <div>
                         <h2 class="text-base font-bold text-foreground">กิจกรรมและหลักฐานล่าสุดในระบบ</h2>
-                        <p class="text-xs text-muted mt-0.5">รายการผลงานที่นักศึกษายื่นเข้ามาเพื่อขอรับรองระดับทักษะ SFIA</p>
+                        <p class="text-xs text-muted mt-0.5">รายการผลงานที่นักศึกษายื่นเข้ามาเพื่อขอรับรองระดับทักษะ Bloom</p>
                     </div>
                     <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-canvas text-muted border border-border">
                         5 รายการล่าสุด
@@ -301,7 +301,7 @@
                                 </div>
                                 <div>
                                     <span class="text-xs font-semibold text-foreground block">จัดการตำแหน่งงาน & ทักษะ</span>
-                                    <span class="text-[10px] text-muted">นิยาม SFIA 9 & Role Catalog</span>
+                                    <span class="text-[10px] text-muted">นิยาม Bloom & Role Catalog</span>
                                 </div>
                             </div>
                             <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-canvas text-muted border border-border">Active ({{ $catalogHealth['total_roles'] }})</span>
@@ -344,7 +344,7 @@
                     <dl class="space-y-2 text-muted">
                         <div class="flex justify-between">
                             <dt>Framework สมรรถนะ:</dt>
-                            <dd class="font-medium text-foreground">SFIA 9 (ระดับ 1–4)</dd>
+                            <dd class="font-medium text-foreground">Bloom's Taxonomy (ระดับ 1–4)</dd>
                         </div>
                         <div class="flex justify-between">
                             <dt>Tech Stack:</dt>
@@ -502,7 +502,7 @@
             </div>
         </div>
 
-        {{-- LENS 3: ความพร้อมของหลักสูตรและ SFIA (Catalog & SFIA Health) --}}
+        {{-- LENS 3: ความพร้อมของหลักสูตรและทักษะ Bloom (Catalog & Skill Health) --}}
         <div x-show="activeTab === 'catalog'" x-cloak class="space-y-6">
 
             {{-- 3 KPI Cards for Catalog Readiness --}}
@@ -519,7 +519,7 @@
                 </div>
 
                 <div class="bg-surface rounded-2xl border border-border p-5 shadow-soft-sm">
-                    <span class="text-xs font-semibold text-muted">นิยามสมรรถนะ SFIA 9</span>
+                    <span class="text-xs font-semibold text-muted">นิยามสมรรถนะ IT (Bloom)</span>
                     <div class="text-3xl font-extrabold text-foreground mt-2 tabular-nums">
                         {{ number_format($catalogHealth['total_skills']) }}
                     </div>

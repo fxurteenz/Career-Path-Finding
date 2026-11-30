@@ -29,7 +29,7 @@
         }">
 
         {{-- -------------------------------------------------------------
-         * คอลัมน์ซ้าย (Col 5 / 12): Showcase ค่านิยมและเหรียญตรา SFIA 9
+         * คอลัมน์ซ้าย (Col 5 / 12): Showcase ค่านิยมและเหรียญตรา Bloom's Taxonomy
          * ----------------------------------------------------------- --}}
         <div class="lg:col-span-5 bg-sidebar text-sidebar-text p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-sidebar-border">
             <div>
@@ -43,14 +43,14 @@
                     </a>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/20 text-neon-lavender border border-primary/30">
                         <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-                        SFIA 9 Standard
+                        Bloom's Taxonomy
                     </span>
                 </div>
 
                 {{-- หัวข้อหลักและข้อความอธิบายคุณค่า --}}
                 <div class="space-y-2">
                     <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
-                        ยกระดับทักษะไอทีสู่อาชีพในฝัน ด้วยมาตรฐานสากล SFIA 9
+                        ยกระดับทักษะไอทีสู่อาชีพในฝัน ด้วยกรอบวัดระดับ Bloom's Taxonomy
                     </h1>
                     <p class="text-sidebar-muted text-xs sm:text-sm leading-relaxed">
                         วัดระดับสมรรถนะทักษะ (Skill Measurement) ผ่านผลการเรียนและหลักฐานจริง พร้อมจับคู่ 5 ตำแหน่งงานไอทีเป้าหมาย
@@ -60,27 +60,27 @@
                 {{-- Bento Mini Showcase: เหรียญตราทักษะและบทบาทเป้าหมาย --}}
                 <div class="mt-6 p-4 rounded-xl bg-sidebar-surface border border-sidebar-border space-y-3">
                     <div class="flex items-center justify-between text-xs text-sidebar-muted font-medium">
-                        <span>ระดับสมรรถนะ SFIA (Levels 1–4)</span>
+                        <span>ระดับสมรรถนะ Bloom (Levels 1–4)</span>
                         <span class="text-neon-cyan">ระบบสะสมหลักฐาน</span>
                     </div>
 
-                    {{-- 4 SFIA Level Badges Grid --}}
+                    {{-- 4 Bloom Level Badges Grid --}}
                     <div class="grid grid-cols-2 gap-2 text-xs">
                         <div class="p-2 rounded-lg bg-neon-mint/10 border border-neon-mint/20 text-neon-mint flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span class="font-semibold text-xs">Level 1 • Follow</span>
+                            <span class="font-semibold text-xs">Level 1 • Remember</span>
                         </div>
                         <div class="p-2 rounded-lg bg-neon-cyan/10 border border-neon-cyan/20 text-neon-cyan flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                            <span class="font-semibold text-xs">Level 2 • Apply</span>
+                            <span class="font-semibold text-xs">Level 2 • Understand</span>
                         </div>
                         <div class="p-2 rounded-lg bg-neon-lavender/10 border border-neon-lavender/20 text-neon-lavender flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-purple-400"></span>
-                            <span class="font-semibold text-xs">Level 3 • Guide</span>
+                            <span class="font-semibold text-xs">Level 3 • Apply</span>
                         </div>
                         <div class="p-2 rounded-lg bg-neon-amber/10 border border-neon-amber/20 text-neon-amber flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                            <span class="font-semibold text-xs">Level 4 • Enable</span>
+                            <span class="font-semibold text-xs">Level 4 • Analyze</span>
                         </div>
                     </div>
 
@@ -157,7 +157,7 @@
                             <div>
                                 <h3 class="text-sm font-bold text-foreground">บุคคลภายนอก</h3>
                                 <p class="text-xs text-muted mt-0.5 leading-relaxed">
-                                    วัดระดับทักษะ SFIA 9 และสร้างเรซูเม่ยืนยันสมรรถนะ
+                                    วัดระดับทักษะ IT (Bloom) และสร้างเรซูเม่ยืนยันสมรรถนะ
                                 </p>
                             </div>
                         </button>
