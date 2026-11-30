@@ -36,25 +36,25 @@
       },
       "neon-mint": {
         "role": "tertiary",
-        "displayName": "Neon Mint (SFIA Level 1)",
+        "displayName": "Neon Mint (Bloom Level 1 - Remember)",
         "canonical": "#a7f3d0",
         "tonalRamp": ["#022c22", "#064e3b", "#065f46", "#047857", "#10b981", "#34d399", "#6ee7b7", "#a7f3d0"]
       },
       "neon-cyan": {
         "role": "tertiary",
-        "displayName": "Neon Cyan (SFIA Level 2)",
+        "displayName": "Neon Cyan (Bloom Level 2 - Understand)",
         "canonical": "#bae6fd",
         "tonalRamp": ["#082f49", "#0c4a6e", "#075985", "#0369a1", "#0284c7", "#38bdf8", "#7dd3fc", "#bae6fd"]
       },
       "neon-lavender": {
         "role": "tertiary",
-        "displayName": "Neon Lavender (SFIA Level 3)",
+        "displayName": "Neon Lavender (Bloom Level 3 - Apply)",
         "canonical": "#ddd6fe",
         "tonalRamp": ["#2e1065", "#4c1d95", "#5b21b6", "#6d28d9", "#7c3aed", "#a78bfa", "#c4b5fd", "#ddd6fe"]
       },
       "neon-amber": {
         "role": "tertiary",
-        "displayName": "Neon Amber (SFIA Level 4)",
+        "displayName": "Neon Amber (Bloom Level 4 - Analyze)",
         "canonical": "#fde68a",
         "tonalRamp": ["#451a03", "#78350f", "#92400e", "#b45309", "#d97706", "#f59e0b", "#fcd34d", "#fde68a"]
       },
@@ -84,7 +84,7 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Pill badges, SFIA level badges, status tags, and tabular codes."
+        "purpose": "Pill badges, Bloom level badges, status tags, and tabular codes."
       }
     },
     "shadows": [
@@ -162,11 +162,11 @@
       "css": ".ds-input-field { width: 100%; padding: 10px 14px; border-radius: 0.75rem; border: 1px solid #e2e8f0; background: #f8fafc; font-size: 0.875rem; color: #0f172a; font-family: 'Prompt', sans-serif; box-sizing: border-box; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-input-field:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15); background: #ffffff; }"
     },
     {
-      "name": "SFIA Level 3 Badge",
+      "name": "Bloom Level 3 Badge",
       "kind": "chip",
-      "refersTo": "badge-sfia-level-3",
-      "description": "Neon Lavender achievement pill for SFIA Level 3 Guide.",
-      "html": "<span class=\"ds-badge-level-3\">Level 3 • Guide</span>",
+      "refersTo": "badge-bloom-level-3",
+      "description": "Neon Lavender achievement pill for Bloom Level 3 Apply.",
+      "html": "<span class=\"ds-badge-level-3\">Level 3 • Apply</span>",
       "css": ".ds-badge-level-3 { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; background: #ddd6fe; color: #5b21b6; font-size: 0.75rem; font-weight: 600; font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif; }"
     },
     {
@@ -188,7 +188,7 @@
   ],
   "narrative": {
     "northStar": "The Competency Arcade",
-    "overview": "Career-Path-Finding is designed as a Modern EdTech LMS with a Gamified Bento Grid architecture. The system transforms academic curriculum performance and verified co-curricular achievements into an engaging, visual leveling progression based on the international SFIA 9 framework (Levels 1–4). Rather than treating skill measurement as bureaucratic compliance, the interface treats competency acquisition like leveling up an RPG character—rewarding progress with luminous pastel level badges, radial progress meters, and dynamic career-match milestones.\n\nThe visual atmosphere balances playful gamification with institutional rigor through a dual-surface model: a deep, quiet command sidebar (Dark Zinc #18181B) frames an expansive, glare-free light canvas (#F8FAFC). Complex data structures—multi-term grade trends, 2-track prerequisite roadmaps, and verification queues—are partitioned into bite-sized, high-contrast Bento modules that can be scanned in seconds.",
+    "overview": "Career-Path-Finding is designed as a Modern EdTech LMS with a Gamified Bento Grid architecture. The system transforms academic curriculum performance and verified co-curricular achievements into an engaging, visual leveling progression based on the Custom IT Competency Catalog rated by Bloom's Taxonomy (Levels 1–4: Remember, Understand, Apply, Analyze). Rather than treating skill measurement as bureaucratic compliance, the interface treats competency acquisition like leveling up an RPG character—rewarding progress with luminous pastel level badges, radial progress meters, and dynamic career-match milestones.\n\nThe visual atmosphere balances playful gamification with institutional rigor through a dual-surface model: a deep, quiet command sidebar (Dark Zinc #18181B) frames an expansive, glare-free light canvas (#F8FAFC). Complex data structures—multi-term grade trends, 2-track prerequisite roadmaps, and verification queues—are partitioned into bite-sized, high-contrast Bento modules that can be scanned in seconds.",
     "keyCharacteristics": [
       "Bento Box Grid Structure: Modular, proportional containers organizing complex skill metrics into intuitive, digestible visual blocks.",
       "Deep Frame + Luminous Canvas: A disciplined Dark Zinc sidebar paired with a high-contrast, clean white/slate workspace.",
@@ -198,7 +198,7 @@
     "rules": [
       {
         "name": "The Rarity of Glow Rule",
-        "body": "Neon pastel accents are strictly reserved for earned SFIA level badges, radar vertices, and alert flags; the canvas stays calm and clean (#F8FAFC / #FFFFFF) so achievements pop with genuine prestige.",
+        "body": "Neon pastel accents are strictly reserved for earned Bloom level badges, radar vertices, and alert flags; the canvas stays calm and clean (#F8FAFC / #FFFFFF) so achievements pop with genuine prestige.",
         "section": "colors"
       },
       {
@@ -213,7 +213,7 @@
       },
       {
         "name": "The Metric Precision Rule",
-        "body": "Numbers, SFIA skill codes (e.g., PROG, SWDN, DBDS), and percentage indicators strictly render in geometric Plus Jakarta Sans with tabular figures.",
+        "body": "Numbers, IT skill codes (e.g., IT-PROG, IT-DESN, IT-DBDS), and percentage indicators strictly render in geometric Plus Jakarta Sans with tabular figures.",
         "section": "typography"
       },
       {
@@ -229,10 +229,10 @@
     ],
     "dos": [
       "Do wrap all interactive call-to-action buttons in full pill capsules (rounded-full).",
-      "Do reserve neon pastel badge colors strictly for earned SFIA levels and skill alerts.",
+      "Do reserve neon pastel badge colors strictly for earned Bloom levels and skill alerts.",
       "Do maintain a minimum contrast ratio of 4.5:1 for all text against backgrounds (WCAG 2.1 AA).",
       "Do structure dashboards into modular Bento Grid layouts with consistent 20px (rounded-2xl) corners.",
-      "Do pair Prompt for Thai prose with Plus Jakarta Sans for numeric values and SFIA codes.",
+      "Do pair Prompt for Thai prose with Plus Jakarta Sans for numeric values and IT skill codes.",
       "Do indicate missing must-have competencies with the designated Neon Rose alert flag."
     ],
     "donts": [

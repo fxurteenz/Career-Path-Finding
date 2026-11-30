@@ -1,6 +1,6 @@
 ---
 name: Career-Path-Finding
-description: ระบบค้นหาและพัฒนาเส้นทางอาชีพตามกรอบสมรรถนะ SFIA
+description: ระบบค้นหาและพัฒนาเส้นทางอาชีพตามกรอบสมรรถนะ Bloom's Taxonomy
 colors:
   primary: "#7c3aed"
   primary-hover: "#6d28d9"
@@ -103,7 +103,7 @@ components:
 
 **Creative North Star: "The Competency Arcade"**
 
-Career-Path-Finding is designed as a Modern EdTech LMS with a Gamified Bento Grid architecture. The system transforms academic curriculum performance and verified co-curricular achievements into an engaging, visual leveling progression based on the international SFIA 9 framework (Levels 1–4). Rather than treating skill measurement as bureaucratic compliance, the interface treats competency acquisition like leveling up an RPG character—rewarding progress with luminous pastel level badges, radial progress meters, and dynamic career-match milestones.
+Career-Path-Finding is designed as a Modern EdTech LMS with a Gamified Bento Grid architecture. The system transforms academic curriculum performance and verified co-curricular achievements into an engaging, visual leveling progression based on the Custom IT Competency Catalog rated by Bloom's Taxonomy (Levels 1–4: Remember, Understand, Apply, Analyze). Rather than treating skill measurement as bureaucratic compliance, the interface treats competency acquisition like leveling up an RPG character—rewarding progress with luminous pastel level badges, radial progress meters, and dynamic career-match milestones.
 
 The visual atmosphere balances playful gamification with institutional rigor through a dual-surface model: a deep, quiet command sidebar (Dark Zinc `#18181B`) frames an expansive, glare-free light canvas (`#F8FAFC`). Complex data structures—multi-term grade trends, 2-track prerequisite roadmaps, and verification queues—are partitioned into bite-sized, high-contrast Bento modules that can be scanned in seconds.
 
@@ -133,10 +133,10 @@ The palette combines the intellectual energy of Electric Violet and the celebrat
 - **Trophy Amber Light** (`#FEF3C7`): Warm pastel background for achievement banners and secondary callouts.
 
 ### Tertiary (Neon Gamification Accents)
-- **Neon Mint (SFIA Level 1 - Follow)** (`#A7F3D0`, Text `#065F46`): Foundational coursework and participation achievements.
-- **Neon Cyan (SFIA Level 2 - Apply)** (`#BAE6FD`, Text `#075985`): Applied coursework and collaborative team project milestones.
-- **Neon Lavender (SFIA Level 3 - Guide)** (`#DDD6FE`, Text `#5B21B6`): Leadership in student projects, verified competitions, and multi-source evidence.
-- **Neon Amber (SFIA Level 4 - Enable)** (`#FDE68A`, Text `#92400E`): Advanced global certifications and research-grade engineering contributions.
+- **Neon Mint (Bloom Level 1 - Remember)** (`#A7F3D0`, Text `#065F46`): Foundational coursework and conceptual recall achievements.
+- **Neon Cyan (Bloom Level 2 - Understand)** (`#BAE6FD`, Text `#075985`): Comprehension coursework and guided implementation milestones.
+- **Neon Lavender (Bloom Level 3 - Apply)** (`#DDD6FE`, Text `#5B21B6`): Practical application in student projects, verified competitions, and multi-source evidence.
+- **Neon Amber (Bloom Level 4 - Analyze)** (`#FDE68A`, Text `#92400E`): System analysis, architecture design, certifications, and advanced engineering contributions.
 - **Neon Rose (Must-Have Flag Gap)** (`#FECDD3`, Text `#9F1239`): Critical warning flag indicating a missing mandatory skill requirement.
 
 ### Neutral
@@ -152,7 +152,7 @@ The palette combines the intellectual energy of Electric Violet and the celebrat
 - **Muted** (`#64748B`): Secondary text for captions, timestamps, and supporting labels.
 
 ### Named Rules
-**The Rarity of Glow Rule.** Neon pastel accents are strictly reserved for earned SFIA level badges, radar vertices, and alert flags; the canvas stays calm and clean (`#F8FAFC` / `#FFFFFF`) so achievements pop with genuine prestige.
+**The Rarity of Glow Rule.** Neon pastel accents are strictly reserved for earned Bloom level badges, radar vertices, and alert flags; the canvas stays calm and clean (`#F8FAFC` / `#FFFFFF`) so achievements pop with genuine prestige.
 **The Dark Anchor Rule.** The dark sidebar (`#18181B`) anchors navigation with focused discipline, while the content canvas remains luminous, high-contrast, and glare-free.
 
 ## Typography
@@ -160,18 +160,18 @@ The palette combines the intellectual energy of Electric Violet and the celebrat
 **Display Font:** `Prompt` (Google Fonts, modern loopless Thai sans)
 **Body & Code Font:** `Plus Jakarta Sans` (Geometric, high-legibility Latin & numeric sans)
 
-**Character:** The pairing merges the modern, friendly openness of the loopless Thai font `Prompt` with the sharp, technical geometry of `Plus Jakarta Sans`, ensuring numbers, percentages, and SFIA skill codes stand out with crisp clarity.
+**Character:** The pairing merges the modern, friendly openness of the loopless Thai font `Prompt` with the sharp, technical geometry of `Plus Jakarta Sans`, ensuring numbers, percentages, and IT skill codes stand out with crisp clarity.
 
 ### Hierarchy
 - **Display** (Bold 700, 2.25rem / 36px, line-height 1.2, letter-spacing -0.02em): Hero page titles and top-level dashboard welcomes.
 - **Headline** (Bold 700, 1.875rem / 30px, line-height 1.25, letter-spacing -0.01em): Major section headers and large metric callouts.
 - **Title** (Semibold 600, 1.25rem / 20px, line-height 1.4, letter-spacing 0em): Bento card titles and modal headers.
 - **Body** (Regular 400 & Medium 500, 0.875rem / 14px, line-height 1.5, letter-spacing 0em): General descriptions, table data, and form fields. Max line length capped at 65–75ch for readable prose.
-- **Label** (Semibold 600, 0.75rem / 12px, line-height 1.3, letter-spacing 0.025em): Pill badges, SFIA level badges, status indicators, and table headers.
+- **Label** (Semibold 600, 0.75rem / 12px, line-height 1.3, letter-spacing 0.025em): Pill badges, Bloom level badges, status indicators, and table headers.
 
 ### Named Rules
 **The Loopless Clarity Rule.** Thai headings and body text use the modern loopless `Prompt` for crisp legibility on high-DPI displays without archaic decorative loops.
-**The Metric Precision Rule.** Numbers, SFIA skill codes (e.g., `PROG`, `SWDN`, `DBDS`), and percentage indicators strictly render in geometric `Plus Jakarta Sans` with tabular figures.
+**The Metric Precision Rule.** Numbers, IT skill codes (e.g., `IT-PROG`, `IT-DESN`, `IT-DBDS`), and percentage indicators strictly render in geometric `Plus Jakarta Sans` with tabular figures.
 
 ## Layout
 
@@ -199,7 +199,7 @@ Career-Path-Finding utilizes a **Soft Tonal Layering with Floating Surfaces** ap
 
 ## Shapes
 
-- **Pill Capsules (`rounded-full` / `9999px`):** The primary signature form used for all action buttons, tab triggers, filter chips, and SFIA level badges. Creates an inviting, tactile micro-aesthetic.
+- **Pill Capsules (`rounded-full` / `9999px`):** The primary signature form used for all action buttons, tab triggers, filter chips, and Bloom level badges. Creates an inviting, tactile micro-aesthetic.
 - **Bento Box Containers (`rounded-bento` / `1.25rem` / `20px`):** Generous, smooth curvature on all major dashboard modules and cards.
 - **Form Controls (`rounded-xl` / `0.75rem` / `12px`):** Input fields, textareas, and select menus utilize a balanced 12px radius matching standard fingertip geometry.
 - **Icon Pods (`rounded-xl` to `rounded-2xl`):** Claymorphic matte 3D icon backgrounds utilize rounded squares (`w-8 h-8` or `w-12 h-12`).
@@ -214,13 +214,13 @@ Tactile, pill-shaped triggers with smooth 150ms transitions.
 - **Ghost / Outline:** `border border-border text-foreground hover:bg-surface-hover hover:border-border-strong` (padding: `10px 20px`).
 - **States:** Focus rings use `focus:ring-2 focus:ring-primary/20 focus:outline-none`. Disabled buttons use `opacity-50 cursor-not-allowed`.
 
-### Chips & SFIA Badges
+### Chips & Bloom Level Badges
 Compact status capsules displaying competency levels and warning flags.
 - **Shape:** Pill capsule (`rounded-full`, padding: `4px 12px`, font-size: `0.75rem`, font-weight: `600`).
-- **Level 1 (Follow):** `bg-neon-mint text-neon-mint-text` (`#A7F3D0` / `#065F46`).
-- **Level 2 (Apply):** `bg-neon-cyan text-neon-cyan-text` (`#BAE6FD` / `#075985`).
-- **Level 3 (Guide):** `bg-neon-lavender text-neon-lavender-text` (`#DDD6FE` / `#5B21B6`).
-- **Level 4 (Enable):** `bg-neon-amber text-neon-amber-text` (`#FDE68A` / `#92400E`).
+- **Level 1 (Remember):** `bg-neon-mint text-neon-mint-text` (`#A7F3D0` / `#065F46`).
+- **Level 2 (Understand):** `bg-neon-cyan text-neon-cyan-text` (`#BAE6FD` / `#075985`).
+- **Level 3 (Apply):** `bg-neon-lavender text-neon-lavender-text` (`#DDD6FE` / `#5B21B6`).
+- **Level 4 (Analyze):** `bg-neon-amber text-neon-amber-text` (`#FDE68A` / `#92400E`).
 - **Must-Have Gap Flag:** `bg-neon-rose text-neon-rose-text border border-rose-300` (`#FECDD3` / `#9F1239`).
 
 ### Cards / Containers
@@ -245,10 +245,10 @@ Clean, scannable forms with prominent focus indicators.
 
 ### Do:
 - **Do** wrap all interactive call-to-action buttons in full pill capsules (`rounded-full`).
-- **Do** reserve neon pastel badge colors strictly for earned SFIA levels and skill alerts.
+- **Do** reserve neon pastel badge colors strictly for earned Bloom levels and skill alerts.
 - **Do** maintain a minimum contrast ratio of 4.5:1 for all text against backgrounds (WCAG 2.1 AA).
 - **Do** structure dashboards into modular Bento Grid layouts with consistent 20px (`rounded-2xl`) corners.
-- **Do** pair `Prompt` for Thai prose with `Plus Jakarta Sans` for numeric values and SFIA codes.
+- **Do** pair `Prompt` for Thai prose with `Plus Jakarta Sans` for numeric values and IT skill codes.
 - **Do** indicate missing must-have competencies with the designated Neon Rose alert flag.
 
 ### Don't:

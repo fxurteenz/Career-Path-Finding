@@ -1,6 +1,6 @@
-# Career-Path-Finding (ระบบค้นหาและพัฒนาเส้นทางอาชีพตามกรอบสมรรถนะ SFIA)
+# Career-Path-Finding (ระบบค้นหาและพัฒนาเส้นทางอาชีพตามกรอบสมรรถนะ Bloom's Taxonomy)
 
-แพลตฟอร์มประเมินและวัดระดับสมรรถนะทักษะ (Skill Measurement) สำหรับนักศึกษาสาขาเทคโนโลยีสารสนเทศและบุคคลทั่วไป โดยอ้างอิงกรอบมาตรฐานสากล **SFIA (Skills Framework for the Information Age) Version 9 (ระดับ 1–4)** ผ่านการวิเคราะห์ผลการเรียนและหลักฐานผลงาน พร้อมระบบแนะนำเส้นทางอาชีพ (Job Match & Roadmap) และออกเอกสารเรซูเม่อิงสมรรถนะ
+แพลตฟอร์มประเมินและวัดระดับสมรรถนะทักษะ (Skill Measurement) สำหรับนักศึกษาสาขาเทคโนโลยีสารสนเทศและบุคคลทั่วไป โดยอ้างอิงชุดทักษะ IT มาตรฐานของหลักสูตร (**Custom IT Competency Catalog**) ร่วมกับกรอบ **Bloom's Taxonomy (ระดับ 1–4: Remember, Understand, Apply, Analyze)** ผ่านการวิเคราะห์ผลการเรียนและหลักฐานผลงาน พร้อมระบบแนะนำเส้นทางอาชีพ (Job Match & Roadmap) และออกเอกสารเรซูเม่อิงสมรรถนะ
 
 ---
 
@@ -157,7 +157,7 @@ docker compose down
 | **ผู้ดูแลระบบ (Admin)** | `admin@careerpath.local` | จัดการผู้ใช้และระบบทั่วไป |
 | **หัวหน้าสาขาวิชา (Dept Head)** | `head.it@mail.kmutt.ac.th` | ดูสถิติช่องว่างทักษะและภาพรวมหลักสูตร |
 | **อาจารย์ผู้สอน (Faculty)** | `faculty.sompong@mail.kmutt.ac.th` | ตรวจสอบและรับรองหลักฐานผลงานนักศึกษา |
-| **นักศึกษา (Student)** | `somchai.s@mail.kmutt.ac.th` | ส่งผลงาน ตรวจสอบผลการเรียนและทักษะ SFIA |
+| **นักศึกษา (Student)** | `somchai.s@mail.kmutt.ac.th` | ส่งผลงาน ตรวจสอบผลการเรียนและทักษะตามกรอบ Bloom |
 | **บุคคลภายนอก (External)** | `external.wichai@gmail.com` | ผู้ใช้ทั่วไป ทดสอบประเมินทักษะและดู Roadmap |
 | **ผู้ประกอบการ (Employer)** | `hr@techinnovator.co.th` | ค้นหานักศึกษาและดู Talent Pool ตามทักษะ |
 

@@ -1,6 +1,6 @@
 ---
 name: Career-Path-Finding
-description: ระบบค้นหาและพัฒนาเส้นทางอาชีพตามกรอบสมรรถนะ SFIA
+description: ระบบค้นหาและพัฒนาเส้นทางอาชีพตามกรอบสมรรถนะ Bloom's Taxonomy
 colors:
   primary: "#7c3aed"
   primary-hover: "#6d28d9"
@@ -107,10 +107,10 @@ Spacing: xs 0.25rem, sm 0.5rem, md 1rem, lg 1.5rem, xl 2rem
 Radius: pill 9999px, bento 1.25rem, card 1rem, field 0.75rem, badge 9999px
 North Star: "The Competency Arcade"
 Rules:
-- The Rarity of Glow Rule. Neon pastel accents are strictly reserved for earned SFIA level badges, radar vertices, and alert flags; the canvas stays calm and clean (`#F8FAFC` / `#FFFFFF`) so achievements pop with genuine prestige.
+- The Rarity of Glow Rule. Neon pastel accents are strictly reserved for earned Bloom level badges, radar vertices, and alert flags; the canvas stays calm and clean (`#F8FAFC` / `#FFFFFF`) so achievements pop with genuine prestige.
 - The Dark Anchor Rule. The dark sidebar (`#18181B`) anchors navigation with focused discipline, while the content canvas remains luminous, high-contrast, and glare-free.
 - The Loopless Clarity Rule. Thai headings and body text use the modern loopless `Prompt` for crisp legibility on high-DPI displays without archaic decorative loops.
-- The Metric Precision Rule. Numbers, SFIA skill codes (e.g., `PROG`, `SWDN`, `DBDS`), and percentage indicators strictly render in geometric `Plus Jakarta Sans` with tabular figures.
+- The Metric Precision Rule. Numbers, IT skill codes (e.g., `IT-PROG`, `IT-DESN`, `IT-DBDS`), and percentage indicators strictly render in geometric `Plus Jakarta Sans` with tabular figures.
 - The Hover Float Rule. Bento cards sit quiet and grounded at rest with subtle 1px borders; they lift with `shadow-soft-md` and a smooth translation (`-translate-y-0.5`) only upon hover interaction.
 - The Ghost Border Fallback Rule. Every elevated surface maintains a 1px border (`#E2E8F0` or `#CBD5E1`) so depth is never lost on low-contrast or high-glare displays.
 Elevation:
