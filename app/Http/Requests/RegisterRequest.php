@@ -33,6 +33,7 @@ class RegisterRequest extends FormRequest
             'role' => ['required', 'string', 'in:external,employer'], // เฉพาะบุคคลภายนอกหรือนายจ้าง
             'company_name' => ['nullable', 'required_if:role,employer', 'string', 'max:200'],
             'contact_phone' => ['nullable', 'required_if:role,employer', 'string', 'max:20'],
+            'pdpa_consent' => ['accepted'],
         ];
     }
 
@@ -56,6 +57,7 @@ class RegisterRequest extends FormRequest
             'role.in' => 'ประเภทบัญชีผู้ใช้ไม่ถูกต้อง',
             'company_name.required_if' => 'กรุณาระบุชื่อบริษัทหรือหน่วยงาน',
             'contact_phone.required_if' => 'กรุณาระบุเบอร์โทรศัพท์ติดต่อ',
+            'pdpa_consent.accepted' => 'กรุณายินยอมข้อตกลงการให้บริการและนโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA)',
         ];
     }
 }

@@ -20,33 +20,78 @@
     <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col">
         <header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden">
             @if (Route::has('login'))
-                <nav class="flex items-center justify-end gap-4">
-                    @auth
-                        <a
-                            href="{{ Auth::user()->isAdmin() ? route('admin.dashboard') : url('/') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal"
-                        >
-                            {{ Auth::user()->isAdmin() ? 'แดชบอร์ดแอดมิน' : 'แดชบอร์ด' }}
-                        </a>
-                    @else
-                        <a
-                            href="{{ route('login') }}"
-                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
-                        >
-                            Log in
-                        </a>
+                <nav class="flex items-center justify-between gap-4">
+                    <a href="{{ route('home') }}" class="font-bold text-sm tracking-wide text-foreground flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-primary text-white flex items-center justify-center text-xs font-extrabold shadow-sm">CP</span>
+                        <span class="text-base font-bold text-gray-900 dark:text-white">CareerPath</span>
+                    </a>
 
-                        @if (Route::has('register'))
+                    <div class="flex items-center gap-3">
+                        @auth
+                            <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#161615] border border-[#e3e3e0] dark:border-[#3E3E3A] text-xs">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span class="font-medium text-gray-900 dark:text-white">{{ Auth::user()->name }}</span>
+                                <span class="text-gray-400 dark:text-gray-600">•</span>
+                                <span class="text-gray-500 dark:text-gray-400">{{ match(Auth::user()->role) {
+                                    'admin' => 'ผู้ดูแลระบบ',
+                                    'external' => 'บุคคลภายนอก',
+                                    'employer' => 'ผู้ประกอบการ',
+                                    'student' => 'นักศึกษา',
+                                    'faculty' => 'อาจารย์',
+                                    'dept_head' => 'หัวหน้าภาควิชา',
+                                    default => Auth::user()->role,
+                                } }}</span>
+                            </div>
+
+                            @if (Auth::user()->isAdmin())
+                                <a
+                                    href="{{ route('admin.dashboard') }}"
+                                    class="inline-block px-3.5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-lg text-xs font-medium leading-normal transition-colors"
+                                >
+                                    แดชบอร์ดแอดมิน
+                                </a>
+                            @endif
+
+                            {{-- ปุ่มออกจากระบบ (Logout) --}}
+                            <form method="POST" action="{{ route('logout') }}" class="inline">
+                                @csrf
+                                <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/40 border border-rose-200 dark:border-rose-900/60 rounded-lg transition-colors cursor-pointer shadow-sm">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                    </svg>
+                                    <span>ออกจากระบบ</span>
+                                </button>
+                            </form>
+                        @else
                             <a
-                                href="{{ route('register') }}"
-                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal">
-                                Register
+                                href="{{ route('login') }}"
+                                class="inline-block px-4 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-lg text-xs font-medium leading-normal transition-colors"
+                            >
+                                เข้าสู่ระบบ
                             </a>
-                        @endif
-                    @endauth
+
+                            @if (Route::has('register'))
+                                <a
+                                    href="{{ route('register') }}"
+                                    class="inline-block px-4 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-lg text-xs font-medium leading-normal transition-colors">
+                                    สมัครสมาชิก
+                                </a>
+                            @endif
+                        @endauth
+                    </div>
                 </nav>
             @endif
         </header>
+
+        {{-- แสดงข้อความ Flash Message (เช่น สมัครสมาชิกสำเร็จ / เข้าสู่ระบบสำเร็จ) --}}
+        @if (session('success'))
+            <div class="w-full lg:max-w-4xl max-w-[335px] mb-4 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-xs sm:text-sm flex items-center gap-2.5 shadow-sm">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>{{ session('success') }}</span>
+            </div>
+        @endif
         <div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0">
             <main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row">
                 <div class="text-[13px] leading-[20px] flex-1 p-6 pb-6 lg:p-20 lg:pb-10 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-bl-lg rounded-br-lg lg:rounded-tl-lg lg:rounded-br-none">
