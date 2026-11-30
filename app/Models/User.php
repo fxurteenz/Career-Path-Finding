@@ -6,6 +6,7 @@ namespace App\Models;
 
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -69,6 +70,23 @@ class User extends Authenticatable
     public function employerProfile(): HasOne
     {
         return $this->hasOne(EmployerProfile::class);
+    }
+
+    /**
+     * นักศึกษาในที่ปรึกษา (สำหรับอาจารย์ที่ปรึกษาใน F02, F11)
+     */
+    public function advisees(): HasMany
+    {
+        return $this->hasMany(StudentProfile::class, 'advisor_id');
+    }
+
+    /**
+     * รายวิชาที่อาจารย์เป็นผู้สอน (สำหรับ F02, F04)
+     */
+    public function taughtCourses(): BelongsToMany
+    {
+        return $this->belongsToMany(Course::class, 'course_instructors', 'instructor_id', 'course_id')
+            ->withTimestamps();
     }
 
     /**

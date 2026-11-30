@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * คำอธิบายความสามารถของทักษะในระดับ 1–4 ตามกรอบ SFIA
+ * คำอธิบายความสามารถของทักษะในระดับ 1–4 ตามกรอบ Bloom's Taxonomy
  */
 class SkillLevel extends Model
 {
@@ -19,17 +19,19 @@ class SkillLevel extends Model
         'skill_id',
         'level',
         'descriptor_th',
+        'recommended_activities',
     ];
 
     protected function casts(): array
     {
         return [
             'level' => 'integer',
+            'recommended_activities' => 'array',
         ];
     }
 
     /**
-     * ทักษะ SFIA หลัก
+     * ทักษะ IT หลัก
      */
     public function skill(): BelongsTo
     {

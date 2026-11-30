@@ -44,7 +44,7 @@ class UserSeeder extends Seeder
         );
 
         // 3. อาจารย์ประจำวิชา / ที่ปรึกษา (Faculty)
-        User::updateOrCreate(
+        $facultyUser = User::updateOrCreate(
             ['email' => 'faculty.sompong@mail.kmutt.ac.th'],
             [
                 'name' => 'อ. สมพงษ์ สอนดี',
@@ -70,6 +70,7 @@ class UserSeeder extends Seeder
         StudentProfile::updateOrCreate(
             ['user_id' => $studentUser->id],
             [
+                'advisor_id' => $facultyUser->id,
                 'student_code' => '66070001',
                 'first_name' => 'สมชาย',
                 'last_name' => 'สายชล',

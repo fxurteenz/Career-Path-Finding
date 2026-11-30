@@ -34,7 +34,7 @@ class Course extends Model
     }
 
     /**
-     * การจับคู่รายวิชากับทักษะ SFIA
+     * การจับคู่รายวิชากับทักษะ IT (Bloom)
      */
     public function courseSkillMaps(): HasMany
     {
@@ -42,12 +42,21 @@ class Course extends Model
     }
 
     /**
-     * ทักษะ SFIA ที่เกี่ยวข้องกับรายวิชานี้
+     * ทักษะ IT ที่เกี่ยวข้องกับรายวิชานี้
      */
     public function skills(): BelongsToMany
     {
         return $this->belongsToMany(Skill::class, 'course_skill_maps', 'course_id', 'skill_id')
             ->withPivot(['level_cap', 'grade_config'])
+            ->withTimestamps();
+    }
+
+    /**
+     * อาจารย์ผู้สอนที่รับผิดชอบรายวิชานี้ (F02, F04)
+     */
+    public function instructors(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'course_instructors', 'course_id', 'instructor_id')
             ->withTimestamps();
     }
 
