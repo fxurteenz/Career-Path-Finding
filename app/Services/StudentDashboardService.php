@@ -8,7 +8,9 @@ use App\Models\CourseSkillMap;
 use App\Models\JobRole;
 use App\Models\Skill;
 use App\Models\SkillLevel;
+use App\Models\StudentActivityRecord;
 use App\Models\StudentProfile;
+use App\Models\StudentSkill;
 use App\Models\User;
 use Illuminate\Support\Collection;
 
@@ -75,6 +77,7 @@ class StudentDashboardService
         $targetRole = $this->resolveTargetRole($allRoles, $selectedRoleId);
         $studentSkills = $this->loadStudentSkills($profile);
         $allSkills = Skill::query()->orderBy('id')->get();
+        $skillsById = $allSkills->keyBy('id');
 
         $radarData = $this->buildRadarData($allSkills, $studentSkills, $targetRole);
         $matchAnalysis = $this->calculateJobMatch($targetRole, $studentSkills);
@@ -82,8 +85,13 @@ class StudentDashboardService
         $bloomSummary = $this->buildBloomSummary($studentSkills);
         $activeQuests = $this->buildActiveQuests($matchAnalysis['gaps']);
         $recentActivities = $profile
-            ? $profile->activityRecords()->latest('activity_date')->latest('id')->take(5)->get()
+            ? $profile->activityRecords()->with('evidences')->latest('activity_date')->latest('id')->take(5)->get()
             : collect();
+
+        $rolePayloads = $this->buildRolePayloads($allRoles, $allSkills, $studentSkills);
+        $equippedSkillItems = $this->buildEquippedSkillItems($studentSkills, $isExternal);
+        $recentActivityItems = $this->buildRecentActivityItems($recentActivities, $skillsById, $isExternal);
+        $pdpaStatus = $this->buildPdpaStatus($profile, $isExternal);
 
         return [
             'user' => $user,
@@ -98,6 +106,10 @@ class StudentDashboardService
             'equippedSkills' => $studentSkills->values(),
             'activeQuests' => $activeQuests,
             'recentActivities' => $recentActivities,
+            'rolePayloads' => $rolePayloads,
+            'equippedSkillItems' => $equippedSkillItems,
+            'recentActivityItems' => $recentActivityItems,
+            'pdpaStatus' => $pdpaStatus,
         ];
     }
 
@@ -245,6 +257,7 @@ class StudentDashboardService
                 'gaps' => [],
                 'met_count' => 0,
                 'total_required' => 0,
+                'has_criteria' => false,
             ];
         }
 
@@ -253,12 +266,14 @@ class StudentDashboardService
         $mustHaveGaps = [];
         $allGaps = [];
         $metCount = 0;
+        $validSkillCount = 0;
 
         foreach ($targetRole->roleSkills as $roleSkill) {
             $skill = $roleSkill->skill;
             if (! $skill) {
                 continue;
             }
+            $validSkillCount++;
 
             $actual = (int) ($studentSkills->get($skill->id)->level ?? 0);
             $required = max(1, (int) $roleSkill->required_level);
@@ -305,7 +320,8 @@ class StudentDashboardService
             'must_have_gaps' => $mustHaveGaps,
             'gaps' => $allGaps,
             'met_count' => $metCount,
-            'total_required' => $targetRole->roleSkills->count(),
+            'total_required' => $validSkillCount,
+            'has_criteria' => $validSkillCount > 0,
         ];
     }
 
@@ -376,10 +392,15 @@ class StudentDashboardService
      * สร้างรายการ Active Quests แนะนำรายวิชาและกิจกรรมเสริมเพื่อปิด Gap
      *
      * @param  array<int, array<string, mixed>>  $gaps
+     * @param  Collection<int, Collection<int, CourseSkillMap>>|null  $courseMapsBySkill
+     * @param  Collection<int, Collection<int, SkillLevel>>|null  $skillLevelsBySkill
      * @return array<int, array<string, mixed>>
      */
-    protected function buildActiveQuests(array $gaps): array
-    {
+    protected function buildActiveQuests(
+        array $gaps,
+        ?Collection $courseMapsBySkill = null,
+        ?Collection $skillLevelsBySkill = null
+    ): array {
         if (empty($gaps)) {
             return [];
         }
@@ -391,11 +412,13 @@ class StudentDashboardService
             $skillId = $gap['skill_id'];
 
             // 1. ค้นหารายวิชาในหลักสูตรที่ช่วยเพิ่มทักษะนี้ (แทร็กที่ 1)
-            $courseMap = CourseSkillMap::query()
-                ->with('course')
-                ->where('skill_id', $skillId)
-                ->orderByDesc('level_cap')
-                ->first();
+            $courseMap = $courseMapsBySkill
+                ? $courseMapsBySkill->get($skillId)?->first()
+                : CourseSkillMap::query()
+                    ->with('course')
+                    ->where('skill_id', $skillId)
+                    ->orderByDesc('level_cap')
+                    ->first();
 
             if ($courseMap && $courseMap->course) {
                 $quests[] = [
@@ -410,12 +433,14 @@ class StudentDashboardService
 
             // 2. ค้นหากิจกรรมเสริมแนะนำสำหรับระดับ 3–4 (แทร็กที่ 2)
             if ($gap['required'] >= 3) {
-                $skillLevel = SkillLevel::query()
-                    ->where('skill_id', $skillId)
-                    ->where('level', '>=', 3)
-                    ->whereNotNull('recommended_activities')
-                    ->orderBy('level')
-                    ->first();
+                $skillLevel = $skillLevelsBySkill
+                    ? $skillLevelsBySkill->get($skillId)?->first()
+                    : SkillLevel::query()
+                        ->where('skill_id', $skillId)
+                        ->where('level', '>=', 3)
+                        ->whereNotNull('recommended_activities')
+                        ->orderBy('level')
+                        ->first();
 
                 $firstActivity = $skillLevel?->recommended_activities[0] ?? null;
                 if ($firstActivity && ! empty($firstActivity['title'])) {
@@ -432,5 +457,225 @@ class StudentDashboardService
         }
 
         return array_slice($quests, 0, 4);
+    }
+
+    /**
+     * เตรียมข้อมูลเปรียบเทียบทุกตำแหน่งงานสำหรับ Alpine.js เพื่อให้สลับ Target Class ได้ทันที
+     *
+     * @param  Collection<int, JobRole>  $allRoles
+     * @param  Collection<int, Skill>  $allSkills
+     * @param  Collection<int, mixed>  $studentSkills
+     * @return array<string, array<string, mixed>>
+     */
+    protected function buildRolePayloads(Collection $allRoles, Collection $allSkills, Collection $studentSkills): array
+    {
+        if ($allRoles->isEmpty()) {
+            return [];
+        }
+
+        // โหลด CourseSkillMap และ SkillLevel ล่วงหน้าครั้งเดียวเพื่อลด Query ซ้ำ
+        $courseMapsBySkill = CourseSkillMap::query()
+            ->with('course')
+            ->orderByDesc('level_cap')
+            ->get()
+            ->groupBy('skill_id');
+
+        $skillLevelsBySkill = SkillLevel::query()
+            ->where('level', '>=', 3)
+            ->whereNotNull('recommended_activities')
+            ->orderBy('level')
+            ->get()
+            ->groupBy('skill_id');
+
+        $payloads = [];
+
+        foreach ($allRoles as $role) {
+            $match = $this->calculateJobMatch($role, $studentSkills);
+            $radar = $this->buildRadarData($allSkills, $studentSkills, $role);
+            $quests = $this->buildActiveQuests($match['gaps'], $courseMapsBySkill, $skillLevelsBySkill);
+
+            $payloads[(string) $role->id] = [
+                'id' => $role->id,
+                'title_th' => $role->title_th,
+                'title_en' => $role->title_en,
+                'radarData' => $radar,
+                'matchAnalysis' => $match,
+                'activeQuests' => $quests,
+                'requiredSkillIds' => $role->roleSkills
+                    ->pluck('skill_id')
+                    ->map(static fn (mixed $id): int => (int) $id)
+                    ->values()
+                    ->all(),
+            ];
+        }
+
+        return $payloads;
+    }
+
+    /**
+     * แปลงรายการทักษะของผู้เรียนพร้อมข้อมูลแหล่งที่มาเพื่อใช้กรองและแสดงผล
+     *
+     * @param  Collection<int, mixed>  $studentSkills
+     * @return array<int, array<string, mixed>>
+     */
+    protected function buildEquippedSkillItems(Collection $studentSkills, bool $isExternal): array
+    {
+        $items = [];
+
+        foreach ($studentSkills as $studentSkill) {
+            if (! $studentSkill instanceof StudentSkill || ! $studentSkill->skill || $studentSkill->level <= 0) {
+                continue;
+            }
+
+            $source = $this->resolveSkillSource($studentSkill, $isExternal);
+
+            $items[] = [
+                'skill_id' => $studentSkill->skill_id,
+                'code' => $studentSkill->skill->code,
+                'name_th' => $studentSkill->skill->name_th,
+                'level' => (int) $studentSkill->level,
+                'is_verified' => (bool) $studentSkill->is_verified,
+                'source_label' => $source['label'],
+                'source_short' => $source['short'],
+            ];
+        }
+
+        return $items;
+    }
+
+    /**
+     * แปลงแหล่งที่มาของระดับทักษะ (รายวิชา / หลักฐาน / ประเมินตนเอง)
+     *
+     * @return array{label: string, short: string}
+     */
+    protected function resolveSkillSource(StudentSkill $studentSkill, bool $isExternal): array
+    {
+        if (! $studentSkill->is_verified || $isExternal) {
+            return [
+                'label' => 'ประเมินตนเอง (Self-Declared)',
+                'short' => 'ประเมินตนเอง',
+            ];
+        }
+
+        $derived = is_array($studentSkill->derived_from) ? $studentSkill->derived_from : [];
+        $hasCourse = ! empty($derived['courses']) || ! empty($derived['course_ids']);
+        $hasEvidence = ! empty($derived['evidences']) || ! empty($derived['evidence_ids']);
+
+        if ($hasCourse && $hasEvidence) {
+            return [
+                'label' => 'รับรองจากเกรดรายวิชา + หลักฐานผลงาน',
+                'short' => 'รายวิชา + หลักฐาน',
+            ];
+        }
+
+        if ($hasEvidence || $studentSkill->level >= 3) {
+            return [
+                'label' => 'รับรองจากหลักฐานผลงาน ≥ 2 แหล่ง',
+                'short' => 'หลักฐานรับรอง',
+            ];
+        }
+
+        return [
+            'label' => 'รับรองจากผลเกรดรายวิชา',
+            'short' => 'เกรดรายวิชา',
+        ];
+    }
+
+    /**
+     * แปลงรายการกิจกรรมและหลักฐานล่าสุดเป็นภาษาไทยพร้อม Tag ทักษะเป้าหมาย
+     *
+     * @param  Collection<int, StudentActivityRecord>  $activities
+     * @param  Collection<int, Skill>  $skillsById
+     * @return array<int, array<string, mixed>>
+     */
+    protected function buildRecentActivityItems(Collection $activities, Collection $skillsById, bool $isExternal): array
+    {
+        $typeLabels = [
+            'project' => 'โครงงาน',
+            'competition' => 'การแข่งขัน',
+            'certification' => 'ใบรับรอง',
+            'certificate' => 'ใบรับรอง',
+            'internship' => 'ฝึกงาน',
+            'workshop' => 'อบรม / เวิร์กชอป',
+        ];
+
+        $items = [];
+
+        foreach ($activities as $activity) {
+            $skillTags = [];
+
+            foreach ($activity->evidences as $evidence) {
+                $claimed = is_array($evidence->claimed_skills) ? $evidence->claimed_skills : [];
+                foreach ($claimed as $entry) {
+                    $code = null;
+                    $level = null;
+
+                    if (is_array($entry)) {
+                        $skillId = $entry['skill_id'] ?? null;
+                        $code = $entry['code'] ?? ($skillId ? $skillsById->get((int) $skillId)?->code : null);
+                        $level = $entry['level'] ?? $entry['claimed_level'] ?? null;
+                    } elseif (is_numeric($entry)) {
+                        $code = $skillsById->get((int) $entry)?->code;
+                    }
+
+                    if ($code) {
+                        $skillTags[$code] = [
+                            'code' => (string) $code,
+                            'level' => $level ? (int) $level : null,
+                        ];
+                    }
+                }
+            }
+
+            $statusBadge = match ($activity->status) {
+                'verified' => ['label' => 'รับรองแล้ว', 'class' => 'bg-neon-mint text-neon-mint-text'],
+                'rejected' => ['label' => 'ส่งกลับแก้ไข', 'class' => 'bg-neon-rose text-neon-rose-text'],
+                default => ['label' => $isExternal ? 'ประเมินตนเอง' : 'รอตรวจ', 'class' => 'bg-neon-amber text-neon-amber-text'],
+            };
+
+            $typeKey = strtolower((string) $activity->activity_type);
+
+            $items[] = [
+                'id' => $activity->id,
+                'title' => $activity->title,
+                'type_label' => $typeLabels[$typeKey] ?? 'ผลงานอื่น ๆ',
+                'date_label' => $activity->activity_date?->format('d/m/Y') ?? '-',
+                'status_label' => $statusBadge['label'],
+                'status_class' => $statusBadge['class'],
+                'skill_tags' => array_values($skillTags),
+            ];
+        }
+
+        return $items;
+    }
+
+    /**
+     * สรุปสถานะการเปิดเผยข้อมูล PDPA ต่อผู้ประกอบการ
+     *
+     * @return array{is_public: bool, label: string, hint: string}
+     */
+    protected function buildPdpaStatus(?StudentProfile $profile, bool $isExternal): array
+    {
+        if ($isExternal) {
+            return [
+                'is_public' => (bool) ($profile?->opt_in_employer ?? false),
+                'label' => ($profile?->opt_in_employer ?? false)
+                    ? 'PDPA: เปิดโปรไฟล์ (ประเมินตนเอง)'
+                    : 'PDPA: ซ่อนโปรไฟล์จากผู้ประกอบการ',
+                'hint' => 'บัญชีบุคคลภายนอกสามารถสร้างเรซูเม่และแสดงสถานะ Self-Declared ได้',
+            ];
+        }
+
+        $optIn = (bool) ($profile?->opt_in_employer ?? false);
+
+        return [
+            'is_public' => $optIn,
+            'label' => $optIn
+                ? 'PDPA: เปิดรับการค้นหาจากผู้ประกอบการ'
+                : 'PDPA: ซ่อนโปรไฟล์จากผู้ประกอบการ',
+            'hint' => $optIn
+                ? 'ผู้ประกอบการค้นหาโปรไฟล์คุณได้ (ซ่อนเกรดดิบและเบอร์โทรตามค่าเริ่มต้น)'
+                : 'ข้อมูลของคุณเป็นส่วนตัวเฉพาะอาจารย์ที่ปรึกษาและตัวคุณเอง',
+        ];
     }
 }
