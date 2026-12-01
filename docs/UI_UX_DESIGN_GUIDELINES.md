@@ -7,7 +7,7 @@
 
 ## 1. วิสัยทัศน์และสไตล์การออกแบบ (Design Vision & Core Archetype)
 
-แพลตฟอร์ม Career-Path-Finding ได้รับการออกแบบภายใต้แนวคิด **"Modern EdTech LMS with Gamified Bento Grid"** โดยผสมผสานความน่าเชื่อถือทางวิชาการ (Academic Credibility) ของกรอบสมรรถนะสากล **SFIA 9 (ระดับ 1–4)** เข้ากับความกระตือรือร้น ทันสมัย และเป็นมิตรต่อนักศึกษายุคใหม่:
+แพลตฟอร์ม Career-Path-Finding ได้รับการออกแบบภายใต้แนวคิด **"Modern EdTech LMS with Gamified Bento Grid"** โดยผสมผสานความน่าเชื่อถือทางวิชาการ (Academic Credibility) ของชุดทักษะ **Custom IT Competency Catalog** และกรอบ **Bloom's Taxonomy (ระดับ 1–4: Remember, Understand, Apply, Analyze)** เข้ากับความกระตือรือร้น ทันสมัย และเป็นมิตรต่อนักศึกษายุคใหม่:
 
 1. **Bento Grid Architecture:** โครงสร้างหน้าจอหลักใช้เลย์เอาต์แบบ Bento Box จัดหมวดหมู่สารสนเทศ ตัวเลขสถิติ กราฟเรดาร์ และประวัติทักษะเป็นบล็อกสัดส่วนที่ชัดเจน เข้าใจง่ายในพริบตา
 2. **Dark Sidebar + Light Content Canvas:**
@@ -16,7 +16,7 @@
 3. **Color Palette (ม่วง + เหลือง + Neon Pastel):**
    * **สีหลัก (Primary):** ม่วงสดลึก (Electric Violet `#7C3AED`) สะท้อนถึงปัญญา เทคโนโลยี และวิสัยทัศน์สู่อนาคต
    * **สีรอง (Secondary):** เหลืองอำพันสดใส (Vibrant Amber `#F59E0B`) สื่อถึงความสำเร็จ พลังงาน และการเติบโต
-   * **Neon Pastel Accents:** เขียวมิ้นต์นีออน (`#A7F3D0`), ฟ้าไซแอนพาสเทล (`#BAE6FD`), ม่วงลาเวนเดอร์นีออน (`#DDD6FE`), และกุหลาบพาสเทล (`#FECDD3`) สำหรับป้ายระดับทักษะ SFIA และแจ้งเตือน Must-Have Flags
+   * **Neon Pastel Accents:** เขียวมิ้นต์นีออน (`#A7F3D0`), ฟ้าไซแอนพาสเทล (`#BAE6FD`), ม่วงลาเวนเดอร์นีออน (`#DDD6FE`), และกุหลาบพาสเทล (`#FECDD3`) สำหรับป้ายระดับทักษะ Bloom และแจ้งเตือน Must-Have Flags
 4. **Gamified Micro-Elements:**
    * เหรียญตราทักษะ (Skill Mastery Badges) แสดงเลเวล 1 ถึง 4
    * วงแหวนและแถบความคืบหน้า (Progress Rings & Level Bars)
@@ -48,20 +48,20 @@
 | `foreground` | `#0F172A` | `text-foreground` | ข้อความหลักภาษาไทยและอังกฤษ (Slate 900) |
 | `muted` | `#64748B` | `text-muted` | ข้อความรอง, คำอธิบายกำกับ, วันที่ |
 
-### 2.2 โทนสีประจำระดับสมรรถนะ SFIA 9 (Gamified SFIA Tokens)
+### 2.2 โทนสีประจำระดับสมรรถนะ Bloom's Taxonomy (Gamified Bloom Level Tokens)
 
 ```
-[Level 1: Follow]     ──> Neon Mint     (bg-[#A7F3D0] text-[#065F46])  (วิชาพื้นฐาน / เข้าร่วม)
-[Level 2: Apply]      ──> Neon Cyan     (bg-[#BAE6FD] text-[#075985])  (วิชาประยุกต์ / โครงงานกลุ่ม)
-[Level 3: Guide]      ──> Neon Lavender (bg-[#DDD6FE] text-[#5B21B6])  (หัวหน้าโครงงาน / การแข่งขัน)
-[Level 4: Enable]     ──> Neon Amber    (bg-[#FDE68A] text-[#92400E])  (ผลงานวิจัย / Cert สากลขั้นสูง)
+[Level 1: Remember]   ──> Neon Mint     (bg-[#A7F3D0] text-[#065F46])  (วิชาพื้นฐาน / จดจำหลักการ)
+[Level 2: Understand] ──> Neon Cyan     (bg-[#BAE6FD] text-[#075985])  (วิชาประยุกต์ / เข้าใจและทำตามแบบ)
+[Level 3: Apply]      ──> Neon Lavender (bg-[#DDD6FE] text-[#5B21B6])  (โครงงาน / แข่งขัน / ใช้งานจริง)
+[Level 4: Analyze]    ──> Neon Amber    (bg-[#FDE68A] text-[#92400E])  (วิเคราะห์ระบบ / วิจัย / Cert ขั้นสูง)
 [Must-Have Flag Gap]  ──> Neon Rose     (bg-[#FECDD3] text-[#9F1239])  (ทักษะจำเป็นขาดเกณฑ์เตือนสีแดง)
 ```
 
 ### 2.3 ระบบตัวอักษร (Typography)
 
 * **ฟอนต์หลักภาษาไทย:** `Prompt` (Google Fonts) — ฟอนต์ลูปเลส (Loopless) สไตล์โมเดิร์น ไร้หัว ลายเส้นคมชัด อ่านง่ายบนจอความละเอียดสูง
-* **ฟอนต์หลักภาษาอังกฤษ/ตัวเลข:** `Plus Jakarta Sans` — สไตล์เรขาคณิต เรียบหรู เหมาะกับตัวเลขสถิติ, รหัสทักษะ SFIA (เช่น `PROG`, `SWDN`, `DBDS`), และอัตราร้อยละ
+* **ฟอนต์หลักภาษาอังกฤษ/ตัวเลข:** `Plus Jakarta Sans` — สไตล์เรขาคณิต เรียบหรู เหมาะกับตัวเลขสถิติ, รหัสทักษะ IT (เช่น `IT-PROG`, `IT-DESN`, `IT-DBDS`), และอัตราร้อยละ
 
 ```html
 <!-- ตัวอย่างการนำเข้าฟอนต์ใน Blade layout (<head>) -->
@@ -82,12 +82,12 @@
 
 | รหัสหน้าจอ | ชื่อหน้าจอหลัก | กลุ่มผู้ใช้หลัก | ฟีเจอร์ที่เกี่ยวข้องจาก SRS | จุดเด่นทาง UX/UI |
 |---|---|---|---|---|
-| **SCREEN-01** | Student Dashboard & Skill Overview | นักศึกษา, บุคคลภายนอก | **F06, F09, F10** | Bento Grid 6 กล่อง, เป้าหมายตำแหน่งงาน, % Match, วงแหวน SFIA, กราฟพัฒนาการย้อนหลัง, ปุ่มลัดยื่นหลักฐาน |
+| **SCREEN-01** | Student Dashboard & Skill Overview | นักศึกษา, บุคคลภายนอก | **F06, F09, F10** | Bento Grid 6 กล่อง, เป้าหมายตำแหน่งงาน, % Match, วงแหวนทักษะ Bloom, กราฟพัฒนาการย้อนหลัง, ปุ่มลัดยื่นหลักฐาน |
 | **SCREEN-02** | Interactive Flowchart Learning Roadmap | นักศึกษา, บุคคลภายนอก | **F08** | ผังภาพโต้ตอบ 2 แทร็ก (ในหลักสูตรตาม Prerequisite + กิจกรรมเสริม), แนะนำวิชาปิด Must-have gap ก่อน |
 | **SCREEN-03** | Competency Resume & Privacy / Share Modal | นักศึกษา, บุคคลภายนอก | **F12, F13, F14** | เรซูเม่สไตล์สมรรถนะ, Radar Chart, ตัวนับยอดวิว, ปุ่ม Export PDF ภาษาไทย, ลิงก์แชร์ Token, สวิตช์ Opt-in PDPA |
 | **SCREEN-04** | Unified Faculty Dashboard | อาจารย์ผู้สอน, ที่ปรึกษา | **F02, F04, F05** | แดชบอร์ด 2 แท็บ ("วิชาที่ฉันสอน" + "นักศึกษาในที่ปรึกษา"), นำเข้าเกรด CSV พร้อม Pre-validation, Badge งานค้าง |
-| **SCREEN-05** | Evidence Verification Queue & Review Modal | อาจารย์ที่ปรึกษา, หน.สาขา | **F11** | ตารางคิวงานตรวจ, Drawer พรีวิวหลักฐานและไฟล์แนบ, ปรับเลเวล SFIA 1–4 หรือปฏิเสธพร้อมเหตุผล, อนุมัติแบบกลุ่ม |
-| **SCREEN-06** | Employer Talent Search & Filter | ผู้ประกอบการ (HR) | **F15, F16** | ตัวกรองทักษะ SFIA ขั้นต่ำ, ค้นหาเฉพาะผู้ Opt-in, ป้ายกำกับ นศ. vs บุคคลภายนอก, รายการ Shortlist, ปุ่ม Express Interest |
+| **SCREEN-05** | Evidence Verification Queue & Review Modal | อาจารย์ที่ปรึกษา, หน.สาขา | **F11** | ตารางคิวงานตรวจ, Drawer พรีวิวหลักฐานและไฟล์แนบ, ปรับระดับ Bloom 1–4 หรือปฏิเสธพร้อมเหตุผล, อนุมัติแบบกลุ่ม |
+| **SCREEN-06** | Employer Talent Search & Filter | ผู้ประกอบการ (HR) | **F15, F16** | ตัวกรองทักษะ IT และระดับ Bloom ขั้นต่ำ, ค้นหาเฉพาะผู้ Opt-in, ป้ายกำกับ นศ. vs บุคคลภายนอก, รายการ Shortlist, ปุ่ม Express Interest |
 | **SCREEN-07** | Analytics & Curriculum Gap Dashboard | แอดมิน, หัวหน้าสาขา | **F17** | บอร์ดสถิติ 4 รายงาน: สถิติการใช้งาน, งานตรวจค้าง, Curriculum Gap เทียบตลาด, ส่งออก Anonymized CSV เพื่องานวิจัย |
 
 ---
@@ -103,7 +103,7 @@
 #### A. Figma AI Design Prompt
 ```text
 Role & Context:
-Design a responsive Web Dashboard for "Career-Path-Finding", a competency-based career guidance platform for IT university students based on the SFIA 9 skill framework.
+Design a responsive Web Dashboard for "Career-Path-Finding", a competency-based career guidance platform for IT university students based on Custom IT Competencies rated by Bloom's Taxonomy (Levels 1-4: Remember, Understand, Apply, Analyze).
 
 Aesthetic & Theme:
 - Layout: Modern Bento Grid architecture with a Dark Sidebar on the left (w-64, background #18181B) and a crisp Light Canvas for the main dashboard (background #F8FAFC).
@@ -130,15 +130,15 @@ Structure & Sections:
    - Bento Box 1 (Span 4, Top Left - Career Goal & Match %):
      * Title: "ความพร้อมสู่ตำแหน่งเป้าหมาย"
      * Large circular progress ring: "78% Match" in bold purple & amber ring.
-     * Target Role: "Full-Stack Web Developer (SFIA Level 2-3)"
-     * Alert Banner: "⚠️ ต้องเก็บเพิ่ม: SWDN (Software Design) อีก 1 ระดับ" (bg-rose-100 text-rose-800 rounded-xl p-3)
-   - Bento Box 2 (Span 8, Top Right - SFIA Competency Mastery Radar & Badges):
-     * Mini Radar chart visualizing 6 core SFIA skills: PROG (Level 3), SWDN (Level 2), DBDS (Level 3), TEST (Level 2), METL (Level 1), ITOP (Level 1).
-     * 4 Gamified SFIA Level Badges with progress counts:
-       - Level 1 Follow: 4 ทักษะ (Neon Mint pill)
-       - Level 2 Apply: 3 ทักษะ (Neon Cyan pill)
-       - Level 3 Guide: 2 ทักษะ (Neon Lavender pill)
-       - Level 4 Enable: 0 ทักษะ (Neon Amber pill)
+     * Target Role: "Full-Stack Web Developer (Bloom Level 2-3)"
+     * Alert Banner: "⚠️ ต้องเก็บเพิ่ม: IT-DESN (Systems Design) อีก 1 ระดับ" (bg-rose-100 text-rose-800 rounded-xl p-3)
+   - Bento Box 2 (Span 8, Top Right - Bloom Competency Mastery Radar & Badges):
+     * Mini Radar chart visualizing 6 core IT skills: IT-PROG (Level 3), IT-DESN (Level 2), IT-DBDS (Level 3), IT-TEST (Level 2), IT-DATM (Level 1), IT-PORT (Level 1).
+     * 4 Gamified Bloom Level Badges with progress counts:
+       - Level 1 Remember: 4 ทักษะ (Neon Mint pill)
+       - Level 2 Understand: 3 ทักษะ (Neon Cyan pill)
+       - Level 3 Apply: 2 ทักษะ (Neon Lavender pill)
+       - Level 4 Analyze: 0 ทักษะ (Neon Amber pill)
    - Bento Box 3 (Span 7, Bottom Left - Term Skill Growth Timeline [F09]):
      * Line/Area Chart showing skill index growth from Year 1 Term 1 to Year 3 Term 1.
      * Snapshot tags marking: "ภาค 1/2566: เริ่มต้น", "ภาค 2/2566: ปลดล็อก Level 2", "ภาค 1/2567: ชนะเลิศ Hackathon ได้ Level 3".
@@ -204,7 +204,7 @@ Tone: Inspiring, gamified, clear, data-driven, clean.
     <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
       <div>
         <h2 class="text-2xl font-bold font-heading text-[#0F172A]">ภาพรวมระดับทักษะ & ความก้าวหน้า</h2>
-        <p class="text-sm text-[#64748B]">อัปเดตล่าสุด: ประจำภาคการศึกษา 1/2567 (อิงกรอบสมรรถนะ SFIA 9)</p>
+        <p class="text-sm text-[#64748B]">อัปเดตล่าสุด: ประจำภาคการศึกษา 1/2567 (อิงกรอบสมรรถนะ Bloom's Taxonomy 1–4)</p>
       </div>
       <div class="flex items-center gap-3">
         <button class="bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-6 py-2.5 rounded-full font-medium shadow-md shadow-[#7C3AED]/25 flex items-center gap-2 transition">
@@ -221,7 +221,7 @@ Tone: Inspiring, gamified, clear, data-driven, clean.
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-[#64748B]">เป้าหมายอาชีพในฝัน</span>
           <h3 class="text-xl font-bold text-[#0F172A] mt-1">Full-Stack Developer</h3>
-          <p class="text-xs text-[#64748B] mt-0.5">เกณฑ์เป้าหมาย: SFIA Level 2-3</p>
+          <p class="text-xs text-[#64748B] mt-0.5">เกณฑ์เป้าหมาย: Bloom Level 2-3</p>
 
           <div class="my-6 flex items-center justify-center">
             <div class="relative w-36 h-36 flex items-center justify-center">
@@ -241,16 +241,16 @@ Tone: Inspiring, gamified, clear, data-driven, clean.
           <span class="text-base">⚠️</span>
           <div class="text-xs">
             <span class="font-bold text-[#9F1239]">Must-Have Gap:</span>
-            <span class="text-[#9F1239]"> ขาดทักษะ SWDN (Software Design) อีก 1 ระดับ</span>
+            <span class="text-[#9F1239]"> ขาดทักษะ IT-DESN (Systems Design) อีก 1 ระดับ</span>
           </div>
         </div>
       </div>
 
-      <!-- Bento 2: SFIA Levels Mastery -->
+      <!-- Bento 2: Bloom Levels Mastery -->
       <div class="md:col-span-8 bg-white rounded-[1.25rem] border border-[#E2E8F0] p-6 shadow-sm flex flex-col justify-between">
         <div class="flex justify-between items-center mb-4">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-[#64748B]">สมรรถนะสะสม (SFIA Framework)</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#64748B]">สมรรถนะสะสม (Bloom's Taxonomy)</span>
             <h3 class="text-lg font-bold text-[#0F172A]">ระดับทักษะที่ผ่านการรับรอง</h3>
           </div>
           <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#EDE9FE] text-[#7C3AED]">รวม 9 ทักษะ</span>
@@ -259,42 +259,42 @@ Tone: Inspiring, gamified, clear, data-driven, clean.
         <!-- 4 Badges Row -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
           <div class="bg-[#F8FAFC] rounded-2xl p-4 border border-[#E2E8F0] text-center">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#A7F3D0] text-[#065F46] mb-1">Level 1: Follow</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#A7F3D0] text-[#065F46] mb-1">Level 1: Remember</span>
             <p class="text-2xl font-extrabold text-[#0F172A]">4</p>
             <p class="text-[11px] text-[#64748B]">วิชาพื้นฐาน</p>
           </div>
           <div class="bg-[#F8FAFC] rounded-2xl p-4 border border-[#E2E8F0] text-center">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#BAE6FD] text-[#075985] mb-1">Level 2: Apply</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#BAE6FD] text-[#075985] mb-1">Level 2: Understand</span>
             <p class="text-2xl font-extrabold text-[#0F172A]">3</p>
             <p class="text-[11px] text-[#64748B]">วิชาประยุกต์</p>
           </div>
           <div class="bg-[#F8FAFC] rounded-2xl p-4 border border-[#E2E8F0] text-center">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DDD6FE] text-[#5B21B6] mb-1">Level 3: Guide</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#DDD6FE] text-[#5B21B6] mb-1">Level 3: Apply</span>
             <p class="text-2xl font-extrabold text-[#0F172A]">2</p>
             <p class="text-[11px] text-[#64748B]">โครงงาน/แข่งขัน</p>
           </div>
           <div class="bg-[#F8FAFC] rounded-2xl p-4 border border-[#E2E8F0] text-center">
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDE68A] text-[#92400E] mb-1">Level 4: Enable</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FDE68A] text-[#92400E] mb-1">Level 4: Analyze</span>
             <p class="text-2xl font-extrabold text-[#0F172A]">0</p>
-            <p class="text-[11px] text-[#64748B]">วิจัย/วุฒิบัตรขั้นสูง</p>
+            <p class="text-[11px] text-[#64748B]">วิเคราะห์/วุฒิบัตรขั้นสูง</p>
           </div>
         </div>
 
         <div class="flex flex-wrap gap-2">
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EDE9FE] text-[#5B21B6] border border-[#DDD6FE]">
-            <span>PROG (Programming)</span>
+            <span>IT-PROG (Software Development)</span>
             <span class="bg-[#7C3AED] text-white text-[10px] px-1.5 py-0.2 rounded-full">L3</span>
           </span>
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EDE9FE] text-[#5B21B6] border border-[#DDD6FE]">
-            <span>DBDS (Database Design)</span>
+            <span>IT-DBDS (Database Design)</span>
             <span class="bg-[#7C3AED] text-white text-[10px] px-1.5 py-0.2 rounded-full">L3</span>
           </span>
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD]">
-            <span>SWDN (Software Design)</span>
+            <span>IT-DESN (Systems Design)</span>
             <span class="bg-[#0284C7] text-white text-[10px] px-1.5 py-0.2 rounded-full">L2</span>
           </span>
           <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD]">
-            <span>TEST (Software Testing)</span>
+            <span>IT-TEST (Software Testing)</span>
             <span class="bg-[#0284C7] text-white text-[10px] px-1.5 py-0.2 rounded-full">L2</span>
           </span>
         </div>
@@ -348,14 +348,14 @@ Tone: Inspiring, gamified, clear, data-driven, clean.
             <div class="p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
               <div>
                 <p class="text-xs font-bold text-[#0F172A]">ระบบตรวจจับใบหน้า AI (Senior Project)</p>
-                <p class="text-[11px] text-[#64748B]">อาจารย์ที่ปรึกษาอนุมัติแล้ว • PROG L3</p>
+                <p class="text-[11px] text-[#64748B]">อาจารย์ที่ปรึกษาอนุมัติแล้ว • IT-PROG L3</p>
               </div>
               <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#A7F3D0] text-[#065F46]">อนุมัติ</span>
             </div>
             <div class="p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
               <div>
                 <p class="text-xs font-bold text-[#0F172A]">ใบรับรอง AWS Cloud Practitioner</p>
-                <p class="text-[11px] text-[#64748B]">ยื่นเมื่อ 12 พ.ย. 2567 • ITOP L2</p>
+                <p class="text-[11px] text-[#64748B]">ยื่นเมื่อ 12 พ.ย. 2567 • IT-PORT L2</p>
               </div>
               <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FEF3C7] text-[#92400E]">รอตรวจ</span>
             </div>
@@ -384,20 +384,20 @@ Theme & Aesthetics:
 - Visual Flowchart with a modern Dark Sidebar (#18181B) and Light Workspace (#F8FAFC).
 - High visual hierarchy: Clear separation of 2 distinct learning tracks:
   1. แทร็กที่ 1: รายวิชาในหลักสูตร (Academic Track) - Organized strictly by Prerequisites and Terms (ปี 1 เทอม 1 ถึง ปี 4 เทอม 2), prioritizing courses that close Must-Have Skill Gaps first.
-  2. แทร็กที่ 2: กิจกรรมเสริมและวุฒิบัตรสากล (Extracurricular & Industry Certifications) - Recommending competitions, hackathons, and global certs (AWS, Google Cloud, Cisco) to boost skills to SFIA Level 3 and Level 4.
+  2. แทร็กที่ 2: กิจกรรมเสริมและวุฒิบัตรสากล (Extracurricular & Industry Certifications) - Recommending competitions, hackathons, and global certs (AWS, Google Cloud, Cisco) curated in SkillLevels to boost skills to Bloom Level 3 and Level 4.
 - Node States:
-  * Passed/Completed (bg-white border-2 border-emerald-400 with green checkmark and earned SFIA pill)
+  * Passed/Completed (bg-white border-2 border-emerald-400 with green checkmark and earned Bloom level pill)
   * Recommended Next (bg-gradient-to-r from-purple-50 to-amber-50 border-2 border-purple-500 shadow-md with pulsing "แนะนำลงเทอมนี้" pill)
   * Locked/Prerequisite Not Met (bg-slate-100 border border-slate-300 opacity-60 with padlock icon)
 - Connectors: Clean curved SVG bezier arrows showing prerequisite dependencies between course nodes.
 
 Key UI Elements:
 - Filter & Simulation Bar at Top:
-  * Dropdown: "เป้าหมาย: Data Engineer (SFIA L2-3)"
+  * Dropdown: "เป้าหมาย: Data Analyst (Bloom L2-3)"
   * Toggle: "โหมดจำลอง (What-If Simulation Mode F09)"
   * Legend: Passed (Mint), Recommended (Purple), Locked (Gray), Must-Have Gap closer (Amber badge).
 - Flowchart Canvas: Interactive pan/zoom area containing the 2 tracks side-by-side or stacked with distinct color-coded lane headers.
-- Course Node Details on Click (Right Drawer or Tooltip): Course code, title, prerequisites, mapped SFIA skills with expected level cap, and grade conversion rule.
+- Course Node Details on Click (Right Drawer or Tooltip): Course code, title, prerequisites, mapped IT skills with expected Bloom level cap, and grade conversion rule.
 ```
 
 #### B. Google Stitch Prompt
@@ -459,7 +459,7 @@ Key UI Elements:
             <p class="text-xs text-[#64748B] mt-2">Prerequisite: IT110 Computer Programming (ผ่านแล้ว ✓)</p>
             <div class="mt-4 pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
               <span class="text-xs font-medium text-[#64748B]">ทักษะเป้าหมาย:</span>
-              <span class="bg-[#DDD6FE] text-[#5B21B6] text-xs font-bold px-2.5 py-0.5 rounded-full">SWDN Level 2</span>
+              <span class="bg-[#DDD6FE] text-[#5B21B6] text-xs font-bold px-2.5 py-0.5 rounded-full">IT-DESN Level 2</span>
             </div>
           </div>
 
@@ -509,7 +509,7 @@ Key UI Elements:
           <span class="w-3 h-3 rounded-full bg-[#F59E0B]"></span>
           <h2 class="text-lg font-bold text-[#0F172A]">แทร็กที่ 2: กิจกรรมเสริม & Cert</h2>
         </div>
-        <p class="text-xs text-[#64748B] mt-1">ดันสมรรถนะสู่ SFIA ระดับ 3–4 (ต้องมีหลักฐาน ≥ 2 แหล่ง)</p>
+        <p class="text-xs text-[#64748B] mt-1">ดันสมรรถนะสู่ระดับ Bloom 3–4 (ต้องมีหลักฐาน ≥ 2 แหล่ง)</p>
       </div>
 
       <!-- Opportunity Card 1 -->
@@ -518,7 +518,7 @@ Key UI Elements:
         <h4 class="font-bold text-sm text-[#0F172A]">โครงการประกวดนวัตกรรม NSC / Hackathon</h4>
         <p class="text-xs text-[#64748B]">ยื่นผลงานพัฒนาโปรแกรมจริงในบทบาท Tech Lead หรือ Full-Stack Dev</p>
         <div class="pt-2 flex justify-between items-center text-xs">
-          <span class="font-semibold text-[#7C3AED]">ยกระดับ: PROG -> L3</span>
+          <span class="font-semibold text-[#7C3AED]">ยกระดับ: IT-PROG -> L3</span>
           <button class="text-[#7C3AED] hover:underline font-bold">ส่งหลักฐาน -></button>
         </div>
       </div>
@@ -529,7 +529,7 @@ Key UI Elements:
         <h4 class="font-bold text-sm text-[#0F172A]">AWS Certified Developer Associate</h4>
         <p class="text-xs text-[#64748B]">สามารถใช้เทียบเคียงสมรรถนะคลาวด์และการติดตั้งระบบ</p>
         <div class="pt-2 flex justify-between items-center text-xs">
-          <span class="font-semibold text-[#075985]">ยกระดับ: ITOP -> L3</span>
+          <span class="font-semibold text-[#075985]">ยกระดับ: IT-PORT -> L3</span>
           <button class="text-[#7C3AED] hover:underline font-bold">ส่งหลักฐาน -></button>
         </div>
       </div>
@@ -560,11 +560,11 @@ Document Canvas (Formal Competency-Based Resume Style):
    - Full Name: "นายกิตติศักดิ์ สุขใจ (Kittisak Sukjai)"
    - Target Career: "Full-Stack Web Developer & Software Engineer"
    - Contact Info (Respecting Privacy Toggles): University Email, LinkedIn profile, GitHub URL. Phone number hidden based on student privacy setting.
-2. Verified SFIA Skill Summary & Radar Chart:
-   - SFIA Radar Chart showing 6 verified skills.
+2. Verified Bloom Skill Summary & Radar Chart:
+   - Competency Radar Chart showing 6 verified skills.
    - Skill Badges categorized by verified level with Faculty Advisor verification checkmark icons.
 3. Verified Coursework & Academic Evidence:
-   - List of key courses with grades and verified SFIA levels (e.g. IT220 Software Engineering - Grade A - SFIA SWDN Level 2).
+   - List of key courses with grades and verified Bloom levels (e.g. IT220 Software Engineering - Grade A - IT-DESN Level 2).
 4. Evidence & Projects Portfolio:
    - Project cards with GitHub links, project role, description, and faculty approved badge (Level 3 Verified).
 
@@ -572,7 +572,7 @@ Interactive Privacy Modal / Drawer [F12]:
 - Master Switch: "เปิดให้ผู้ประกอบการค้นพบโปรไฟล์ (Employer Opt-In)" [ON/OFF]
 - Granular Checkboxes:
   * [x] ซ่อนเบอร์โทรศัพท์ส่วนตัว (แสดงเฉพาะอีเมล)
-  * [ ] ซ่อนเกรดเฉลี่ยสะสม (GPA) (แสดงเฉพาะระดับสมรรถนะ SFIA)
+  * [ ] ซ่อนเกรดเฉลี่ยสะสม (GPA) (แสดงเฉพาะระดับสมรรถนะ Bloom)
   * [x] แสดงเฉพาะผลงานที่ได้รับการอนุมัติแล้วเท่านั้น
 - Danger Zone: "ขอลบบัญชีและทำลายข้อมูลส่วนบุคคลทั้งหมดตามสิทธิ์ PDPA" (Text button in red).
 ```
@@ -586,7 +586,7 @@ Interactive Privacy Modal / Drawer [F12]:
       <div class="flex items-center gap-3">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#EDE9FE] text-[#7C3AED]">
           <span class="w-2 h-2 rounded-full bg-[#7C3AED]"></span>
-          เรซูเม่มาตรฐาน SFIA 9
+          เรซูเม่มาตรฐาน Bloom's Taxonomy
         </span>
         <span class="text-xs text-[#64748B]">👁️ ผู้เข้าชม: <strong class="text-[#0F172A]">48 ครั้ง</strong></span>
       </div>
@@ -631,13 +631,13 @@ Interactive Privacy Modal / Drawer [F12]:
       <!-- Competency Summary -->
       <section class="space-y-4">
         <div class="flex items-center gap-2 border-l-4 border-[#7C3AED] pl-3">
-          <h2 class="text-base font-bold uppercase tracking-wider text-[#0F172A]">สมรรถนะทักษะที่ผ่านการรับรอง (SFIA 9 Verified Skills)</h2>
+          <h2 class="text-base font-bold uppercase tracking-wider text-[#0F172A]">สมรรถนะทักษะที่ผ่านการรับรอง (Bloom Verified Skills)</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold text-[#0F172A]">PROG : Programming / Software Development</span>
+              <span class="text-xs font-bold text-[#0F172A]">IT-PROG : Software Development</span>
               <p class="text-[11px] text-[#64748B]">ผ่านการรับรอง 2 แหล่ง (วิชาเรียน + Senior Project)</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#DDD6FE] text-[#5B21B6]">Level 3</span>
@@ -645,7 +645,7 @@ Interactive Privacy Modal / Drawer [F12]:
 
           <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold text-[#0F172A]">DBDS : Database Design</span>
+              <span class="text-xs font-bold text-[#0F172A]">IT-DBDS : Database Design</span>
               <p class="text-[11px] text-[#64748B]">ผ่านการรับรอง 2 แหล่ง (วิชา IT224 + กิจกรรม)</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#DDD6FE] text-[#5B21B6]">Level 3</span>
@@ -653,7 +653,7 @@ Interactive Privacy Modal / Drawer [F12]:
 
           <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold text-[#0F172A]">SWDN : Software Design</span>
+              <span class="text-xs font-bold text-[#0F172A]">IT-DESN : Systems Design</span>
               <p class="text-[11px] text-[#64748B]">ผ่านการรับรอง 1 แหล่ง (วิชา IT220 Grade A)</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#BAE6FD] text-[#075985]">Level 2</span>
@@ -661,7 +661,7 @@ Interactive Privacy Modal / Drawer [F12]:
 
           <div class="p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
             <div>
-              <span class="text-xs font-bold text-[#0F172A]">TEST : Software Testing</span>
+              <span class="text-xs font-bold text-[#0F172A]">IT-TEST : Software Testing</span>
               <p class="text-[11px] text-[#64748B]">ผ่านการรับรอง 1 แหล่ง (วิชา IT330 Grade B+)</p>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#BAE6FD] text-[#075985]">Level 2</span>
@@ -714,7 +714,7 @@ Tab 1: วิชาที่ฉันสอน:
   * Card: "IT220 Software Engineering (ภาค 1/2567)" - 74 นักศึกษา
   * Quick Actions on Card:
     - Button (Pill): "นำเข้าเกรดจาก CSV" (with Pre-validation preview modal F04)
-    - Button (Pill): "ตั้งค่าเกณฑ์แปลงเกรดเป็น SFIA" (F05 modal showing A, B+ -> Cap Level 2; B, C+ -> Level 1)
+    - Button (Pill): "ตั้งค่าเกณฑ์แปลงเกรดเป็นระดับ Bloom" (F05 modal showing A, B+ -> Cap Level 2; B, C+ -> Level 1)
 - Recent Grade Import Status Table with validation errors highlighted in soft red rows.
 
 Tab 2: นักศึกษาในที่ปรึกษา:
@@ -722,7 +722,7 @@ Tab 2: นักศึกษาในที่ปรึกษา:
   * Card 1: "นักศึกษาในความดูแลทั้งหมด: 42 คน"
   * Card 2: "คำขอตรวจหลักฐานที่รออนุมัติ: 8 รายการ" (Highlighted in soft amber)
   * Card 3: "อนุมัติแล้วในเทอมนี้: 34 รายการ"
-- Table previewing students with pending evidence submissions, showing student name, activity title, proposed SFIA skill, and "ตรวจหลักฐาน" button.
+- Table previewing students with pending evidence submissions, showing student name, activity title, proposed IT skill & Bloom level, and "ตรวจหลักฐาน" button.
 ```
 
 #### B. Google Stitch Prompt
@@ -786,7 +786,7 @@ Tab 2: นักศึกษาในที่ปรึกษา:
             <div>
               <span class="text-xs font-bold text-[#7C3AED]">ภาคเรียนที่ 1/2567</span>
               <h3 class="text-lg font-bold text-[#0F172A] mt-0.5">IT220 Software Engineering</h3>
-              <p class="text-xs text-[#64748B]">จำนวนนักศึกษา: 74 คน • ทักษะ: SWDN (Cap Level 2)</p>
+              <p class="text-xs text-[#64748B]">จำนวนนักศึกษา: 74 คน • ทักษะ: IT-DESN (Cap Level 2)</p>
             </div>
             <span class="bg-[#A7F3D0] text-[#065F46] text-[10px] font-bold px-2.5 py-1 rounded-full">บันทึกเกรดแล้ว</span>
           </div>
@@ -806,7 +806,7 @@ Tab 2: นักศึกษาในที่ปรึกษา:
             <div>
               <span class="text-xs font-bold text-[#7C3AED]">ภาคเรียนที่ 1/2567</span>
               <h3 class="text-lg font-bold text-[#0F172A] mt-0.5">IT331 Web Architecture</h3>
-              <p class="text-xs text-[#64748B]">จำนวนนักศึกษา: 48 คน • ทักษะ: PROG (Cap Level 3)</p>
+              <p class="text-xs text-[#64748B]">จำนวนนักศึกษา: 48 คน • ทักษะ: IT-PROG (Cap Level 3)</p>
             </div>
             <span class="bg-[#FEF3C7] text-[#92400E] text-[10px] font-bold px-2.5 py-1 rounded-full">รอนำเข้าเกรด</span>
           </div>
@@ -838,7 +838,7 @@ Design the Faculty Evidence Verification Queue & Detail Approval Modal for acade
 Theme & Aesthetics:
 - Clean, High-Contrast Data Table with Batch Actions and a slide-over Review Drawer / Modal.
 - Table Layout:
-  * Columns: Checkbox, วันที่ยื่น, รหัสนักศึกษา/ชื่อ, ชื่องาน/กิจกรรม, หมวดหมู่ (การแข่งขัน/โครงการ/Cert), ทักษะที่ขอรับรอง (Self-declared SFIA), ไฟล์แนบ, การกระทำ.
+  * Columns: Checkbox, วันที่ยื่น, รหัสนักศึกษา/ชื่อ, ชื่องาน/กิจกรรม, หมวดหมู่ (การแข่งขัน/โครงการ/Cert), ทักษะที่ขอรับรอง (Self-declared Bloom), ไฟล์แนบ, การกระทำ.
   * Status Pills: "รอตรวจ (Pending)" in Amber, "อนุมัติแล้ว (Approved)" in Mint, "ปฏิเสธ (Rejected)" in Rose.
 - Top Action Bar:
   * Search bar & Filters (Filter by Category, Skill, Status).
@@ -851,7 +851,7 @@ Review Drawer / Modal Design:
   * Description & External Link (GitHub repo / Drive link).
   * Embedded PDF / Image viewer showing the uploaded certificate.
 - Right Column (Faculty Decision Panel):
-  * Requested SFIA Skill: "PROG - Programming (ระดับที่ขอ: Level 3)".
+  * Requested IT Skill & Bloom Level: "IT-PROG - Software Development (ระดับที่ขอ: Level 3 Apply)".
   * Radio options to adjust level:
     - ( ) อนุมัติที่ Level 1
     - ( ) อนุมัติที่ Level 2
@@ -868,7 +868,7 @@ Review Drawer / Modal Design:
     <div class="flex justify-between items-center">
       <div>
         <h1 class="text-2xl font-bold font-heading">คิวงานตรวจหลักฐานผลงานนักศึกษา</h1>
-        <p class="text-xs text-[#64748B]">อาจารย์ที่ปรึกษาสามารถตรวจสอบเอกสารและอนุมัติระดับสมรรถนะ SFIA ได้ทันที</p>
+        <p class="text-xs text-[#64748B]">อาจารย์ที่ปรึกษาสามารถตรวจสอบเอกสารและอนุมัติระดับสมรรถนะ Bloom ได้ทันที</p>
       </div>
       <div class="flex gap-2">
         <button class="bg-[#10B981] text-white px-5 py-2 rounded-full text-xs font-bold shadow-sm hover:bg-[#059669] transition">
@@ -940,7 +940,7 @@ Design the Employer Talent Search & Candidate Filter page for corporate recruite
 Theme & Aesthetics:
 - Fast, Responsive, High-Contrast Talent Discovery Portal.
 - Top / Left Filter Panel:
-  * Multi-select SFIA Skill filter with minimum required level slider (e.g. PROG ≥ Level 2, DBDS ≥ Level 2).
+  * Multi-select IT Skill filter with minimum required Bloom level slider (e.g. IT-PROG ≥ Level 2, IT-DBDS ≥ Level 2).
   * Candidate Type Toggle: All / Only University Students (Verified) / External Learners.
   * Opt-in Filter: Only displays candidates who enabled "Employer Discovery" [F12].
   * Sort by: Highest % Match, Skill Level, Recent Activity.
@@ -950,7 +950,7 @@ Candidate Results Grid:
   * Name & Target Role: "กิตติศักดิ์ สุขใจ • Full-Stack Developer"
   * Tag Badges: "Verified Student" (Green pill) or "External / Self-declared" (Orange pill) [F15].
   * Match Score Widget: Big pill "92% Job Match".
-  * Verified SFIA Skills pills.
+  * Verified Bloom Skills pills.
   * Contact info preview: Email, LinkedIn, GitHub (Respecting privacy settings).
   * Action Buttons:
     - Button 1: "บันทึกใน Shortlist" (Heart / Bookmark icon) [F16].
@@ -966,7 +966,7 @@ Candidate Results Grid:
     <header class="flex flex-wrap justify-between items-center gap-4">
       <div>
         <h1 class="text-2xl font-bold font-heading">ระบบค้นหาผู้มีความสามารถอิงสมรรถนะ (Talent Search)</h1>
-        <p class="text-xs text-[#64748B]">ค้นหานักศึกษาและผู้เรียนที่มีทักษะ SFIA ตรงตามความต้องการขององค์กร</p>
+        <p class="text-xs text-[#64748B]">ค้นหานักศึกษาและผู้เรียนที่มีทักษะ IT และระดับ Bloom ตรงตามความต้องการขององค์กร</p>
       </div>
       <div class="flex items-center gap-3">
         <button class="bg-white border border-[#CBD5E1] text-[#475569] px-4 py-2 rounded-full text-xs font-semibold hover:bg-[#F1F5F9] transition flex items-center gap-2">
@@ -981,10 +981,10 @@ Candidate Results Grid:
     <!-- Search & Filter Bar -->
     <div class="bg-white p-5 rounded-2xl border border-[#E2E8F0] shadow-sm grid grid-cols-1 md:grid-cols-4 gap-4">
       <div>
-        <label class="block text-xs font-bold text-[#64748B] mb-1">ทักษะ SFIA ที่ต้องการ</label>
+        <label class="block text-xs font-bold text-[#64748B] mb-1">ทักษะ IT และระดับ Bloom ขั้นต่ำ</label>
         <select class="w-full text-xs rounded-xl border-[#CBD5E1] p-2 bg-[#F8FAFC]">
-          <option>PROG - Programming (ขั้นต่ำ L2)</option>
-          <option>DBDS - Database Design</option>
+          <option>IT-PROG - Software Development (ขั้นต่ำ L2)</option>
+          <option>IT-DBDS - Database Design</option>
         </select>
       </div>
       <div>
@@ -1024,9 +1024,9 @@ Candidate Results Grid:
           </div>
 
           <div class="mt-4 flex flex-wrap gap-1.5">
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DDD6FE] text-[#5B21B6]">PROG L3</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DDD6FE] text-[#5B21B6]">DBDS L3</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#BAE6FD] text-[#075985]">SWDN L2</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DDD6FE] text-[#5B21B6]">IT-PROG L3</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DDD6FE] text-[#5B21B6]">IT-DBDS L3</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#BAE6FD] text-[#075985]">IT-DESN L2</span>
           </div>
         </div>
 
@@ -1063,7 +1063,7 @@ Theme & Aesthetics:
   4. Anonymized Data Export for Academic Research (ส่งออก CSV นิรนามที่ตัดชื่อและรหัสนักศึกษาออก)
 
 Visual Charts:
-- Curriculum Gap Bar Chart: Comparing average SFIA levels achieved by graduating seniors vs Industry standard. Highlights gaps in red/amber (e.g. Software Testing gap -0.8 level).
+- Curriculum Gap Bar Chart: Comparing average Bloom levels achieved by graduating seniors vs Industry standard. Highlights gaps in red/amber (e.g. Software Testing gap -0.8 level).
 - Advisor Review Workload Table: Listing faculty members and average review turnaround time in days.
 - Research Action: Big button with lock/shield icon: "ส่งออกชุดข้อมูลนิรนามเพื่องานวิจัย (Export Anonymized CSV)" [F17].
 ```
@@ -1075,7 +1075,7 @@ Visual Charts:
     <header class="flex justify-between items-center">
       <div>
         <h1 class="text-2xl font-bold font-heading">แดชบอร์ดสถิติ & รายงานวิเคราะห์หลักสูตร</h1>
-        <p class="text-xs text-[#64748B]">สำหรับหัวหน้าสาขาวิชาและผู้ดูแลระบบ (อิงกรอบสมรรถนะ SFIA 9 เพื่องานวิจัยและประกันคุณภาพ)</p>
+        <p class="text-xs text-[#64748B]">สำหรับหัวหน้าสาขาวิชาและผู้ดูแลระบบ (อิงกรอบสมรรถนะ Bloom's Taxonomy 1–4 เพื่องานวิจัยและประกันคุณภาพ)</p>
       </div>
       <button class="bg-[#18181B] hover:bg-black text-white px-5 py-2.5 rounded-full text-xs font-bold transition shadow-md flex items-center gap-2">
         <svg class="w-4 h-4 text-[#F59E0B]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -1119,7 +1119,7 @@ Visual Charts:
       <div class="space-y-3 pt-2">
         <div>
           <div class="flex justify-between text-xs font-semibold mb-1">
-            <span>PROG : Programming & Development</span>
+            <span>IT-PROG : Software Development</span>
             <span class="text-emerald-600 font-bold">เกินเกณฑ์ตลาด (+0.3)</span>
           </div>
           <div class="w-full bg-[#EDE9FE] h-3 rounded-full overflow-hidden">
@@ -1129,7 +1129,7 @@ Visual Charts:
 
         <div>
           <div class="flex justify-between text-xs font-semibold mb-1">
-            <span>TEST : Software Testing & Quality Assurance</span>
+            <span>IT-TEST : Software Testing & Quality Assurance</span>
             <span class="text-rose-600 font-bold">ต่ำกว่าเกณฑ์ตลาด (-0.7) ⚠️ ต้องเสริมวิชาเลือก</span>
           </div>
           <div class="w-full bg-[#FECDD3] h-3 rounded-full overflow-hidden">
@@ -1161,4 +1161,4 @@ Visual Charts:
    * เรียกใช้ Utility Classes ตาม Semantic Tokens ที่กำหนดไว้ใน `resources/css/app.css` เช่น `bg-primary`, `bg-secondary`, `bg-neon-mint`, `rounded-full`, `rounded-bento`
    * ห้ามเขียน Inline Style หรือ `<style>` ในไฟล์ Blade
 4. **การคำนวณและ Business Logic:**
-   * ตรรกะการคำนวณ % Job Match, SFIA Level cap, หรือการวิเคราะห์ช่องว่างทักษะ ต้องเขียนใน `app/Services/` เท่านั้น ห้ามเขียนใน Controller หรือ View
+   * ตรรกะการคำนวณ % Job Match, Bloom Level cap, หรือการวิเคราะห์ช่องว่างทักษะ ต้องเขียนใน `app/Services/` เท่านั้น ห้ามเขียนใน Controller หรือ View

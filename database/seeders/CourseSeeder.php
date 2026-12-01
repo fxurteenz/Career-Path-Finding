@@ -7,21 +7,23 @@ namespace Database\Seeders;
 use App\Models\Course;
 use App\Models\CourseSkillMap;
 use App\Models\Skill;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Seeder สำหรับรายวิชาตัวอย่างในหลักสูตร IT และการจับคู่ทักษะ SFIA
+ * Seeder สำหรับรายวิชาตัวอย่างในหลักสูตร IT และการจับคู่ทักษะ Custom IT Competency (Bloom)
  */
 class CourseSeeder extends Seeder
 {
     public function run(): void
     {
-        $progSkill = Skill::where('code', 'PROG')->first();
-        $testSkill = Skill::where('code', 'TEST')->first();
-        $dbdsSkill = Skill::where('code', 'DBDS')->first();
-        $datmSkill = Skill::where('code', 'DATM')->first();
-        $portSkill = Skill::where('code', 'PORT')->first();
-        $desnSkill = Skill::where('code', 'DESN')->first();
+        $progSkill = Skill::where('code', 'IT-PROG')->first();
+        $testSkill = Skill::where('code', 'IT-TEST')->first();
+        $dbdsSkill = Skill::where('code', 'IT-DBDS')->first();
+        $datmSkill = Skill::where('code', 'IT-DATM')->first();
+        $portSkill = Skill::where('code', 'IT-PORT')->first();
+        $desnSkill = Skill::where('code', 'IT-DESN')->first();
+        $facultyUser = User::where('email', 'faculty.sompong@mail.kmutt.ac.th')->first();
 
         $defaultGradeConfigL1 = [
             'A' => 1, 'B+' => 1, 'B' => 1, 'C+' => 1, 'C' => 1, 'D+' => 0, 'D' => 0, 'F' => 0,
@@ -113,6 +115,10 @@ class CourseSeeder extends Seeder
                     'curriculum_year' => $c['year'],
                 ]
             );
+
+            if ($facultyUser) {
+                $course->instructors()->syncWithoutDetaching([$facultyUser->id]);
+            }
 
             foreach ($c['skills'] as $cs) {
                 if ($cs['skill']) {

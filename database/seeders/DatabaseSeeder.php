@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             RoleAndSkillSeeder::class,
             CourseSeeder::class,
             UserSeeder::class,
+            StudentSampleDataSeeder::class,
         ]);
     }
 }

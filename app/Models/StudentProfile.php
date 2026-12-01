@@ -18,6 +18,7 @@ class StudentProfile extends Model
 
     protected $fillable = [
         'user_id',
+        'advisor_id',
         'student_code',
         'first_name',
         'last_name',
@@ -44,6 +45,14 @@ class StudentProfile extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * อาจารย์ที่ปรึกษาที่ดูแลนักศึกษา (F02, F11)
+     */
+    public function advisor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'advisor_id');
     }
 
     /**
