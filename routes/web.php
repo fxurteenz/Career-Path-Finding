@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\UserImportController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Employer\DashboardController as EmployerDashboardController;
 use App\Http\Controllers\Faculty\DashboardController as FacultyDashboardController;
@@ -26,7 +27,12 @@ Route::middleware('auth')->group(function () {
 
     // เส้นทางสำหรับนักศึกษาและบุคคลภายนอก (Student & External Learner)
     Route::middleware('role:student,external')->prefix('student')->name('student.')->group(function () {
-        Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/dashboard', [StudentDashboardController::class, 'index'])
+            ->name('dashboard');
+
+        // F01: เปลี่ยนรหัสผ่านของนักศึกษาและบุคคลภายนอก
+        Route::put('/password', [PasswordController::class, 'update'])
+            ->name('password.update');
     });
 
     // เส้นทางสำหรับอาจารย์ผู้สอน, อาจารย์ที่ปรึกษา และหัวหน้าสาขา (Faculty & Dept Head)
