@@ -70,6 +70,45 @@ class UserImportService
     }
 
     /**
+     * รวมชื่อและนามสกุลให้อยู่ในรูปแบบมาตรฐานสำหรับตรวจสอบความซ้ำซ้อน
+     */
+    private function normalizeFullName(string $firstName, string $lastName): string
+    {
+        $fullName = preg_replace('/\s+/u', ' ', trim($firstName).' '.trim($lastName));
+
+        return mb_strtolower(trim((string) $fullName), 'UTF-8');
+    }
+
+    /**
+     * ดึงรายชื่อ-นามสกุลที่มีอยู่ในระบบแล้ว (normalized) สำหรับตรวจสอบความซ้ำซ้อน
+     *
+     * @param  array<int, string>  $roles
+     * @return array<string, bool>
+     */
+    private function getExistingNormalizedNames(array $roles, bool $includeStudentProfiles = false): array
+    {
+        $existingNames = [];
+
+        if ($includeStudentProfiles) {
+            foreach (StudentProfile::select('first_name', 'last_name')->get() as $profile) {
+                $key = $this->normalizeFullName((string) $profile->first_name, (string) $profile->last_name);
+                if ($key !== '') {
+                    $existingNames[$key] = true;
+                }
+            }
+        }
+
+        foreach (User::whereIn('role', $roles)->pluck('name') as $name) {
+            $key = $this->normalizeFullName((string) $name, '');
+            if ($key !== '') {
+                $existingNames[$key] = true;
+            }
+        }
+
+        return $existingNames;
+    }
+
+    /**
      * ตรวจสอบข้อมูลแถวนักศึกษาก่อนนำเข้า (Pre-validation)
      *
      * @param  array<int, array<string, string>>  $rows
@@ -77,16 +116,18 @@ class UserImportService
      */
     public function validateStudentRows(array $rows): array
     {
-        // ดึงอีเมล รหัสนักศึกษา และรายชื่ออาจารย์ที่ปรึกษาที่มีอยู่แล้วในระบบมาเช็คในหน่วยความจำ
-        $existingEmails = User::pluck('email')->map(fn ($e) => strtolower($e))->flip()->toArray();
+        // ดึงอีเมล รหัสนักศึกษา ชื่อ-นามสกุล และรายชื่ออาจารย์ที่ปรึกษาที่มีอยู่แล้วในระบบมาเช็คในหน่วยความจำ
+        $existingEmails = User::pluck('email')->map(fn ($e) => strtolower(trim((string) $e)))->flip()->toArray();
         $existingCodes = StudentProfile::whereNotNull('student_code')->pluck('student_code')->flip()->toArray();
+        $existingNames = $this->getExistingNormalizedNames(['student'], true);
         $advisorIdsByEmail = User::whereIn('role', ['faculty', 'dept_head'])
             ->pluck('id', 'email')
-            ->mapWithKeys(fn ($id, $email) => [strtolower($email) => $id])
+            ->mapWithKeys(fn ($id, $email) => [strtolower(trim((string) $email)) => $id])
             ->toArray();
 
         $seenEmailsInFile = [];
         $seenCodesInFile = [];
+        $seenNamesInFile = [];
 
         $items = [];
         $validCount = 0;
@@ -94,14 +135,15 @@ class UserImportService
 
         foreach ($rows as $index => $row) {
             $errors = [];
-            $studentCode = $row['student_code'] ?? '';
-            $firstName = $row['first_name'] ?? '';
-            $lastName = $row['last_name'] ?? '';
-            $email = strtolower($row['email'] ?? '');
-            $programName = $row['program_name'] ?? 'เทคโนโลยีสารสนเทศ';
+            $studentCode = trim($row['student_code'] ?? '');
+            $firstName = trim($row['first_name'] ?? '');
+            $lastName = trim($row['last_name'] ?? '');
+            $email = strtolower(trim($row['email'] ?? ''));
+            $programName = trim($row['program_name'] ?? 'เทคโนโลยีสารสนเทศ');
             $yearLevel = (int) ($row['year_level'] ?? 1);
             $advisorEmail = strtolower(trim($row['advisor_email'] ?? ''));
             $advisorId = null;
+            $fullNameKey = ($firstName !== '' && $lastName !== '') ? $this->normalizeFullName($firstName, $lastName) : '';
 
             // ตรวจสอบฟิลด์จำเป็น
             if ($studentCode === '') {
@@ -130,22 +172,29 @@ class UserImportService
                 }
             }
 
-            // ตรวจสอบความซ้ำในไฟล์เดียวกัน
+            // ตรวจสอบความซ้ำในไฟล์เดียวกัน (อีเมล, รหัสนักศึกษา, ชื่อ+นามสกุล)
             if ($email !== '' && isset($seenEmailsInFile[$email])) {
-                $errors[] = 'อีเมลซ้ำกับแถวอื่นในไฟล์เดียวกัน';
+                $errors[] = 'อีเมลนักศึกษาซ้ำกับแถวอื่นในไฟล์เดียวกัน';
             }
             if ($studentCode !== '' && isset($seenCodesInFile[$studentCode])) {
                 $errors[] = 'รหัสนักศึกษาซ้ำกับแถวอื่นในไฟล์เดียวกัน';
+            }
+            if ($fullNameKey !== '' && isset($seenNamesInFile[$fullNameKey])) {
+                $errors[] = 'ชื่อ-นามสกุลซ้ำกับแถวอื่นในไฟล์เดียวกัน';
             }
 
             // ตรวจสอบความซ้ำกับฐานข้อมูล
             $isDuplicateInDb = false;
             if ($email !== '' && isset($existingEmails[$email])) {
-                $errors[] = 'อีเมลนี้มีอยู่ในระบบแล้ว (จะข้ามแถวนี้)';
+                $errors[] = 'อีเมลนักศึกษานี้มีอยู่ในระบบแล้ว (จะข้ามแถวนี้)';
                 $isDuplicateInDb = true;
             }
             if ($studentCode !== '' && isset($existingCodes[$studentCode])) {
                 $errors[] = 'รหัสนักศึกษานี้มีอยู่ในระบบแล้ว (จะข้ามแถวนี้)';
+                $isDuplicateInDb = true;
+            }
+            if ($fullNameKey !== '' && isset($existingNames[$fullNameKey])) {
+                $errors[] = 'ชื่อ-นามสกุลนี้มีอยู่ในระบบแล้ว (จะข้ามแถวนี้)';
                 $isDuplicateInDb = true;
             }
 
@@ -154,6 +203,9 @@ class UserImportService
             }
             if ($studentCode !== '') {
                 $seenCodesInFile[$studentCode] = true;
+            }
+            if ($fullNameKey !== '') {
+                $seenNamesInFile[$fullNameKey] = true;
             }
 
             $isValid = empty($errors);
@@ -197,8 +249,10 @@ class UserImportService
      */
     public function validateFacultyRows(array $rows): array
     {
-        $existingEmails = User::pluck('email')->map(fn ($e) => strtolower($e))->flip()->toArray();
+        $existingEmails = User::pluck('email')->map(fn ($e) => strtolower(trim((string) $e)))->flip()->toArray();
+        $existingNames = $this->getExistingNormalizedNames(['faculty', 'dept_head']);
         $seenEmailsInFile = [];
+        $seenNamesInFile = [];
 
         $items = [];
         $validCount = 0;
@@ -206,10 +260,11 @@ class UserImportService
 
         foreach ($rows as $index => $row) {
             $errors = [];
-            $firstName = $row['first_name'] ?? '';
-            $lastName = $row['last_name'] ?? '';
-            $email = strtolower($row['email'] ?? '');
+            $firstName = trim($row['first_name'] ?? '');
+            $lastName = trim($row['last_name'] ?? '');
+            $email = strtolower(trim($row['email'] ?? ''));
             $role = strtolower(trim($row['role'] ?? 'faculty'));
+            $fullNameKey = ($firstName !== '' && $lastName !== '') ? $this->normalizeFullName($firstName, $lastName) : '';
 
             if ($firstName === '') {
                 $errors[] = 'กรุณาระบุชื่ออาจารย์';
@@ -230,15 +285,25 @@ class UserImportService
             if ($email !== '' && isset($seenEmailsInFile[$email])) {
                 $errors[] = 'อีเมลซ้ำกับแถวอื่นในไฟล์เดียวกัน';
             }
+            if ($fullNameKey !== '' && isset($seenNamesInFile[$fullNameKey])) {
+                $errors[] = 'ชื่อ-นามสกุลซ้ำกับแถวอื่นในไฟล์เดียวกัน';
+            }
 
             $isDuplicateInDb = false;
             if ($email !== '' && isset($existingEmails[$email])) {
                 $errors[] = 'อีเมลนี้มีอยู่ในระบบแล้ว (จะข้ามแถวนี้)';
                 $isDuplicateInDb = true;
             }
+            if ($fullNameKey !== '' && isset($existingNames[$fullNameKey])) {
+                $errors[] = 'ชื่อ-นามสกุลนี้มีอยู่ในระบบแล้ว (จะข้ามแถวนี้)';
+                $isDuplicateInDb = true;
+            }
 
             if ($email !== '') {
                 $seenEmailsInFile[$email] = true;
+            }
+            if ($fullNameKey !== '') {
+                $seenNamesInFile[$fullNameKey] = true;
             }
 
             $isValid = empty($errors);
@@ -282,20 +347,34 @@ class UserImportService
             $importedCount = 0;
             $skippedCount = 0;
 
-            foreach ($validRows as $row) {
-                $email = strtolower($row['email']);
-                $studentCode = $row['student_code'];
+            $existingEmails = User::pluck('email')->map(fn ($e) => strtolower(trim((string) $e)))->flip()->toArray();
+            $existingCodes = StudentProfile::whereNotNull('student_code')->pluck('student_code')->flip()->toArray();
+            $existingNames = $this->getExistingNormalizedNames(['student'], true);
 
-                // Double check duplicate in DB
-                if (User::where('email', $email)->exists() || StudentProfile::where('student_code', $studentCode)->exists()) {
+            foreach ($validRows as $row) {
+                $email = strtolower(trim((string) ($row['email'] ?? '')));
+                $studentCode = trim((string) ($row['student_code'] ?? ''));
+                $firstName = trim((string) ($row['first_name'] ?? ''));
+                $lastName = trim((string) ($row['last_name'] ?? ''));
+                $fullNameKey = $this->normalizeFullName($firstName, $lastName);
+
+                // ตรวจสอบความซ้ำซ้อนอีกครั้งทั้งอีเมล รหัสนักศึกษา และชื่อ-นามสกุล
+                if (
+                    $email === '' ||
+                    $studentCode === '' ||
+                    $fullNameKey === '' ||
+                    isset($existingEmails[$email]) ||
+                    isset($existingCodes[$studentCode]) ||
+                    isset($existingNames[$fullNameKey])
+                ) {
                     $skippedCount++;
 
                     continue;
                 }
 
-                // สร้าง User โดยรหัสผ่านเริ่มต้นคือนักศึกษา
+                // สร้าง User โดยรหัสผ่านเริ่มต้นคือรหัสนักศึกษา
                 $user = User::create([
-                    'name' => trim($row['first_name'].' '.$row['last_name']),
+                    'name' => trim($firstName.' '.$lastName),
                     'email' => $email,
                     'password' => Hash::make($studentCode), // รหัสผ่านเริ่มต้น = รหัสนักศึกษา
                     'role' => 'student',
@@ -317,8 +396,8 @@ class UserImportService
                     'user_id' => $user->id,
                     'advisor_id' => $advisorId,
                     'student_code' => $studentCode,
-                    'first_name' => $row['first_name'],
-                    'last_name' => $row['last_name'],
+                    'first_name' => $firstName,
+                    'last_name' => $lastName,
                     'program_name' => $row['program_name'] ?? 'เทคโนโลยีสารสนเทศ',
                     'year_level' => (int) ($row['year_level'] ?? 1),
                     'opt_in_employer' => true,
@@ -329,6 +408,9 @@ class UserImportService
                     ],
                 ]);
 
+                $existingEmails[$email] = true;
+                $existingCodes[$studentCode] = true;
+                $existingNames[$fullNameKey] = true;
                 $importedCount++;
             }
 
@@ -352,17 +434,28 @@ class UserImportService
             $skippedCount = 0;
             $defaultPassword = Hash::make('password123');
 
-            foreach ($validRows as $row) {
-                $email = strtolower($row['email']);
+            $existingEmails = User::pluck('email')->map(fn ($e) => strtolower(trim((string) $e)))->flip()->toArray();
+            $existingNames = $this->getExistingNormalizedNames(['faculty', 'dept_head']);
 
-                if (User::where('email', $email)->exists()) {
+            foreach ($validRows as $row) {
+                $email = strtolower(trim((string) ($row['email'] ?? '')));
+                $firstName = trim((string) ($row['first_name'] ?? ''));
+                $lastName = trim((string) ($row['last_name'] ?? ''));
+                $fullNameKey = $this->normalizeFullName($firstName, $lastName);
+
+                if (
+                    $email === '' ||
+                    $fullNameKey === '' ||
+                    isset($existingEmails[$email]) ||
+                    isset($existingNames[$fullNameKey])
+                ) {
                     $skippedCount++;
 
                     continue;
                 }
 
                 User::create([
-                    'name' => trim($row['first_name'].' '.$row['last_name']),
+                    'name' => trim($firstName.' '.$lastName),
                     'email' => $email,
                     'password' => $defaultPassword,
                     'role' => $row['role'],
@@ -370,6 +463,8 @@ class UserImportService
                     'email_verified_at' => now(),
                 ]);
 
+                $existingEmails[$email] = true;
+                $existingNames[$fullNameKey] = true;
                 $importedCount++;
             }
 

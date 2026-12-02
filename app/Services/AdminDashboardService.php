@@ -171,6 +171,7 @@ class AdminDashboardService
         ];
 
         $recentUsers = User::query()
+            ->with('studentProfile')
             ->latest()
             ->take(8)
             ->get();

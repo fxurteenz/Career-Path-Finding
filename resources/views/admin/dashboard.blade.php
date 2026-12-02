@@ -209,7 +209,8 @@
         </div>
 
         {{-- LENS 1: งานปฏิบัติการและคิวงานด่วน (Operations & Tasks) --}}
-        <div x-show="activeTab === 'operations'" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div x-show="activeTab === 'operations'" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
             {{-- คอลัมน์ซ้าย (2 Cols): คิวงานยื่นหลักฐานล่าสุด --}}
             <div class="lg:col-span-2 bg-surface rounded-2xl border border-border p-6 shadow-soft-sm">
@@ -364,38 +365,8 @@
 
         </div>
 
-        {{-- LENS 2: การเติบโตและกิจกรรมผู้ใช้ (Growth & User Activity) --}}
-        <div x-show="activeTab === 'growth'" x-cloak class="space-y-6" x-data="{ userRoleFilter: 'all' }">
-
-            {{-- 3 Summary Cards for Growth --}}
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                <div class="bg-surface rounded-2xl border border-border p-5 shadow-soft-sm">
-                    <span class="text-xs font-semibold text-muted">ผู้ใช้งานใหม่ใน 7 วันล่าสุด</span>
-                    <div class="text-2xl font-extrabold text-foreground mt-2 tabular-nums">
-                        +{{ number_format($growthMetrics['new_users_7d']) }}
-                    </div>
-                    <p class="text-xs text-emerald-600 mt-1">มีการลงทะเบียนหรือนำเข้าบัญชีใหม่</p>
-                </div>
-
-                <div class="bg-surface rounded-2xl border border-border p-5 shadow-soft-sm">
-                    <span class="text-xs font-semibold text-muted">การกระจายตัวของอาจารย์และบุคลากร</span>
-                    <div class="text-2xl font-extrabold text-foreground mt-2 tabular-nums">
-                        {{ number_format($summaryMetrics['total_faculty']) }}
-                    </div>
-                    <p class="text-xs text-muted mt-1">อาจารย์ผู้สอน & หัวหน้าสาขาวิชา</p>
-                </div>
-
-                <div class="bg-surface rounded-2xl border border-border p-5 shadow-soft-sm">
-                    <span class="text-xs font-semibold text-muted">ความสนใจของผู้ประกอบการ</span>
-                    <div class="text-2xl font-extrabold text-foreground mt-2 tabular-nums">
-                        {{ number_format($summaryMetrics['total_shortlists']) }}
-                    </div>
-                    <p class="text-xs text-muted mt-1">การคัดเลือกผู้สมัครที่ตรงสมรรถนะ</p>
-                </div>
-            </div>
-
-            {{-- Recent Users Table with Client-side Filter --}}
-            <div class="bg-surface rounded-2xl border border-border p-6 shadow-soft-sm">
+            {{-- ตารางรายชื่อบัญชีที่มีการสร้างหรือนำเข้าล่าสุด --}}
+            <div x-data="{ userRoleFilter: 'all' }" class="bg-surface rounded-2xl border border-border p-6 shadow-soft-sm">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
                     <div>
                         <h2 class="text-base font-bold text-foreground">ผู้ใช้งานล่าสุดในระบบ</h2>
@@ -431,6 +402,7 @@
                     <table class="w-full text-left text-xs">
                         <thead>
                             <tr class="border-b border-border text-muted font-semibold">
+                                <th class="pb-3 px-2">รหัสนักศึกษา</th>
                                 <th class="pb-3 px-2">ชื่อผู้ใช้</th>
                                 <th class="pb-3 px-2">อีเมล</th>
                                 <th class="pb-3 px-2">บทบาท</th>
@@ -442,6 +414,9 @@
                             @forelse ($growthMetrics['recent_users'] as $user)
                                 <tr x-show="userRoleFilter === 'all' || userRoleFilter === '{{ $user->role }}'"
                                     class="hover:bg-canvas/50 transition-colors">
+                                    <td class="py-3 px-2 font-mono text-muted tabular-nums">
+                                        {{ $user->studentProfile?->student_code ?? '-' }}
+                                    </td>
                                     <td class="py-3 px-2 font-medium text-foreground">
                                         <div class="flex items-center gap-2">
                                             <div class="w-6 h-6 rounded-lg bg-primary/10 text-primary font-bold text-[10px] flex items-center justify-center">
@@ -493,11 +468,42 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="py-8 text-center text-muted">ยังไม่มีข้อมูลผู้ใช้ในระบบ</td>
+                                    <td colspan="6" class="py-8 text-center text-muted">ยังไม่มีข้อมูลผู้ใช้ในระบบ</td>
                                 </tr>
                             @endforelse
                         </tbody>
                     </table>
+                </div>
+            </div>
+        </div>
+
+        {{-- LENS 2: การเติบโตและกิจกรรมผู้ใช้ (Growth & User Activity) --}}
+        <div x-show="activeTab === 'growth'" x-cloak class="space-y-6">
+
+            {{-- 3 Summary Cards for Growth --}}
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="bg-surface rounded-2xl border border-border p-5 shadow-soft-sm">
+                    <span class="text-xs font-semibold text-muted">ผู้ใช้งานใหม่ใน 7 วันล่าสุด</span>
+                    <div class="text-2xl font-extrabold text-foreground mt-2 tabular-nums">
+                        +{{ number_format($growthMetrics['new_users_7d']) }}
+                    </div>
+                    <p class="text-xs text-emerald-600 mt-1">มีการลงทะเบียนหรือนำเข้าบัญชีใหม่</p>
+                </div>
+
+                <div class="bg-surface rounded-2xl border border-border p-5 shadow-soft-sm">
+                    <span class="text-xs font-semibold text-muted">การกระจายตัวของอาจารย์และบุคลากร</span>
+                    <div class="text-2xl font-extrabold text-foreground mt-2 tabular-nums">
+                        {{ number_format($summaryMetrics['total_faculty']) }}
+                    </div>
+                    <p class="text-xs text-muted mt-1">อาจารย์ผู้สอน & หัวหน้าสาขาวิชา</p>
+                </div>
+
+                <div class="bg-surface rounded-2xl border border-border p-5 shadow-soft-sm">
+                    <span class="text-xs font-semibold text-muted">ความสนใจของผู้ประกอบการ</span>
+                    <div class="text-2xl font-extrabold text-foreground mt-2 tabular-nums">
+                        {{ number_format($summaryMetrics['total_shortlists']) }}
+                    </div>
+                    <p class="text-xs text-muted mt-1">การคัดเลือกผู้สมัครที่ตรงสมรรถนะ</p>
                 </div>
             </div>
         </div>

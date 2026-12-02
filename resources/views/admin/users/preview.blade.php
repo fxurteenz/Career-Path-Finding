@@ -60,7 +60,7 @@
         <div class="space-y-0.5">
             <p class="font-bold text-foreground">นโยบายความปลอดภัยและการข้ามข้อมูลซ้ำ (Duplicate Policy):</p>
             <p class="leading-relaxed">
-                ระบบจะทำการบันทึกเฉพาะแถวที่มีสถานะ <span class="font-semibold text-emerald-700">"พร้อมนำเข้า" (สีเขียว)</span> เท่านั้น แถวที่ตรวจพบว่าอีเมลหรือรหัสนักศึกษาซ้ำกับในระบบจะถูกข้ามเพื่อป้องกันการเขียนทับข้อมูลเดิม
+                ระบบจะทำการบันทึกเฉพาะแถวที่มีสถานะ <span class="font-semibold text-emerald-700">"พร้อมนำเข้า" (สีเขียว)</span> เท่านั้น แถวที่ตรวจพบว่าชื่อ-นามสกุล, อีเมล หรือรหัสนักศึกษาซ้ำกันในไฟล์หรือซ้ำกับในระบบจะถูกข้ามเพื่อป้องกันข้อมูลซ้ำซ้อน
             </p>
         </div>
     </div>
@@ -165,19 +165,24 @@
                 ยกเลิก
             </a>
 
-            <form action="{{ route('admin.users.import.confirm') }}" method="POST">
+            <form action="{{ route('admin.users.import.confirm') }}" method="POST"
+                x-data="{ isSubmitting: false }" @submit="isSubmitting = true">
                 @csrf
                 <input type="hidden" name="type" value="{{ $type }}">
                 {{-- ส่งเฉพาะแถวที่ is_valid = true เป็น JSON --}}
                 <input type="hidden" name="rows_json" value="{{ json_encode(array_values(array_filter($previewData['items'], fn($i) => $i['is_valid']))) }}">
 
                 <button type="submit"
-                    @disabled($previewData['valid_count'] === 0)
+                    :disabled="isSubmitting || {{ $previewData['valid_count'] === 0 ? 'true' : 'false' }}"
                     class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-primary hover:bg-primary-hover disabled:bg-muted/40 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors shadow-sm cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg x-show="!isSubmitting" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
-                    <span>ยืนยันการนำเข้า ({{ number_format($previewData['valid_count']) }} รายการ)</span>
+                    <svg x-show="isSubmitting" x-cloak class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                    </svg>
+                    <span x-text="isSubmitting ? 'กำลังบันทึกข้อมูลเข้าสู่ระบบ...' : 'ยืนยันการนำเข้า ({{ number_format($previewData['valid_count']) }} รายการ)'"></span>
                 </button>
             </form>
         </div>
