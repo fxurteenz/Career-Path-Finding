@@ -176,7 +176,7 @@
                     <ul class="space-y-2 text-muted">
                         <li class="flex items-start gap-2">
                             <code class="px-1.5 py-0.5 rounded bg-canvas font-mono text-[11px] text-primary">student_code</code>
-                            <span>รหัสนักศึกษา (ไม่ซ้ำ) <strong>ใช้เป็นรหัสผ่านเริ่มต้น</strong></span>
+                            <span>รหัสนักศึกษา 12 หลัก (ไม่ซ้ำ) <strong>ใช้เป็นรหัสผ่านเริ่มต้น</strong></span>
                         </li>
                         <li class="flex items-start gap-2">
                             <code class="px-1.5 py-0.5 rounded bg-canvas font-mono text-[11px] text-foreground">first_name</code>
@@ -199,8 +199,8 @@
                             <span>ชั้นปี (1, 2, 3, 4)</span>
                         </li>
                         <li class="flex items-start gap-2">
-                            <code class="px-1.5 py-0.5 rounded bg-canvas font-mono text-[11px] text-muted">advisor_email</code>
-                            <span>อีเมลอาจารย์ที่ปรึกษา (ไม่บังคับ)</span>
+                            <code class="px-1.5 py-0.5 rounded bg-canvas font-mono text-[11px] text-muted">section</code>
+                            <span>หมู่เรียน (ไม่บังคับ, เช่น 1, 2, 66/1)</span>
                         </li>
                     </ul>
                 </div>

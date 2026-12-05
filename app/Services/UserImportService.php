@@ -140,7 +140,8 @@ class UserImportService
             $lastName = trim($row['last_name'] ?? '');
             $email = strtolower(trim($row['email'] ?? ''));
             $programName = trim($row['program_name'] ?? 'เทคโนโลยีสารสนเทศ');
-            $yearLevel = (int) ($row['year_level'] ?? 1);
+            $yearLevelRaw = trim((string) ($row['year_level'] ?? ''));
+            $section = trim((string) ($row['section'] ?? ''));
             $advisorEmail = strtolower(trim($row['advisor_email'] ?? ''));
             $advisorId = null;
             $fullNameKey = ($firstName !== '' && $lastName !== '') ? $this->normalizeFullName($firstName, $lastName) : '';
@@ -148,6 +149,8 @@ class UserImportService
             // ตรวจสอบฟิลด์จำเป็น
             if ($studentCode === '') {
                 $errors[] = 'กรุณาระบุรหัสนักศึกษา';
+            } elseif (! preg_match('/^\d{12}$/', $studentCode)) {
+                $errors[] = 'รหัสนักศึกษาต้องเป็นตัวเลข 12 หลักเท่านั้น';
             }
             if ($firstName === '') {
                 $errors[] = 'กรุณาระบุชื่อจริง';
@@ -159,6 +162,19 @@ class UserImportService
                 $errors[] = 'กรุณาระบุอีเมล';
             } elseif (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $errors[] = 'รูปแบบอีเมลไม่ถูกต้อง';
+            }
+
+            // ตรวจสอบชั้นปี (1-4)
+            $yearLevel = null;
+            if ($yearLevelRaw === '' || ! ctype_digit($yearLevelRaw) || (int) $yearLevelRaw < 1 || (int) $yearLevelRaw > 4) {
+                $errors[] = 'กรุณาระบุชั้นปีเป็นตัวเลข 1–4';
+            } else {
+                $yearLevel = (int) $yearLevelRaw;
+            }
+
+            // ตรวจสอบหมู่เรียน (ไม่บังคับกรอก แต่หากระบุต้องไม่เกิน 50 ตัวอักษร)
+            if ($section !== '' && mb_strlen($section, 'UTF-8') > 50) {
+                $errors[] = 'หมู่เรียนต้องมีความยาวไม่เกิน 50 ตัวอักษร';
             }
 
             // ตรวจสอบอีเมลอาจารย์ที่ปรึกษา (ถ้ามีการระบุ)
@@ -224,7 +240,8 @@ class UserImportService
                 'last_name' => $lastName,
                 'email' => $email,
                 'program_name' => $programName !== '' ? $programName : 'เทคโนโลยีสารสนเทศ',
-                'year_level' => $yearLevel > 0 && $yearLevel <= 4 ? $yearLevel : 1,
+                'year_level' => $yearLevel ?? 1,
+                'section' => $section !== '' ? $section : null,
                 'advisor_email' => $advisorEmail,
                 'advisor_id' => $advisorId,
                 'status' => $status,
@@ -391,6 +408,8 @@ class UserImportService
                         ->value('id');
                 }
 
+                $section = trim((string) ($row['section'] ?? ''));
+
                 // สร้าง StudentProfile
                 StudentProfile::create([
                     'user_id' => $user->id,
@@ -399,7 +418,8 @@ class UserImportService
                     'first_name' => $firstName,
                     'last_name' => $lastName,
                     'program_name' => $row['program_name'] ?? 'เทคโนโลยีสารสนเทศ',
-                    'year_level' => (int) ($row['year_level'] ?? 1),
+                    'year_level' => in_array((int) ($row['year_level'] ?? 0), [1, 2, 3, 4], true) ? (int) $row['year_level'] : 1,
+                    'section' => $section !== '' ? $section : null,
                     'opt_in_employer' => true,
                     'visibility_settings' => [
                         'show_phone' => false,
@@ -481,9 +501,9 @@ class UserImportService
     public function generateStudentTemplateCsv(): string
     {
         $bom = "\xEF\xBB\xBF";
-        $header = "student_code,first_name,last_name,email,program_name,year_level,advisor_email\n";
-        $sample1 = "66070002,กิตติศักดิ์,รักการเรียน,kittisak.r@mail.kmutt.ac.th,เทคโนโลยีสารสนเทศ,2,faculty.sompong@mail.kmutt.ac.th\n";
-        $sample2 = "66070003,นภัสสร,เจริญสุข,napatsorn.c@mail.kmutt.ac.th,เทคโนโลยีสารสนเทศ,1,faculty.sompong@mail.kmutt.ac.th\n";
+        $header = "student_code,first_name,last_name,email,program_name,year_level,section\n";
+        $sample1 = "660700010002,กิตติศักดิ์,รักการเรียน,kittisak.r@mail.kmutt.ac.th,เทคโนโลยีสารสนเทศ,2,1\n";
+        $sample2 = "660700010003,นภัสสร,เจริญสุข,napatsorn.c@mail.kmutt.ac.th,เทคโนโลยีสารสนเทศ,1,2\n";
 
         return $bom.$header.$sample1.$sample2;
     }

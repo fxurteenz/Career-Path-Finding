@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FacultyController as AdminFacultyController;
+use App\Http\Controllers\Admin\StudentController as AdminStudentController;
 use App\Http\Controllers\Admin\UserImportController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
@@ -49,10 +51,24 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-        // การนำเข้าบัญชีผู้ใช้ CSV (F01)
+        // การนำเข้าบัญชีผู้ใช้ CSV เดิม (คงไว้ก่อนตามแผน F01)
         Route::get('/users/import', [UserImportController::class, 'index'])->name('users.import');
         Route::get('/users/import/template/{type}', [UserImportController::class, 'downloadTemplate'])->name('users.import.template');
         Route::post('/users/import/preview', [UserImportController::class, 'preview'])->name('users.import.preview');
         Route::post('/users/import/confirm', [UserImportController::class, 'confirm'])->name('users.import.confirm');
+
+        // หมวดหมู่จัดการข้อมูลนักศึกษา (F01)
+        Route::get('/students', [AdminStudentController::class, 'index'])->name('students.index');
+        Route::get('/students/import', [AdminStudentController::class, 'import'])->name('students.import');
+        Route::get('/students/import/template', [AdminStudentController::class, 'downloadTemplate'])->name('students.import.template');
+        Route::post('/students/import/preview', [AdminStudentController::class, 'preview'])->name('students.import.preview');
+        Route::post('/students/import/confirm', [AdminStudentController::class, 'confirm'])->name('students.import.confirm');
+
+        // หมวดหมู่จัดการข้อมูลอาจารย์ (F01)
+        Route::get('/faculty', [AdminFacultyController::class, 'index'])->name('faculty.index');
+        Route::get('/faculty/import', [AdminFacultyController::class, 'import'])->name('faculty.import');
+        Route::get('/faculty/import/template', [AdminFacultyController::class, 'downloadTemplate'])->name('faculty.import.template');
+        Route::post('/faculty/import/preview', [AdminFacultyController::class, 'preview'])->name('faculty.import.preview');
+        Route::post('/faculty/import/confirm', [AdminFacultyController::class, 'confirm'])->name('faculty.import.confirm');
     });
 });
