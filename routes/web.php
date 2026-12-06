@@ -63,6 +63,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/students/import/template', [AdminStudentController::class, 'downloadTemplate'])->name('students.import.template');
         Route::post('/students/import/preview', [AdminStudentController::class, 'preview'])->name('students.import.preview');
         Route::post('/students/import/confirm', [AdminStudentController::class, 'confirm'])->name('students.import.confirm');
+        Route::post('/students/bulk-assign-advisor', [AdminStudentController::class, 'bulkAssignAdvisor'])->name('students.bulk-assign-advisor');
+        Route::put('/students/{student}', [AdminStudentController::class, 'update'])->whereNumber('student')->name('students.update');
+        Route::delete('/students/{student}', [AdminStudentController::class, 'destroy'])->whereNumber('student')->name('students.destroy');
+        Route::get('/students/{student}/history', [AdminStudentController::class, 'history'])->whereNumber('student')->name('students.history');
+        Route::post('/students/{student}/rollback', [AdminStudentController::class, 'rollback'])->whereNumber('student')->name('students.rollback');
 
         // หมวดหมู่จัดการข้อมูลอาจารย์ (F01)
         Route::get('/faculty', [AdminFacultyController::class, 'index'])->name('faculty.index');
