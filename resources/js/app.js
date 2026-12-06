@@ -1,3 +1,4 @@
+import { initClickBurst } from './arcade';
 import {
     Chart,
     RadarController,
@@ -31,3 +32,6 @@ Chart.register(
 );
 
 window.Chart = Chart;
+
+// Micro-interaction ฝั่งผู้เรียน: ประกายเมื่อคลิกปุ่ม/ลิงก์ (ทำงานเฉพาะภายใน data-arcade)
+initClickBurst();

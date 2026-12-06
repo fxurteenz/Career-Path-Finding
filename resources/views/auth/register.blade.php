@@ -9,7 +9,7 @@
     {{-- โหลดฟอนต์ Prompt (สำหรับภาษาไทย) และ Plus Jakarta Sans (สำหรับละติน/ตัวเลข) --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
@@ -167,7 +167,7 @@
                             :class="role === 'employer' ? 'border-primary ring-2 ring-primary/20 bg-primary-light/20' : 'border-border bg-canvas hover:border-border-strong'"
                             class="p-3.5 rounded-xl border text-left transition-all relative flex flex-col justify-between group cursor-pointer">
                             <div class="flex items-start justify-between mb-2">
-                                <div class="w-9 h-9 rounded-xl bg-secondary/15 text-secondary-hover flex items-center justify-center">
+                                <div class="w-9 h-9 rounded-xl bg-secondary/15 text-secondary-text flex items-center justify-center">
                                     {{-- Authored SVG: Business / Building Icon --}}
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
