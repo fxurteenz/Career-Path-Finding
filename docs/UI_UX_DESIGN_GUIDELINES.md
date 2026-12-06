@@ -83,12 +83,12 @@
 | รหัสหน้าจอ | ชื่อหน้าจอหลัก | กลุ่มผู้ใช้หลัก | ฟีเจอร์ที่เกี่ยวข้องจาก SRS | จุดเด่นทาง UX/UI |
 |---|---|---|---|---|
 | **SCREEN-01** | Student Dashboard & Skill Overview | นักศึกษา, บุคคลภายนอก | **F06, F09, F10** | Bento Grid 6 กล่อง, เป้าหมายตำแหน่งงาน, % Match, วงแหวนทักษะ Bloom, กราฟพัฒนาการย้อนหลัง, ปุ่มลัดยื่นหลักฐาน |
-| **SCREEN-02** | Interactive Flowchart Learning Roadmap | นักศึกษา, บุคคลภายนอก | **F08** | ผังภาพโต้ตอบ 2 แทร็ก (ในหลักสูตรตาม Prerequisite + กิจกรรมเสริม), แนะนำวิชาปิด Must-have gap ก่อน |
+| **SCREEN-02** | Interactive Flowchart Learning Roadmap | นักศึกษา, บุคคลภายนอก | **F08** | ผังภาพโต้ตอบ 2 แทร็ก (ในหลักสูตรเรียงตามขั้น Prerequisite + กิจกรรมเสริม), แนะนำวิชาปิด Must-have gap ก่อน |
 | **SCREEN-03** | Competency Resume & Privacy / Share Modal | นักศึกษา, บุคคลภายนอก | **F12, F13, F14** | เรซูเม่สไตล์สมรรถนะ, Radar Chart, ตัวนับยอดวิว, ปุ่ม Export PDF ภาษาไทย, ลิงก์แชร์ Token, สวิตช์ Opt-in PDPA |
 | **SCREEN-04** | Unified Faculty Dashboard | อาจารย์ผู้สอน, ที่ปรึกษา | **F02, F04, F05** | แดชบอร์ด 2 แท็บ ("วิชาที่ฉันสอน" + "นักศึกษาในที่ปรึกษา"), นำเข้าเกรด CSV พร้อม Pre-validation, Badge งานค้าง |
 | **SCREEN-05** | Evidence Verification Queue & Review Modal | อาจารย์ที่ปรึกษา, หน.สาขา | **F11** | ตารางคิวงานตรวจ, Drawer พรีวิวหลักฐานและไฟล์แนบ, ปรับระดับ Bloom 1–4 หรือปฏิเสธพร้อมเหตุผล, อนุมัติแบบกลุ่ม |
 | **SCREEN-06** | Employer Talent Search & Filter | ผู้ประกอบการ (HR) | **F15, F16** | ตัวกรองทักษะ IT และระดับ Bloom ขั้นต่ำ, ค้นหาเฉพาะผู้ Opt-in, ป้ายกำกับ นศ. vs บุคคลภายนอก, รายการ Shortlist, ปุ่ม Express Interest |
-| **SCREEN-07** | Analytics & Curriculum Gap Dashboard | แอดมิน, หัวหน้าสาขา | **F17** | บอร์ดสถิติ 4 รายงาน: สถิติการใช้งาน, งานตรวจค้าง, Curriculum Gap เทียบตลาด, ส่งออก Anonymized CSV เพื่องานวิจัย |
+| **SCREEN-07** | Analytics & Curriculum Gap Dashboard *(Post-MVP — S08)* | แอดมิน, หัวหน้าสาขา | **S08** *(ย้ายจาก F17)* | บอร์ดสถิติ 4 รายงาน: สถิติการใช้งาน, งานตรวจค้าง, Curriculum Gap เทียบตลาด, ส่งออก Anonymized CSV เพื่องานวิจัย |
 
 ---
 
@@ -383,18 +383,17 @@ Design an interactive Visual Flowchart Learning Roadmap page for the "Career-Pat
 Theme & Aesthetics:
 - Visual Flowchart with a modern Dark Sidebar (#18181B) and Light Workspace (#F8FAFC).
 - High visual hierarchy: Clear separation of 2 distinct learning tracks:
-  1. แทร็กที่ 1: รายวิชาในหลักสูตร (Academic Track) - Organized strictly by Prerequisites and Terms (ปี 1 เทอม 1 ถึง ปี 4 เทอม 2), prioritizing courses that close Must-Have Skill Gaps first.
+  1. แทร็กที่ 1: รายวิชาในหลักสูตร (Academic Track) - Organized strictly by Prerequisite Tiers (ขั้นที่ 1: วิชาพื้นฐาน -> ขั้นที่ 2: วิชาต่อยอดตาม Prerequisite -> ขั้นที่ 3...), prioritizing courses that close Must-Have Skill Gaps first.
   2. แทร็กที่ 2: กิจกรรมเสริมและวุฒิบัตรสากล (Extracurricular & Industry Certifications) - Recommending competitions, hackathons, and global certs (AWS, Google Cloud, Cisco) curated in SkillLevels to boost skills to Bloom Level 3 and Level 4.
 - Node States:
   * Passed/Completed (bg-white border-2 border-emerald-400 with green checkmark and earned Bloom level pill)
-  * Recommended Next (bg-gradient-to-r from-purple-50 to-amber-50 border-2 border-purple-500 shadow-md with pulsing "แนะนำลงเทอมนี้" pill)
+  * Recommended Next (bg-gradient-to-r from-purple-50 to-amber-50 border-2 border-purple-500 shadow-md with pulsing "แนะนำเรียนถัดไป" pill)
   * Locked/Prerequisite Not Met (bg-slate-100 border border-slate-300 opacity-60 with padlock icon)
 - Connectors: Clean curved SVG bezier arrows showing prerequisite dependencies between course nodes.
 
 Key UI Elements:
-- Filter & Simulation Bar at Top:
+- Filter Bar at Top:
   * Dropdown: "เป้าหมาย: Data Analyst (Bloom L2-3)"
-  * Toggle: "โหมดจำลอง (What-If Simulation Mode F09)"
   * Legend: Passed (Mint), Recommended (Purple), Locked (Gray), Must-Have Gap closer (Amber badge).
 - Flowchart Canvas: Interactive pan/zoom area containing the 2 tracks side-by-side or stacked with distinct color-coded lane headers.
 - Course Node Details on Click (Right Drawer or Tooltip): Course code, title, prerequisites, mapped IT skills with expected Bloom level cap, and grade conversion rule.
@@ -413,15 +412,12 @@ Key UI Elements:
       </div>
     </div>
 
-    <!-- Filter & Track Switcher -->
+    <!-- Filter & Legend -->
     <div class="flex items-center gap-3">
       <span class="text-xs text-[#64748B] font-medium hidden sm:inline">สัญลักษณ์:</span>
       <span class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-[#A7F3D0] text-[#065F46]">✓ ผ่านแล้ว</span>
-      <span class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-[#EDE9FE] text-[#7C3AED] ring-2 ring-[#7C3AED]">★ แนะนำเทอมนี้</span>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-[#EDE9FE] text-[#7C3AED] ring-2 ring-[#7C3AED]">★ แนะนำเรียนถัดไป</span>
       <span class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-[#F1F5F9] text-[#64748B]">🔒 ติดเงื่อนไข</span>
-      <button class="ml-2 bg-[#F59E0B] hover:bg-[#D97706] text-black font-semibold text-xs px-5 py-2 rounded-full transition shadow-sm">
-        เปิดโหมด What-If
-      </button>
     </div>
   </header>
 
@@ -437,10 +433,10 @@ Key UI Elements:
         <span class="text-xs text-[#64748B]">จัดลำดับเพื่อปิด Must-Have Gap ก่อน</span>
       </div>
 
-      <!-- Term Group: ปี 2 เทอม 2 (Current / Recommended) -->
+      <!-- Prerequisite Tier 1 / Recommended Next -->
       <div class="space-y-4">
         <h3 class="text-xs font-bold uppercase tracking-wider text-[#7C3AED] bg-[#EDE9FE] inline-block px-3 py-1 rounded-full">
-          ภาคการศึกษา 2/2566 (เทอมถัดไปที่ต้องลงทะเบียน)
+          ขั้นที่ 1–2: รายวิชาที่พร้อมลงเรียนได้ทันที (ผ่าน Prerequisite แล้ว)
         </h3>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -475,16 +471,16 @@ Key UI Elements:
             <p class="text-xs text-[#64748B] mt-2">Prerequisite: ไม่มี</p>
             <div class="mt-4 pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
               <span class="text-xs font-medium text-[#64748B]">ทักษะเป้าหมาย:</span>
-              <span class="bg-[#DDD6FE] text-[#5B21B6] text-xs font-bold px-2.5 py-0.5 rounded-full">DBDS Level 2</span>
+              <span class="bg-[#DDD6FE] text-[#5B21B6] text-xs font-bold px-2.5 py-0.5 rounded-full">IT-DBDS Level 2</span>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Term Group: ปี 3 (Future / Prerequisite locked) -->
+      <!-- Prerequisite Tier 3 (Future / Prerequisite locked) -->
       <div class="space-y-4 pt-4">
         <h3 class="text-xs font-bold uppercase tracking-wider text-[#64748B] bg-[#F1F5F9] inline-block px-3 py-1 rounded-full">
-          ภาคการศึกษา 1/2567 (ปี 3)
+          ขั้นที่ 3: รายวิชาขั้นสูง (รอผ่าน Prerequisite ก่อน)
         </h3>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1046,12 +1042,12 @@ Candidate Results Grid:
 
 ---
 
-### SCREEN-07: แดชบอร์ดสถิติและรายงานเพื่อการวิจัย (Analytics & Curriculum Gap Dashboard)
+### SCREEN-07: แดชบอร์ดสถิติและรายงานเพื่อการวิจัย (Analytics & Curriculum Gap Dashboard — Post-MVP `S08`)
 
 #### A. Figma AI Design Prompt
 ```text
 Role & Context:
-Design the Administrator and Department Head Analytics Dashboard for curriculum improvement and institutional research [Feature F17].
+Design the Administrator and Department Head Analytics Dashboard for curriculum improvement and institutional research [Feature S08, deferred to Post-MVP].
 
 Theme & Aesthetics:
 - Deep Analytics Bento Grid combining KPI counters, Curriculum Gap Radar/Bar charts, and Research Data Exporting.
