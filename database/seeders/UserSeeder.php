@@ -71,11 +71,12 @@ class UserSeeder extends Seeder
             ['user_id' => $studentUser->id],
             [
                 'advisor_id' => $facultyUser->id,
-                'student_code' => '66070001',
+                'student_code' => '660700010001',
                 'first_name' => 'สมชาย',
                 'last_name' => 'สายชล',
                 'program_name' => 'เทคโนโลยีสารสนเทศ',
                 'year_level' => 3,
+                'section' => '1',
                 'phone' => '0812345678',
                 'linkedin_url' => 'https://linkedin.com/in/somchai',
                 'opt_in_employer' => true,

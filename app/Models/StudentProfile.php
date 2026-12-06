@@ -24,6 +24,7 @@ class StudentProfile extends Model
         'last_name',
         'program_name',
         'year_level',
+        'section',
         'phone',
         'linkedin_url',
         'opt_in_employer',

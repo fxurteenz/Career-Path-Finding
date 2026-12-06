@@ -54,6 +54,50 @@
                 </a>
 
                 <div class="pt-4 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted/70">
+                    จัดการข้อมูลนักศึกษา
+                </div>
+
+                {{-- จัดการรายชื่อนักศึกษา (F01) --}}
+                <a href="{{ route('admin.students.index') }}"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {{ request()->routeIs('admin.students.index') ? 'bg-primary text-white shadow-xs font-semibold' : 'text-sidebar-muted hover:bg-sidebar-surface hover:text-white' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <span>จัดการรายชื่อนักศึกษา</span>
+                </a>
+
+                {{-- นำเข้ารายชื่อนักศึกษา (F01) --}}
+                <a href="{{ route('admin.students.import') }}"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {{ request()->routeIs('admin.students.import*') ? 'bg-primary text-white shadow-xs font-semibold' : 'text-sidebar-muted hover:bg-sidebar-surface hover:text-white' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                    <span>นำเข้ารายชื่อนักศึกษา</span>
+                </a>
+
+                <div class="pt-4 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted/70">
+                    จัดการข้อมูลอาจารย์
+                </div>
+
+                {{-- จัดการรายชื่ออาจารย์ (F01) --}}
+                <a href="{{ route('admin.faculty.index') }}"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {{ request()->routeIs('admin.faculty.index') ? 'bg-primary text-white shadow-xs font-semibold' : 'text-sidebar-muted hover:bg-sidebar-surface hover:text-white' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    <span>จัดการรายชื่ออาจารย์</span>
+                </a>
+
+                {{-- นำเข้ารายชื่ออาจารย์ (F01) --}}
+                <a href="{{ route('admin.faculty.import') }}"
+                    class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {{ request()->routeIs('admin.faculty.import*') ? 'bg-primary text-white shadow-xs font-semibold' : 'text-sidebar-muted hover:bg-sidebar-surface hover:text-white' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                    <span>นำเข้ารายชื่ออาจารย์</span>
+                </a>
+
+                <div class="pt-4 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted/70">
                     การจัดการข้อมูลหลัก (Master Data)
                 </div>
 
@@ -75,13 +119,13 @@
                     <span>นำเข้ารายวิชา & เกรด</span>
                 </a>
 
-                {{-- นำเข้าบัญชีผู้ใช้ (F01) --}}
+                {{-- นำเข้าบัญชีผู้ใช้เดิม (F01) --}}
                 <a href="{{ route('admin.users.import') }}"
                     class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors {{ request()->routeIs('admin.users.*') ? 'bg-primary text-white shadow-xs font-semibold' : 'text-sidebar-muted hover:bg-sidebar-surface hover:text-white' }}">
                     <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                     </svg>
-                    <span>นำเข้าบัญชีผู้ใช้ CSV</span>
+                    <span>นำเข้าบัญชีผู้ใช้ CSV (เดิม)</span>
                 </a>
 
                 <div class="pt-4 pb-1 px-3 text-[11px] font-semibold uppercase tracking-wider text-sidebar-muted/70">
