@@ -4,7 +4,8 @@
 @source '../../storage/framework/views/*.php';
 @source '../views/**/*.blade.php';
 
-@theme {
+/* ใช้ static เพื่อให้ตัวแปร CSS ทุกตัวถูกสร้างเสมอ (JS เช่น Chart.js อ่านค่าสีจาก :root ได้) */
+@theme static {
     /* -------------------------------------------------------------
      * Typography (ฟอนต์ระบบ: Prompt สำหรับภาษาไทย + Plus Jakarta Sans)
      * ----------------------------------------------------------- */
@@ -12,17 +13,48 @@
     --font-heading: 'Prompt', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
 
     /* -------------------------------------------------------------
-     * Brand Core: ม่วง (Electric Violet) + เหลืองอำพัน (Vibrant Amber)
+     * Brand Core: สีประจำมหาวิทยาลัยราชภัฏบุรีรัมย์ ม่วง (Royal Purple) + เหลือง (Golden Yellow)
      * ----------------------------------------------------------- */
-    --color-primary: #7c3aed;
-    --color-primary-hover: #6d28d9;
+    --color-primary: #5b21b6;
+    --color-primary-hover: #4c1d95;
     --color-primary-light: #ede9fe;
     --color-primary-foreground: #ffffff;
 
-    --color-secondary: #f59e0b;
-    --color-secondary-hover: #d97706;
-    --color-secondary-light: #fef3c7;
-    --color-secondary-foreground: #18181b;
+    /* ม่วงสว่าง: ปลายไล่สีของหลอด EXP และกราฟ (กลุ่ม 30% สีม่วง) */
+    --color-primary-bright: #8b5cf6;
+
+    /* ม่วงลาเวนเดอร์กลาง: ไฮไลต์หัวข้อ, เทปกาว, สีที่เลือกข้อความ (กลุ่ม 30% สีม่วง) */
+    --color-primary-soft: #ddd6fe;
+
+    /* พื้นกระดาษโทนม่วงจางมาก สำหรับฝั่งผู้เรียน (กลุ่ม 60% สีพื้น) */
+    --color-paper: #faf8ff;
+
+    /* ม่วงเข้มพิเศษสำหรับแถบเมนูข้างฝั่งผู้เรียน (Student Sidebar) */
+    --color-primary-deep: #2e1065;
+    --color-primary-deep-surface: #3f1d7a;
+    --color-primary-deep-border: #4c2a8f;
+    --color-primary-deep-muted: #c4b5fd;
+
+    --color-secondary: #facc15;
+    --color-secondary-hover: #eab308;
+    --color-secondary-light: #fef9c3;
+    --color-secondary-foreground: #1e1033;
+    /* เหลืองทองเข้มสำหรับ "ตัวอักษร" บนพื้นขาว (เหลืองสดอ่านไม่ออกบนพื้นขาว) */
+    --color-secondary-text: #a16207;
+
+    /* -------------------------------------------------------------
+     * Bubblegum: สีชมพูเสริม (ประมาณ 3%) ใช้ตกแต่งเท่านั้น
+     * ห้ามใช้กับป้ายสถานะ/ธงเตือน เพื่อไม่ให้สับสนกับ neon-rose (Must-Have)
+     * ----------------------------------------------------------- */
+    --color-bubblegum: #f9a8d4;
+    --color-bubblegum-text: #be185d;
+
+    /* -------------------------------------------------------------
+     * Ink: ม่วงเกือบดำ ใช้กับเส้นขอบหนาและเงาทึบสไตล์สติกเกอร์ (แทนสีดำสนิท)
+     * ----------------------------------------------------------- */
+    --color-ink: #1e1033;
+    /* ข้อความรอง/คำอธิบายฝั่งผู้เรียน: เทาเข้มอมม่วง อ่านง่ายกว่า muted (contrast ~8:1) */
+    --color-ink-muted: #4b4763;
 
     /* -------------------------------------------------------------
      * Dark Sidebar Tokens (แถบเมนูข้างสีเข้มลึก สไตล์ Dashboard LMS)
@@ -73,6 +105,234 @@
     --shadow-soft-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.05);
     --shadow-soft-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
     --shadow-soft-lg: 0 16px 32px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+
+    /* -------------------------------------------------------------
+     * Hard Shadow & Spring Motion (สไตล์การ์ดกระดาษ/สติกเกอร์ ฝั่งผู้เรียน)
+     * เงาทึบแบบเลื่อนตำแหน่ง ไม่เบลอ ใช้สี ink เท่านั้น
+     * ----------------------------------------------------------- */
+    --shadow-hard-sm: 2px 2px 0 0 var(--color-ink);
+    --shadow-hard: 4px 4px 0 0 var(--color-ink);
+    --shadow-hard-lg: 6px 6px 0 0 var(--color-ink);
+
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* -------------------------------------------------------------
+     * Micro-interaction Animations (ฝั่งผู้เรียน)
+     * กติกา: ขยับเฉพาะ "ภาชนะ/ของตกแต่ง" ห้ามทำให้ตัวเลขหรือข้อความที่ต้องอ่านเปลี่ยนค่า
+     * ----------------------------------------------------------- */
+    --animate-pop-in: pop-in 520ms var(--ease-spring) backwards;
+    --animate-bump: bump 420ms var(--ease-spring);
+    --animate-wiggle: wiggle 420ms ease-in-out;
+    --animate-shine: shine 1100ms ease-out 1300ms both;
+    --animate-ring-draw: ring-draw 1000ms ease-out 300ms backwards;
+    --animate-bar-grow: bar-grow 900ms var(--ease-spring) 250ms backwards;
+    --animate-star-pop: star-pop 650ms var(--ease-spring) 550ms backwards;
+
+    /* การ์ดเด้งขึ้นตอนโหลดหน้า (ไล่จังหวะด้วย animation-delay)
+       ใช้ fill-mode backwards (ไม่ใช่ both) เพื่อให้ animation หลุดออกเมื่อจบ ตัวหนังสือในการ์ดจะกลับมาคมชัด */
+    @keyframes pop-in {
+        from {
+            opacity: 0;
+            transform: translateY(14px) scale(0.98);
+        }
+    }
+
+    /* เด้งย้ำเมื่อค่ามีการเปลี่ยน เช่น สลับ Target Class */
+    @keyframes bump {
+        40% {
+            transform: scale(1.07);
+        }
+    }
+
+    /* ส่ายเบา ๆ บอกว่า "ยังใช้ไม่ได้" สำหรับเมนูที่ยังไม่เปิด */
+    @keyframes wiggle {
+        0%,
+        100% {
+            transform: rotate(0deg);
+        }
+        25% {
+            transform: rotate(-7deg);
+        }
+        75% {
+            transform: rotate(7deg);
+        }
+    }
+
+    /* แสงวิ่งผ่านหลอด EXP หนึ่งรอบหลังโหลด */
+    @keyframes shine {
+        from {
+            transform: translateX(-120%);
+        }
+        to {
+            transform: translateX(420%);
+        }
+    }
+
+    /* วาดวงแหวน Job Match จาก 0 ไปค่าจริง (ตัวเลข % แสดงค่าจริงตลอด) */
+    @keyframes ring-draw {
+        from {
+            stroke-dasharray: 0 100;
+        }
+    }
+
+    /* หลอด EXP ค่อย ๆ เติมจากซ้าย */
+    @keyframes bar-grow {
+        from {
+            transform: scaleX(0);
+        }
+    }
+
+    /* ดาวเลเวลเด้งออกมาเหมือนได้รับรางวัล */
+    @keyframes star-pop {
+        from {
+            transform: scale(0) rotate(-90deg);
+        }
+    }
+}
+
+/* -------------------------------------------------------------
+ * พื้นหลังกระดาษกราฟเคลื่อนที่ (Moving Graph Paper) แบบเดียวกับ Quizzone แต่ช้ากว่า
+ * - เลเยอร์ fixed อยู่หลังเนื้อหา (z-index -1) คลิกทะลุได้
+ * - ::before ใหญ่กว่าจอ 1 ไทล์ทุกด้าน แล้วเลื่อนทแยงทีละ 160px (= 1 ไทล์ของ background.svg) จึงวนต่อกันเนียน
+ * - ใช้ transform (GPU) ไม่ใช้ background-position เพื่อไม่ให้หน้ากระตุก
+ * - ความเร็ว 160px / 16s ≈ 10px/วินาที (Quizzone 30px/วินาที) เพราะหน้านี้ต้องอ่านข้อมูล
+ * - กดเมาส์ค้าง (.is-pressed) ซูม 1.05 แบบสปริง เฉพาะอุปกรณ์ที่มีเมาส์
+ * - prefers-reduced-motion: หยุดนิ่ง (กฎรวมท้ายไฟล์)
+ * ----------------------------------------------------------- */
+.arcade-grid {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    transition: scale 500ms var(--ease-spring);
+}
+
+.arcade-grid::before {
+    content: '';
+    position: absolute;
+    top: -160px;
+    left: -160px;
+    width: calc(100% + 320px);
+    height: calc(100% + 320px);
+    background-image: url('../images/background.svg');
+    background-size: 160px 160px;
+    background-repeat: repeat;
+    animation: grid-drift 16s linear infinite;
+    will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .arcade-grid.is-pressed {
+        scale: 1.05;
+    }
+}
+
+@keyframes grid-drift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(160px, 160px, 0);
+    }
+}
+
+/* -------------------------------------------------------------
+ * เส้นปากกาใต้หัวข้อการ์ด (Marker Underline) — ฟีลจดสมุด
+ * วางเส้นหนา ~0.28em "ใต้" ตัวอักษร (เว้น padding ให้สระล่างภาษาไทย ุ ู) จึงไม่ทับตัวหนังสือ
+ * ปาดจากซ้ายไปขวาตอนโหลดหน้า; line-height 1.75 กันเส้นชนบรรทัดถัดไปเมื่อหัวข้อขึ้นบรรทัดใหม่
+ * ----------------------------------------------------------- */
+@utility marker-highlight {
+    padding-bottom: 0.38em;
+    line-height: 1.75;
+    background-image: linear-gradient(var(--color-primary-soft), var(--color-primary-soft));
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 0.28em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: marker-draw 700ms ease-out 400ms backwards;
+}
+
+@keyframes marker-draw {
+    from {
+        background-size: 0% 0.28em;
+    }
+}
+
+/* -------------------------------------------------------------
+ * Custom Cursor ฝั่งผู้เรียน (ใช้กับ element ที่มี data-arcade)
+ * - เปิดเฉพาะอุปกรณ์ที่มีเมาส์ (pointer: fine) มือถือ/แท็บเล็ตไม่ได้รับผล
+ * - ช่องกรอกข้อความยังใช้ I-beam และของที่กดไม่ได้ยังเป็น not-allowed ตามมาตรฐาน
+ * - เขียนนอก @layer โดยตั้งใจ เพื่อให้ชนะ utility cursor-* ของ Tailwind
+ * ----------------------------------------------------------- */
+@media (pointer: fine) {
+    [data-arcade] {
+        cursor: url('../images/cursors/arrow.svg') 4 3, default;
+    }
+
+    [data-arcade] :where(a[href], button:not(:disabled), select:not(:disabled), summary, label[for], [role='button'], .cursor-pointer) {
+        cursor: url('../images/cursors/pointer.svg') 12 3, pointer;
+    }
+
+    [data-arcade] :where(input:not([type='checkbox'], [type='radio'], [type='button'], [type='submit']), textarea, [contenteditable='true']) {
+        cursor: text;
+    }
+
+    [data-arcade] :where(:disabled, [aria-disabled='true'], .cursor-not-allowed) {
+        cursor: not-allowed;
+    }
+}
+
+/* -------------------------------------------------------------
+ * Click Burst: ประกายเล็ก ๆ ตรงจุดที่คลิกปุ่ม/ลิงก์ (สร้างโดย resources/js/arcade.js)
+ * ----------------------------------------------------------- */
+.arcade-burst {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 70;
+}
+
+.arcade-burst__dot {
+    position: absolute;
+    top: -3.5px;
+    left: -3.5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    border: 1.5px solid var(--color-ink);
+    background-color: var(--dot-color, var(--color-primary));
+    animation: burst 520ms var(--ease-spring) forwards;
+}
+
+@keyframes burst {
+    to {
+        transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.3);
+        opacity: 0;
+    }
+}
+
+/* -------------------------------------------------------------
+ * เคารพการตั้งค่า "ลดการเคลื่อนไหว" ของผู้ใช้: ปิดทุก animation ฝั่งผู้เรียน
+ * ----------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    [data-arcade] *,
+    [data-arcade] *::before,
+    [data-arcade] *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    /* ไม่ซูมพื้นหลังกระดาษกราฟตอนกดเมาส์ (กันอาการเวียนหัว) */
+    .arcade-grid.is-pressed {
+        scale: none !important;
+    }
 }
 
 /* ซ่อน element ของ Alpine.js ก่อนที่ Alpine จะพร้อมทำงาน */

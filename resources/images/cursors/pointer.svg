@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <!-- Cursor สำหรับสิ่งที่กดได้: มือถุงมือขาว ขอบ ink + ข้อมือสีม่วง + ประกายเหลืองเล็ก ๆ (accent 10%) -->
+  <!-- Hotspot = ปลายนิ้วชี้ (12, 3) ตั้งค่าใน app.css -->
+  <defs>
+    <g id="hand">
+      <rect x="9.5" y="2.5" width="5" height="15" rx="2.5"/>
+      <rect x="14" y="9.5" width="4.5" height="9" rx="2.25"/>
+      <rect x="18" y="10.5" width="4.5" height="9" rx="2.25"/>
+      <rect x="22" y="12" width="4" height="8.5" rx="2"/>
+      <rect x="9.5" y="14" width="16.5" height="12" rx="5"/>
+      <rect x="4.2" y="14.5" width="5" height="9.5" rx="2.5" transform="rotate(-38 6.7 19.2)"/>
+    </g>
+  </defs>
+  <!-- เงาทึบ ink เลื่อน 1.2px -->
+  <use href="#hand" transform="translate(1.2 1.2)" fill="#1e1033" stroke="#1e1033" stroke-width="3"/>
+  <!-- เส้นขอบรวม (วาดเส้นหนาก่อน แล้วถมสีขาวทับ จะได้ขอบรอบนอกเส้นเดียว) -->
+  <use href="#hand" fill="#1e1033" stroke="#1e1033" stroke-width="3"/>
+  <use href="#hand" fill="#ffffff"/>
+  <!-- ร่องนิ้ว -->
+  <path d="M14.1 12.2v3.6M18.2 13.2v3.4M22.2 14.6v3.2" stroke="#1e1033" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- ข้อมือสีม่วง -->
+  <rect x="10.5" y="24.8" width="14.5" height="5" rx="1.6" fill="#5b21b6" stroke="#1e1033" stroke-width="1.5"/>
+  <!-- ประกายเหลือง -->
+  <path d="M21.5 2.2l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#facc15" stroke="#1e1033" stroke-width="0.9" stroke-linejoin="round"/>
+</svg>

@@ -32,7 +32,7 @@
 
         <div class="bg-surface rounded-2xl border border-border p-5 shadow-soft-sm">
             <span class="text-xs font-semibold text-muted">รายชื่อใน Shortlist</span>
-            <p class="text-3xl font-extrabold text-secondary-hover mt-2 tabular-nums">{{ $shortlistCount }}</p>
+            <p class="text-3xl font-extrabold text-secondary-text mt-2 tabular-nums">{{ $shortlistCount }}</p>
             <p class="text-xs text-muted mt-1">พร้อมส่งออก CSV ใน F16</p>
         </div>
 

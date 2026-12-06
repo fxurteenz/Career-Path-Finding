@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <!-- Cursor ปกติฝั่งผู้เรียน: ลูกศรม่วงประจำมหาวิทยาลัย ขอบขาว + เงาทึบ ink (สไตล์สติกเกอร์) -->
+  <!-- Hotspot = ปลายลูกศร (4, 3) ตั้งค่าใน app.css -->
+  <path d="M5.6 4.6v19.2l5.1-4.6 3.4 7.7 3.5-1.6-3.3-7.5h7z" fill="#1e1033"/>
+  <path d="M4 3v19.2l5.1-4.6 3.4 7.7 3.5-1.6-3.3-7.5h7z" fill="#5b21b6" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+</svg>
