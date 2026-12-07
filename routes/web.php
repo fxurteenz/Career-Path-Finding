@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FacultyController as AdminFacultyController;
 use App\Http\Controllers\Admin\StudentController as AdminStudentController;
@@ -77,5 +78,14 @@ Route::middleware('auth')->group(function () {
         Route::get('/faculty/import/template', [AdminFacultyController::class, 'downloadTemplate'])->name('faculty.import.template');
         Route::post('/faculty/import/preview', [AdminFacultyController::class, 'preview'])->name('faculty.import.preview');
         Route::post('/faculty/import/confirm', [AdminFacultyController::class, 'confirm'])->name('faculty.import.confirm');
+
+        // การจัดการและนำเข้ารายวิชา CSV (F04)
+        Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
+        Route::post('/courses', [CourseController::class, 'store'])->name('courses.store');
+        Route::get('/courses/template', [CourseController::class, 'downloadTemplate'])->name('courses.template');
+        Route::post('/courses/import/preview', [CourseController::class, 'preview'])->name('courses.import.preview');
+        Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
+        Route::put('/courses/{course}', [CourseController::class, 'update'])->name('courses.update');
+        Route::delete('/courses/{course}', [CourseController::class, 'destroy'])->name('courses.destroy');
     });
 });
