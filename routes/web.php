@@ -83,6 +83,17 @@ Route::middleware('auth')->group(function () {
         Route::get('/faculty/import/template', [AdminFacultyController::class, 'downloadTemplate'])->name('faculty.import.template');
         Route::post('/faculty/import/preview', [AdminFacultyController::class, 'preview'])->name('faculty.import.preview');
         Route::post('/faculty/import/confirm', [AdminFacultyController::class, 'confirm'])->name('faculty.import.confirm');
+        Route::get('/faculty/{faculty}', [AdminFacultyController::class, 'show'])->whereNumber('faculty')->name('faculty.show');
+        Route::put('/faculty/{faculty}', [AdminFacultyController::class, 'update'])->whereNumber('faculty')->name('faculty.update');
+        Route::delete('/faculty/{faculty}', [AdminFacultyController::class, 'destroy'])->whereNumber('faculty')->name('faculty.destroy');
+        Route::get('/faculty/{faculty}/history', [AdminFacultyController::class, 'history'])->whereNumber('faculty')->name('faculty.history');
+        Route::post('/faculty/{faculty}/rollback', [AdminFacultyController::class, 'rollback'])->whereNumber('faculty')->name('faculty.rollback');
+        Route::get('/faculty/{faculty}/advisees/candidates', [AdminFacultyController::class, 'candidateAdvisees'])->whereNumber('faculty')->name('faculty.advisees.candidates');
+        Route::post('/faculty/{faculty}/advisees/add', [AdminFacultyController::class, 'addAdvisees'])->whereNumber('faculty')->name('faculty.advisees.add');
+        Route::post('/faculty/{faculty}/advisees/manage', [AdminFacultyController::class, 'manageAdvisees'])->whereNumber('faculty')->name('faculty.advisees.manage');
+        Route::get('/faculty/{faculty}/courses/candidates', [AdminFacultyController::class, 'candidateCourses'])->whereNumber('faculty')->name('faculty.courses.candidates');
+        Route::post('/faculty/{faculty}/courses/add', [AdminFacultyController::class, 'addCourses'])->whereNumber('faculty')->name('faculty.courses.add');
+        Route::post('/faculty/{faculty}/courses/remove', [AdminFacultyController::class, 'removeCourses'])->whereNumber('faculty')->name('faculty.courses.remove');
 
         // การจัดการและนำเข้ารายวิชา CSV (F04)
         Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
