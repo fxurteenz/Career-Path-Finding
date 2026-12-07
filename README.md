@@ -4,7 +4,7 @@
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack 🛠
 * **Backend:** PHP 8.3, Laravel 11/12, Livewire v4
 * **Frontend:** Blade Templates, Alpine.js, Tailwind CSS v4, Vite
 * **Database:** MySQL 8.0
@@ -12,32 +12,18 @@
 
 ---
 
-## 📋 สรุปเปรียบเทียบ: ทำครั้งเดียว vs ทำทุกครั้ง
+## 1. ขั้นตอนหลัง Clone Porject และ Run ครั้งแรก 🚀
 
-| ขั้นตอน | ทำครั้งเดียว (Setup แรกเริ่ม) | ทำทุกครั้ง (เมื่อเริ่มพัฒนา) | คำสั่ง |
-|---|:---:|:---:|---|
-| สร้างไฟล์ `.env` | ✅ | ❌ | `cp .env.example .env` |
-| สร้างและ Build Containers | ✅ | ❌ | `docker compose up -d --build` |
-| ติดตั้ง Composer (`vendor/`) | ✅ (หรือเมื่อมี package ใหม่) | ❌ | `docker compose exec app composer install` |
-| สร้าง Application Key | ✅ | ❌ | `docker compose exec app php artisan key:generate` |
-| ติดตั้ง NPM Packages | ✅ (หรือเมื่อมี package ใหม่) | ❌ | `npm install` |
-| รัน Migrate & Seed ข้อมูล | ✅ | ❌ | `docker compose exec app php artisan migrate --seed` |
-| สตาร์ต Docker Containers | ❌ | ✅ | `docker compose up -d` |
-| รัน Vite Asset Hot-reload | ❌ | ✅ | `npm run dev` |
-| จัดระเบียบโค้ดก่อน Commit | ❌ | ✅ | `./vendor/bin/pint` |
-| หยุดทำงาน Containers เมื่อเลิกงาน | ❌ | ✅ | `docker compose down` |
+ทำเฉพาะตอนที่เพิ่ง Clone โปรเจกต์ลงเครื่องใหม่ หรือ Setup สภาพแวดล้อมใหม่ตั้งแต่ต้น
 
----
-
-## 🚀 1. ขั้นตอนที่ทำครั้งเดียว (Initial Setup - One-Time Only)
-
-ทำเฉพาะตอนที่เพิ่ง Clone โปรเจกต์ลงเครื่องใหม่ หรือ Setup สภาพแวดล้อมใหม่ตั้งแต่ต้น:
+> ⚠️ **ถ้าทำขั้นตอนในหัวข้อนี้ครบแล้ว หลังจากนี้ให้ไปทำขั้นตอนที่ 2. ได้เลย**
 
 ### 1.1 คัดลอกและตรวจสอบไฟล์ Environment (`.env`)
 ```bash
 cp .env.example .env
 ```
-ตรวจสอบให้แน่ใจว่าการตั้งค่า Database ในไฟล์ `.env` ชี้ไปยัง Docker Container:
+แก้ไขไฟล์ตั้งค่า Database ในไฟล์ `.env` ชี้ไปยัง Docker Container
+
 ```env
 APP_NAME="Career-Path-Finding"
 APP_URL=http://localhost:8000
@@ -59,9 +45,9 @@ docker compose up -d --build
 > - `career_path_app` (PHP 8.3-FPM + Composer + Node.js)
 > - `career_path_mysql` (MySQL 8.0 ฐานข้อมูลหลัก พอร์ต 3306)
 
-### 1.3 ติดตั้ง PHP Dependencies (แก้ปัญหา `vendor/autoload.php: No such file`)
+### 1.3 ติดตั้ง PHP Dependencies (หรือเมื่อเจอปัญหา `vendor/autoload.php: No such file`)
 ```bash
-docker compose exec app composer install
+docker compose exec career_path_app composer install
 ```
 *(ขั้นตอนนี้จะดาวน์โหลดไลบรารีทั้งหมดมาเก็บที่โฟลเดอร์ `vendor/` ซึ่งใน Git จะถูก ignore ไว้)*
 
@@ -71,31 +57,33 @@ docker compose exec app php artisan key:generate
 ```
 
 ### 1.5 ติดตั้ง Frontend Packages (Node.js & Tailwind CSS v4)
-แนะนำให้รันบนเครื่อง Host หากมี Node.js ติดตั้งไว้:
 ```bash
-npm install
+docker compose exec app npm install
+# หรือ
+docker exec career_path_app npm install
 ```
-*(หรือรันผ่าน Docker: `docker compose exec app npm install`)*
 
 ### 1.6 สร้างตารางฐานข้อมูลและข้อมูลตั้งต้น (Migration & Seeders)
+```bash
+docker compose exec app php artisan migrate --seed
+```
 > [!CAUTION]
 > **Tech Lead เป็นผู้รับผิดชอบดูแล Database เพียงผู้เดียว**  
 > ⚠️ **ห้ามรันคำสั่ง `migrate:fresh`, `migrate:reset` หรือ `db:wipe` เด็ดขาด**  
 > ให้รันเฉพาะคำสั่ง migrate ปกติพร้อม seed ข้อมูลเริ่มต้น:
-```bash
-docker compose exec app php artisan migrate --seed
-```
 
 ---
 
 ## 💻 2. ขั้นตอนที่ทำทุกครั้งเมื่อเริ่มพัฒนา (Daily Development Workflow)
 
-ทำทุกครั้งเมื่อเปิดเครื่องมาเริ่มงานพัฒนาในแต่ละวัน:
+ทำทุกครั้งเมื่อเปิดเครื่องมาเริ่มงานพัฒนาในแต่ละวัน
 
-### 2.1 ดึงโค้ดล่าสุดและตรวจสอบ Branch
+### 2.1 ดึงโค้ดล่าสุดและตรวจสอบ Branch (ข้ามได้ถ้า fetch และ pull ผ่าน IDE)
 ```bash
+git fetch
 git pull origin main
-git checkout -b feat/Fxx-short-description   # หากเริ่มทำ Feature ใหม่
+# หากเริ่มทำ Feature ใหม่ให้สร้าง branch ด้วยคำสั่ง
+git checkout -b ชื่อbranch   
 # หรือสลับไปยัง branch ที่กำลังพัฒนาอยู่ เช่น:
 # git checkout feat/F10-evidence-upload-form
 ```
@@ -108,7 +96,9 @@ docker compose up -d
 ### 2.3 รัน Vite Dev Server สำหรับคอมไพล์ CSS / JS
 เปิด Terminal อีกหน้าต่าง แล้วรัน:
 ```bash
-npm run dev
+docker compose exec app npm run dev
+# หรือ
+docker exec career_path_app npm run dev
 ```
 *(จะช่วยให้ระบบ Hot-reload หน้าเว็บอัตโนมัติเมื่อมีการแก้ไขไฟล์ Blade หรือ Tailwind CSS)*
 
@@ -116,7 +106,7 @@ npm run dev
 - **URL เว็บไซต์:** [http://localhost:8000](http://localhost:8000)
 - **Database Connection:** `localhost:3306` (เชื่อมต่อจากโปรแกรมภายนอก เช่น DBeaver, DataGrip, TablePlus ด้วย User: `career_user` / รหัสผ่าน: `career_secret_password`)
 
-### 2.5 รันคำสั่ง Artisan ระหว่างการพัฒนา
+### 2.5 คำสั่ง Artisan ที่ใช้ระหว่างการพัฒนา
 คำสั่ง `php artisan` ทั้งหมดต้องสั่งผ่าน Docker Container `app`:
 ```bash
 # ตัวอย่าง: สร้าง Form Request (Validation ตามมาตรฐาน SRS)
@@ -133,7 +123,8 @@ docker compose exec app bash
 1. จัดระเบียบโค้ดให้ตรงตามมาตรฐาน PSR-12:
    ```bash
    ./vendor/bin/pint
-   # หรือ docker compose exec app ./vendor/bin/pint
+   # หรือ 
+   docker compose exec app ./vendor/bin/pint
    ```
 2. ตรวจสอบว่าได้ใส่ `declare(strict_types=1);` และ Comment ภาษาไทยในโค้ดที่สร้างใหม่
 3. ทำการ Commit ตามรูปแบบ Conventional Commits เช่น:
@@ -165,7 +156,7 @@ docker compose down
 
 ## ⚠️ กฎเหล็กและข้อกำหนดสำคัญในการพัฒนา (Strict Policies)
 
-> สมาชิกทุกคนต้องอ่านและปฏิบัติตาม [AGENTS.md](file:///Users/mac/workspaces/Career-Path-Finding/AGENTS.md) อย่างเคร่งครัด
+> สมาชิกทุกคนต้องอ่านและปฏิบัติตามอย่างเคร่งครัด
 
 1. **สถาปัตยกรรม Backend:**
    - **Skinny Controller:** รับคำสั่งและส่งต่อเท่านั้น ห้ามเขียน Business Logic ยาวเหยียดใน Controller
@@ -180,3 +171,6 @@ docker compose down
    - บังคับใส่ `declare(strict_types=1);` ที่บรรทัดแรกของไฟล์ PHP ทุกไฟล์
    - กำหนด Type Hinting สำหรับ Parameter และ Return Type ทุกจุด
    - เขียน DocBlock และ Comment อธิบายตรรกะเป็น **ภาษาไทย**
+---
+
+***ขมิบก่อน Run*** 🍑 
