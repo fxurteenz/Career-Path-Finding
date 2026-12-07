@@ -50,18 +50,18 @@ $studentNavGroups = [
     {{-- 0. พื้นหลังกระดาษกราฟเคลื่อนที่ (ตกแต่งเท่านั้น อยู่หลังเนื้อหาและคลิกทะลุได้) --}}
     <div aria-hidden="true" class="arcade-grid" :class="gridPressed ? 'is-pressed' : ''"></div>
 
-    {{-- 1. แถบเมนูด้านข้างสำหรับ Desktop (ม่วงเข้มประจำมหาวิทยาลัย + เมนูที่เลือกเป็นสีเหลือง) --}}
-    <aside class="w-72 bg-primary-deep text-white min-h-screen p-4 hidden md:flex md:flex-col justify-between shrink-0 border-r-2 border-ink sticky top-0 h-screen">
+    {{-- 1. แถบเมนูด้านข้างสำหรับ Desktop (พื้นเทาอ่อน + ขอบหมึก, เมนูที่เลือกเป็นสติกเกอร์ม่วง) --}}
+    <aside class="w-72 bg-paper-deep text-ink min-h-screen p-4 hidden md:flex md:flex-col justify-between shrink-0 border-r-2 border-ink sticky top-0 h-screen">
         <div class="space-y-6">
             {{-- โลโก้ --}}
             <a href="{{ route('student.dashboard') }}"
-                class="flex items-center gap-3 px-2 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
-                <div class="w-10 h-10 rounded-xl bg-secondary border-2 border-ink flex items-center justify-center text-ink font-extrabold text-lg shadow-hard-sm -rotate-3 group-hover:rotate-0 transition-transform duration-300 ease-spring motion-reduce:transition-none shrink-0">
+                class="flex items-center gap-3 px-2 group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <div class="w-10 h-10 rounded-xl bg-primary border-2 border-ink flex items-center justify-center text-white font-extrabold text-lg shadow-hard-sm -rotate-3 group-hover:rotate-0 transition-transform duration-300 ease-spring motion-reduce:transition-none shrink-0">
                     CP
                 </div>
                 <div class="min-w-0">
-                    <span class="font-heading font-bold text-base text-white tracking-wide block leading-tight">CareerPath</span>
-                    <span class="text-xs text-primary-deep-muted font-medium block">Competency Hub</span>
+                    <span class="font-heading font-bold text-base text-ink tracking-wide block leading-tight">CareerPath</span>
+                    <span class="text-xs text-ink-muted font-medium block">Competency Hub</span>
                 </div>
             </a>
 
@@ -69,7 +69,7 @@ $studentNavGroups = [
             <nav aria-label="เมนูหลักผู้เรียน" class="space-y-1.5 text-sm font-medium">
                 <a href="{{ route('student.dashboard') }}"
                     aria-current="{{ request()->routeIs('student.dashboard') ? 'page' : 'false' }}"
-                    class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary {{ request()->routeIs('student.dashboard') ? 'bg-primary-light text-primary-deep border-2 border-ink shadow-hard-sm font-bold' : 'text-primary-deep-muted hover:bg-primary-deep-surface hover:text-white' }}">
+                    class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary {{ request()->routeIs('student.dashboard') ? 'bg-primary text-white border-2 border-ink shadow-hard-sm font-bold' : 'text-ink-muted hover:bg-secondary/50 hover:text-ink' }}">
                     <svg class="w-5 h-5 shrink-0 transition-transform duration-300 ease-spring group-hover:-rotate-12 group-hover:scale-110" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
@@ -81,20 +81,20 @@ $studentNavGroups = [
                 </a>
 
                 @foreach ($studentNavGroups as $group)
-                <div class="pt-4 pb-1 px-3 text-xs font-semibold tracking-wider text-primary-deep-muted">
+                <div class="pt-4 pb-1 px-3 text-xs font-semibold tracking-wider text-ink-muted">
                     {{ $group['heading'] }}
                 </div>
 
                 @foreach ($group['items'] as $navItem)
                 <span role="link" aria-disabled="true" title="กำลังพัฒนา — พร้อมใช้งานเร็วๆ นี้"
-                    class="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-primary-deep-muted/85 cursor-not-allowed select-none">
+                    class="group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-ink-muted/80 cursor-not-allowed select-none">
                     <span class="flex items-center gap-3 min-w-0">
                         <svg class="w-5 h-5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $navItem['icon'] }}" />
                         </svg>
                         <span class="whitespace-nowrap truncate">{{ $navItem['label'] }}</span>
                     </span>
-                    <span class="text-xs px-2 py-0.5 rounded-full bg-primary-deep-surface border border-primary-deep-border text-primary-deep-muted shrink-0 whitespace-nowrap group-hover:animate-wiggle">เร็วๆ นี้</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-surface border border-ink/20 text-ink-muted shrink-0 whitespace-nowrap group-hover:animate-wiggle">เร็วๆ นี้</span>
                 </span>
                 @endforeach
                 @endforeach
@@ -102,18 +102,18 @@ $studentNavGroups = [
         </div>
 
         {{-- โปรไฟล์ผู้ใช้งานและปุ่มออกจากระบบ --}}
-        <div class="pt-4 border-t border-primary-deep-border space-y-3">
+        <div class="pt-4 border-t border-ink/15 space-y-3">
             <div class="flex items-center gap-3 px-2">
                 <div class="w-9 h-9 rounded-full bg-primary-light border-2 border-ink flex items-center justify-center text-xs font-extrabold text-primary-deep shrink-0">
                     {{ mb_substr(Auth::user()->name ?? 'S', 0, 1) }}
                 </div>
 
                 <div class="min-w-0 flex-1 text-xs">
-                    <p class="truncate font-semibold text-white">
+                    <p class="truncate font-semibold text-ink">
                         {{ Auth::user()->name }}
                     </p>
 
-                    <p class="truncate text-primary-deep-muted">
+                    <p class="truncate text-ink-muted">
                         {{ Auth::user()->isExternal() ? 'บุคคลภายนอก' : 'นักศึกษา IT' }}
                     </p>
                 </div>
@@ -126,7 +126,7 @@ $studentNavGroups = [
                     aria-haspopup="dialog"
                     aria-controls="change-password-dialog"
                     title="เปลี่ยนรหัสผ่าน"
-                    class="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-primary-deep-muted transition-colors hover:bg-primary-deep-surface hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                    class="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-secondary/50 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <svg
                         class="size-5"
                         aria-hidden="true"
@@ -146,7 +146,7 @@ $studentNavGroups = [
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit"
-                    class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-full text-xs font-semibold bg-primary-deep-surface hover:bg-rose-500/20 text-primary-deep-muted hover:text-rose-200 border border-primary-deep-border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                    class="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-full text-xs font-semibold bg-surface hover:bg-neon-rose text-ink hover:text-neon-rose-text border-2 border-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <svg class="w-4 h-4 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
                     </svg>
@@ -275,18 +275,18 @@ $studentNavGroups = [
             x-transition:leave="transition ease-in duration-150 motion-reduce:transition-none"
             x-transition:leave-start="translate-x-0"
             x-transition:leave-end="translate-x-full"
-            class="relative w-72 max-w-[85vw] bg-primary-deep text-white h-full p-5 flex flex-col justify-between border-l-2 border-ink overflow-y-auto">
+            class="relative w-72 max-w-[85vw] bg-paper-deep text-ink h-full p-5 flex flex-col justify-between border-l-2 border-ink overflow-y-auto">
             <div class="space-y-5">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-secondary border-2 border-ink flex items-center justify-center text-ink font-extrabold text-sm -rotate-3">CP</div>
+                        <div class="w-9 h-9 rounded-xl bg-primary border-2 border-ink flex items-center justify-center text-white font-extrabold text-sm -rotate-3">CP</div>
                         <div>
-                            <p class="font-heading font-bold text-sm text-white leading-tight">CareerPath</p>
-                            <p class="text-xs text-primary-deep-muted">เมนูทั้งหมด</p>
+                            <p class="font-heading font-bold text-sm text-ink leading-tight">CareerPath</p>
+                            <p class="text-xs text-ink-muted">เมนูทั้งหมด</p>
                         </div>
                     </div>
                     <button type="button" @click="mobileNavOpen = false" aria-label="ปิดเมนู"
-                        class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-primary-deep-muted hover:text-white hover:bg-primary-deep-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                        class="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl text-ink-muted hover:text-ink hover:bg-secondary/50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                         </svg>
@@ -295,7 +295,7 @@ $studentNavGroups = [
 
                 <nav class="space-y-1.5 text-sm font-medium">
                     <a href="{{ route('student.dashboard') }}" @click="mobileNavOpen = false"
-                        class="min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-primary-light text-primary-deep border-2 border-ink shadow-hard-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                        class="min-h-[44px] flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-primary text-white border-2 border-ink shadow-hard-sm font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <svg class="w-5 h-5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
                         </svg>
@@ -304,32 +304,32 @@ $studentNavGroups = [
                     </a>
 
                     @foreach ($studentNavGroups as $group)
-                    <div class="pt-3 pb-1 px-3 text-xs font-semibold text-primary-deep-muted">{{ $group['heading'] }}</div>
+                    <div class="pt-3 pb-1 px-3 text-xs font-semibold text-ink-muted">{{ $group['heading'] }}</div>
 
                     @foreach ($group['items'] as $navItem)
-                    <span role="link" aria-disabled="true" class="group min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-primary-deep-muted/85 cursor-not-allowed">
+                    <span role="link" aria-disabled="true" class="group min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-ink-muted/80 cursor-not-allowed">
                         <span class="flex items-center gap-3 min-w-0">
                             <svg class="w-5 h-5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $navItem['icon'] }}" />
                             </svg>
                             <span class="whitespace-nowrap truncate">{{ $navItem['label'] }}</span>
                         </span>
-                        <span class="text-xs px-2 py-0.5 rounded-full bg-primary-deep-surface border border-primary-deep-border text-primary-deep-muted shrink-0 whitespace-nowrap group-hover:animate-wiggle">เร็วๆ นี้</span>
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-surface border border-ink/20 text-ink-muted shrink-0 whitespace-nowrap group-hover:animate-wiggle">เร็วๆ นี้</span>
                     </span>
                     @endforeach
                     @endforeach
                 </nav>
             </div>
 
-            <div class="pt-4 border-t border-primary-deep-border space-y-3">
+            <div class="pt-4 border-t border-ink/15 space-y-3">
                 <div class="px-2 text-xs">
-                    <p class="font-semibold text-white truncate">{{ Auth::user()->name }}</p>
-                    <p class="text-primary-deep-muted truncate">{{ Auth::user()->isExternal() ? 'บุคคลภายนอก' : 'นักศึกษา IT' }}</p>
+                    <p class="font-semibold text-ink truncate">{{ Auth::user()->name }}</p>
+                    <p class="text-ink-muted truncate">{{ Auth::user()->isExternal() ? 'บุคคลภายนอก' : 'นักศึกษา IT' }}</p>
                 </div>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit"
-                        class="w-full min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-full text-xs font-semibold bg-primary-deep-surface hover:bg-rose-500/20 text-primary-deep-muted hover:text-rose-200 border border-primary-deep-border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+                        class="w-full min-h-[44px] flex items-center justify-center gap-2 px-3 py-2.5 rounded-full text-xs font-semibold bg-surface hover:bg-neon-rose text-ink hover:text-neon-rose-text border-2 border-ink transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                         <span>ออกจากระบบ</span>
                     </button>
                 </form>
