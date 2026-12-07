@@ -7,7 +7,8 @@ colors:
   primary-light: "#ede9fe"
   primary-bright: "#8b5cf6"
   primary-soft: "#ddd6fe"
-  paper: "#faf8ff"
+  paper: "#fafafa"
+  paper-deep: "#f4f4f5"
   primary-deep: "#2e1065"
   primary-deep-surface: "#3f1d7a"
   primary-deep-border: "#4c2a8f"
@@ -118,8 +119,8 @@ components:
     rounded: "{rounded.pill}"
     padding: "8px 16px"
   sidebar-student:
-    backgroundColor: "{colors.primary-deep}"
-    textColor: "{colors.surface}"
+    backgroundColor: "{colors.paper-deep}"
+    textColor: "{colors.ink}"
 ---
 
 # Design System: Career-Path-Finding
@@ -132,7 +133,7 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Career-Path-Finding
-Colors: primary: primary #5b21b6 (BRU Royal Purple); secondary: secondary #facc15 (BRU Golden Yellow, reward accent only); accent: bubblegum #f9a8d4 (decoration accent only); neutral: paper #faf8ff; neutral: ink #1e1033; neutral: sidebar #18181b (staff portals); tertiary: neon-mint #a7f3d0; tertiary: neon-cyan #bae6fd; tertiary: neon-lavender #ddd6fe (+4 more in the sidecar)
+Colors: primary: primary #5b21b6 (BRU Royal Purple); secondary: secondary #facc15 (BRU Golden Yellow, reward accent only); accent: bubblegum #f9a8d4 (decoration accent only); neutral: paper #fafafa; neutral: ink #1e1033; neutral: sidebar #18181b (staff portals); tertiary: neon-mint #a7f3d0; tertiary: neon-cyan #bae6fd; tertiary: neon-lavender #ddd6fe (+4 more in the sidecar)
 Fonts: Prompt (display, headline, title); Plus Jakarta Sans (body, label)
 Spacing: xs 0.25rem, sm 0.5rem, md 1rem, lg 1.5rem, xl 2rem
 Radius: pill 9999px, bento 1.25rem, card 1rem, field 0.75rem, badge 9999px
@@ -142,20 +143,20 @@ Scope:
 - Notebook Arcade styling (ink borders, hard shadows, graph paper, stickers) applies to the student/external area only. Staff portals (admin, faculty, employer) keep the soft style: dark zinc sidebar, 1px slate borders, `shadow-soft-*`.
 Rules:
 - The 60/30/7/3 Rule (student). Purple leads; yellow and pink are rare.
-  - **60% neutral:** `surface` white cards on `paper` (#FAF8FF), with lavender-grey graph lines.
-  - **30% purple family:** `primary-deep` sidebar, `primary` actions and active states, `primary-bright` for gradient ends, `primary-soft` for the heading marker and text selection, `primary-light` for pills and active nav.
+  - **60% neutral:** `surface` white cards on `paper` (#FAFAFA), with neutral grey graph lines.
+  - **30% purple family:** `primary` actions and active states (including the active sidebar item), `primary-bright` for gradient ends, `primary-soft` for the heading marker and text selection, `primary-light` for pills and active nav.
   - **7% yellow (reward):** only for "reward" moments: the CP logo seal, the level star sticker, the EXP tip dot, the star icon in the LV pill, the activity "Boss Quest" track, the radar target fill, and click-burst sparks (2 of 8).
   - **3% Bubblegum pink (decoration):** `bubblegum` (#F9A8D4) is a playful accent only: the hero tape strip (`bg-bubblegum/90`), the active-nav dot, and click-burst sparks (2 of 8). Use `text-bubblegum-text` (#BE185D) if pink text is ever required.
   - Pink is never a status colour (not error, warning or success; those stay with the neon pastels such as `neon-rose`), never a button background, and never a large surface.
-  - Yellow is never a large surface, a button background, or a text colour on white; use `text-secondary-text` (#A16207) when gold text is required.
+  - Saturated `secondary` yellow is never a large surface, a button background, or a text colour on white; use `text-secondary-text` (#A16207) when gold text is required.
 - The Ink Not Black Rule. Thick outlines and hard shadows use `ink` (#1E1033, near-black purple), never pure `#000`, so the sticker look stays on-brand.
-- The Notebook Canvas Rule (student). The page background is the `.arcade-grid` layer (`<div aria-hidden="true" class="arcade-grid">`, the first child of `<body>` in the student layout): thin lavender-grey graph-paper lines from `resources/images/background.svg` (32px minor cells `#EBE6F7`, 160px major lines `#D8CFEE`) on `paper`. The layer is `position: fixed; z-index: -1; pointer-events: none`. Cards stay solid white on top, so the grid only shows in the gutters and never sits behind text.
+- The Notebook Canvas Rule (student). The page background is the `.arcade-grid` layer (`<div aria-hidden="true" class="arcade-grid">`, the first child of `<body>` in the student layout): thin neutral grey graph-paper lines from `resources/images/background.svg` (32px minor cells `#ECECEC`, 160px major lines `#DCDCDC`) on `paper`. The layer is `position: fixed; z-index: -1; pointer-events: none`. Cards stay solid white on top, so the grid only shows in the gutters and never sits behind text.
 - The Moving Graph Paper Rule (student). The grid's `::before` drifts diagonally one tile (160px) every 16s (`grid-drift`, linear, `translate3d` so it runs on the GPU). While the mouse is held down the whole grid zooms to `scale: 1.05` with `ease-spring` (fine pointers only; Alpine `gridPressed` on `<body>`). It is the only animation allowed to loop forever, because it is background decoration and never carries information. Under reduced motion it stands still and does not zoom.
 - The Sticker Card Rule (student). Top-level cards: `bg-surface rounded-bento border-2 border-ink shadow-hard`. Tiles nested inside a card: `bg-paper border border-ink/15`, with no shadow. Badges and pills: `border border-ink`. Empty or "coming soon" states: `border-2 border-dashed border-ink/30`.
 - The Hover Lift Rule (student). Bento cards lift with `hover:-translate-y-1 hover:shadow-hard-lg` and `ease-spring`. Sticker buttons lift on hover and press flat on click (`active:translate-y-0 active:shadow-none`). Every motion pairs with `motion-reduce:` overrides.
 - The Marker Highlight Rule. Card headings wrap their text in `<span class="marker-highlight">`, a thick lavender (`primary-soft`) marker stroke (0.28em) drawn **below** the text, never behind the glyphs, so the heading keeps full ink contrast. It draws in from left to right on load and repeats on every wrapped line (`box-decoration-break: clone`). Use it on headings only, never on body copy.
 - The Playful Tilt Rule. Small decorative tilts (`-rotate-3` on the avatar or logo tile, `rotate-12` on the level star sticker, the lavender tape strip on the hero card) are allowed on decorative elements only, never on text blocks, form fields or data.
-- The Purple Anchor Rule (student). The student sidebar and mobile drawer use `bg-primary-deep` with `text-primary-deep-muted` for secondary text. The active item is a lavender sticker (`bg-primary-light text-primary-deep border-2 border-ink shadow-hard-sm`) with a small Bubblegum pink dot. The mobile bottom-nav active tab is `bg-primary text-white`. Staff portals keep the Dark Anchor zinc sidebar (`sidebar` #18181B).
+- The Grey Notebook Sidebar Rule (student). The student sidebar and mobile drawer use light neutral grey `bg-paper-deep` (#F4F4F5) with `text-ink`, `text-ink-muted` for secondary text, and a 2px `border-ink` edge. Full purple, cream-yellow and white sidebars were tried; purple read as too heavy and white merged with the cards, so light grey separates navigation from the white content cards while keeping the focus on them. The CP logo is a purple sticker (`bg-primary text-white border-2 border-ink`). The active item is a purple sticker (`bg-primary text-white border-2 border-ink shadow-hard-sm`) with a small Bubblegum pink dot; hover is `bg-secondary/50`. "Coming soon" chips and the logout button are white (`bg-surface`) with ink borders. Focus rings use `ring-primary` (consistent with the rest of the student area). `primary-deep*` tokens are no longer used by the sidebar. The mobile bottom-nav active tab is `bg-primary text-white`. Staff portals keep the Dark Anchor zinc sidebar (`sidebar` #18181B).
 - The Rarity of Glow Rule. Neon pastel accents are strictly reserved for earned Bloom level badges, radar vertices, and alert flags; card surfaces stay white so achievements pop.
 - The Loopless Clarity Rule. Thai headings and body text use the modern loopless `Prompt`, loaded in weights 300–800. Pixel or display fonts are not used because they cannot render Thai.
 - The Sharp Text Rule (student). Text must look crisp:
@@ -189,7 +190,7 @@ Motion:
 - ease-spring: `cubic-bezier(0.34, 1.56, 0.64, 1)`, a slight overshoot for lifts, presses, pops and bumps (200–650ms)
 - Durations: hover 200–300ms · entrance 520ms · progress draw 900–1000ms · burst 520ms · grid drift 16s per tile. Nothing loops forever, except the background grid drift.
 Contrast (WCAG AA, checked):
-- white on primary ≈ 9:1 · primary on primary-light ≈ 7.5:1 · ink on secondary ≈ 11.7:1 · secondary-text on white ≈ 4.9:1 · primary-deep-muted on primary-deep ≈ 8.3:1 · ink-muted on white ≈ 8.8:1 (on paper ≈ 8.4:1) · bubblegum-text on white ≈ 6.0:1 · ink on bubblegum ≈ 9.8:1
+- white on primary ≈ 9:1 · primary on primary-light ≈ 7.5:1 · ink on secondary ≈ 11.7:1 · secondary-text on white ≈ 4.9:1 · ink-muted on white ≈ 8.8:1 (on paper ≈ 8.4:1) · bubblegum-text on white ≈ 6.0:1 · ink on bubblegum ≈ 9.8:1
 Don't:
 - Don't use yellow (`secondary`) as a text or thin-line colour on white; it fails contrast. Use `text-secondary-text` or `ink`.
 - Don't use pure black (`#000`) or blurred dark drop shadows. Hard shadows are `ink` with zero blur, and only in the student area.
