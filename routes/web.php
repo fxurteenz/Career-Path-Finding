@@ -53,11 +53,26 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
 
-        // การนำเข้าบัญชีผู้ใช้ CSV เดิม (คงไว้ก่อนตามแผน F01)
+        // การจัดการข้อมูลตำแหน่งงานและทักษะ Bloom (F03)
         Route::get('/job-roles', [JobRoleController::class, 'index'])->name('job-roles.index');
+        Route::post('/job-roles', [JobRoleController::class, 'store'])->name('job-roles.store');
+        Route::put('/job-roles/{jobRole}', [JobRoleController::class, 'update'])->name('job-roles.update');
+        Route::delete('/job-roles/{jobRole}', [JobRoleController::class, 'destroy'])->name('job-roles.destroy');
         Route::post('/job-roles/{jobRole}/confirm', [JobRoleController::class, 'confirm'])->name('job-roles.confirm');
         Route::get('/job-roles/{jobRole}/skills', [JobRoleController::class, 'editSkills'])->name('job-roles.skills.edit');
         Route::put('/job-roles/{jobRole}/skills', [JobRoleController::class, 'updateSkills'])->name('job-roles.skills.update');
+        Route::get('/bloom-skills', [JobRoleController::class, 'catalogSkills'])->name('bloom-skills.index');
+        Route::post('/bloom-skills', [JobRoleController::class, 'storeCatalogSkill'])->name('bloom-skills.store');
+        Route::get('/bloom-skills/{skill}', fn () => redirect()->route('admin.bloom-skills.index'));
+        Route::get('/bloom-skills/{skill}/edit', [JobRoleController::class, 'editCatalogSkill'])
+            ->missing(fn () => redirect()->route('admin.bloom-skills.index')->with('error', 'ไม่พบทักษะในคลัง Bloom'))
+            ->name('bloom-skills.edit');
+        Route::put('/bloom-skills/{skill}', [JobRoleController::class, 'updateCatalogSkill'])->name('bloom-skills.update');
+        Route::delete('/bloom-skills/{skill}', [JobRoleController::class, 'destroyCatalogSkill'])
+            ->missing(fn () => redirect()->route('admin.bloom-skills.index')->with('error', 'ไม่พบทักษะในคลัง Bloom'))
+            ->name('bloom-skills.destroy');
+        Route::get('/job-roles/{jobRole}/catalog-skills', [JobRoleController::class, 'catalogSkills'])->name('job-roles.catalog-skills.index');
+        Route::post('/job-roles/{jobRole}/catalog-skills', [JobRoleController::class, 'storeCatalogSkill'])->name('job-roles.catalog-skills.store');
 
         // การนำเข้าบัญชีผู้ใช้ CSV (F01)
         Route::get('/users/import', [UserImportController::class, 'index'])->name('users.import');
