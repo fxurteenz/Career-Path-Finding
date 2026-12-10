@@ -11,6 +11,7 @@ use App\Http\Requests\Admin\UpdateCourseRequest;
 use App\Models\Course;
 use App\Models\Skill;
 use App\Models\User;
+use App\Services\CourseGradeService;
 use App\Services\CourseImportService;
 use App\Services\CourseService;
 use Illuminate\Contracts\View\View;
@@ -26,6 +27,7 @@ class CourseController extends Controller
     public function __construct(
         private readonly CourseService $courseService,
         private readonly CourseImportService $courseImportService,
+        private readonly CourseGradeService $courseGradeService,
     ) {}
 
     /**
@@ -61,9 +63,9 @@ class CourseController extends Controller
     }
 
     /**
-     * แสดงหน้ารายละเอียดรายวิชา พร้อมเมนูแก้ไข ลบ ผูกทักษะ และอาจารย์ผู้สอน
+     * แสดงหน้ารายละเอียดรายวิชา พร้อมเมนูแก้ไข ลบ ผูกทักษะ อาจารย์ผู้สอน และผลการเรียนนักศึกษา
      */
-    public function show(Course $course): View
+    public function show(Request $request, Course $course): View
     {
         $course->load(['skills', 'instructors', 'courseSkillMaps.skill']);
 
@@ -77,10 +79,19 @@ class CourseController extends Controller
             ->orderBy('email')
             ->get();
 
+        $gradeSearch = $request->string('grade_search')->toString();
+        $gradeRecords = $this->courseGradeService->listCourseGrades($course, $gradeSearch);
+        $filterOptions = $this->courseGradeService->getAvailableFilterOptions();
+
         return view('admin.courses.show', [
             'course' => $course,
             'allSkills' => $allSkills,
             'facultyUsers' => $facultyUsers,
+            'gradeRecords' => $gradeRecords,
+            'gradeSearch' => $gradeSearch,
+            'availableYears' => $filterOptions['year_levels'],
+            'availableSections' => $filterOptions['sections'],
+            'allowedGrades' => CourseGradeService::ALLOWED_GRADES,
         ]);
     }
 

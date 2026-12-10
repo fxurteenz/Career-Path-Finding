@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\CourseGradeController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\FacultyController as AdminFacultyController;
 use App\Http\Controllers\Admin\StudentController as AdminStudentController;
@@ -118,5 +119,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
         Route::put('/courses/{course}', [CourseController::class, 'update'])->name('courses.update');
         Route::delete('/courses/{course}', [CourseController::class, 'destroy'])->name('courses.destroy');
+
+        // การนำเข้าและจัดการผลการเรียนรายวิชา (F04)
+        Route::get('/courses/{course}/grades/template', [CourseGradeController::class, 'downloadTemplate'])->name('courses.grades.template');
+        Route::post('/courses/{course}/grades/import/preview', [CourseGradeController::class, 'preview'])->name('courses.grades.preview');
+        Route::put('/courses/{course}/grades/{gradeRecord}', [CourseGradeController::class, 'update'])->name('courses.grades.update');
+        Route::delete('/courses/{course}/grades/{gradeRecord}', [CourseGradeController::class, 'destroy'])->name('courses.grades.destroy');
     });
 });

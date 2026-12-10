@@ -6,13 +6,20 @@
             'level_cap' => (string) $m->level_cap,
         ])->values()->all();
         $initialInstructors = $course->instructors->pluck('id')->map(fn ($id) => (string) $id)->values()->all();
-        $hasEditErrors = $errors->any();
+        $hasEditErrors = $errors->hasAny([
+            'course_code', 'name_th', 'name_en', 'credit', 'curriculum_year',
+            'prerequisites', 'instructor_ids', 'skill_mappings',
+        ]);
     @endphp
 
     <div x-data="{
             showEditModal: {{ $hasEditErrors ? 'true' : 'false' }},
             showConfirmEditModal: false,
             showDeleteModal: false,
+            showConfirmGradeEditModal: false,
+            showConfirmGradeDeleteModal: false,
+            gradeEditTarget: { url: '', studentName: '', studentCode: '', oldGrade: '', newGrade: '' },
+            gradeDeleteTarget: { url: '', studentName: '', studentCode: '' },
             toastVisible: {{ session('toast_success') || session('toast_error') ? 'true' : 'false' }},
             toastType: '{{ session('toast_error') ? 'error' : 'success' }}',
             toastMessage: @js(session('toast_success') ?? session('toast_error') ?? ''),
@@ -31,6 +38,24 @@
             submitEditForm() {
                 this.showConfirmEditModal = false;
                 this.$refs.editCourseForm.submit();
+            },
+            openGradeEditConfirm(url, studentName, studentCode, oldGrade, newGrade) {
+                this.gradeEditTarget = { url, studentName, studentCode, oldGrade, newGrade };
+                this.showConfirmGradeEditModal = true;
+            },
+            submitGradeEdit() {
+                this.showConfirmGradeEditModal = false;
+                this.$refs.gradeEditForm.action = this.gradeEditTarget.url;
+                this.$refs.gradeEditForm.submit();
+            },
+            openGradeDeleteConfirm(url, studentName, studentCode) {
+                this.gradeDeleteTarget = { url, studentName, studentCode };
+                this.showConfirmGradeDeleteModal = true;
+            },
+            submitGradeDelete() {
+                this.showConfirmGradeDeleteModal = false;
+                this.$refs.gradeDeleteForm.action = this.gradeDeleteTarget.url;
+                this.$refs.gradeDeleteForm.submit();
             }
         }">
 
@@ -188,6 +213,227 @@
                 @endif
             </div>
         </div>
+
+        {{-- ส่วนที่ 2: นำเข้าผลการเรียนประจำภาคเรียนของวิชานี้ (CSV Grade Import) --}}
+        <div class="mt-8 bg-surface rounded-2xl border border-border p-6 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-border">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">F04 Grade Import</span>
+                        <span class="text-xs text-muted">เฉพาะรายวิชา {{ $course->course_code }}</span>
+                    </div>
+                    <h2 class="text-base font-bold text-foreground">นำเข้าผลการเรียนนักศึกษาประจำภาคเรียน (CSV)</h2>
+                    <p class="text-xs text-muted mt-0.5">
+                        ดาวน์โหลดรายชื่อนักศึกษาที่ยังไม่มีเกรดในวิชานี้ไปกรอกเกรด แล้วอัปโหลดกลับมาเพื่อตรวจสอบก่อนบันทึก (สถานะเริ่มต้น: รอยืนยันโดยอาจารย์)
+                    </p>
+                </div>
+
+                {{-- ฟอร์มกรองและดาวน์โหลดไฟล์ CSV รายชื่อนักศึกษาที่ยังไม่มีเกรด --}}
+                <form action="{{ route('admin.courses.grades.template', $course) }}" method="GET"
+                    class="flex flex-wrap items-center gap-2 text-xs shrink-0">
+                    <select name="year_level"
+                        class="px-3 py-2 rounded-xl border border-border bg-canvas text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
+                        <option value="">ทุกชั้นปี</option>
+                        @foreach ($availableYears as $year)
+                            <option value="{{ $year }}">ชั้นปีที่ {{ $year }}</option>
+                        @endforeach
+                    </select>
+
+                    <select name="section"
+                        class="px-3 py-2 rounded-xl border border-border bg-canvas text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
+                        <option value="">ทุกหมู่เรียน</option>
+                        @foreach ($availableSections as $sec)
+                            <option value="{{ $sec }}">หมู่ {{ $sec }}</option>
+                        @endforeach
+                    </select>
+
+                    <button type="submit"
+                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-light text-primary font-semibold hover:bg-primary-hover hover:text-white transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        <span>ดาวน์โหลด CSV นักศึกษาที่ยังไม่มีเกรด</span>
+                    </button>
+                </form>
+            </div>
+
+            {{-- ฟอร์มอัปโหลดไฟล์ CSV ผลการเรียน --}}
+            <form action="{{ route('admin.courses.grades.preview', $course) }}" method="POST" enctype="multipart/form-data"
+                x-data="{ gradeFileName: '' }" class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-end text-xs">
+                @csrf
+
+                <div class="lg:col-span-2">
+                    <label class="block font-semibold text-foreground mb-1.5">ภาคเรียน <span class="text-rose-500">*</span></label>
+                    <select name="semester" required
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-border bg-canvas text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
+                        <option value="1" @selected(old('semester', '1') == '1')>ภาคเรียนที่ 1</option>
+                        <option value="2" @selected(old('semester') == '2')>ภาคเรียนที่ 2</option>
+                        <option value="3" @selected(old('semester') == '3')>ภาคเรียนที่ 3 (ฤดูร้อน)</option>
+                    </select>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <label class="block font-semibold text-foreground mb-1.5">ปีการศึกษา (พ.ศ.) <span class="text-rose-500">*</span></label>
+                    <input type="text" name="academic_year" value="{{ old('academic_year', '2567') }}" required maxlength="10" placeholder="เช่น 2567"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-border bg-canvas text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30">
+                </div>
+
+                <div class="lg:col-span-5">
+                    <label class="block font-semibold text-foreground mb-1.5">เลือกไฟล์ CSV ผลการเรียน <span class="text-rose-500">*</span></label>
+                    <label class="flex items-center justify-between gap-3 px-4 py-2 rounded-xl border border-dashed border-border hover:border-primary/60 bg-canvas cursor-pointer transition-colors">
+                        <input type="file" name="file" accept=".csv,.txt" required
+                            @change="gradeFileName = $event.target.files[0]?.name ?? ''" class="hidden">
+                        <span class="truncate text-muted" x-text="gradeFileName !== '' ? gradeFileName : 'คลิกเพื่อเลือกไฟล์ .csv (คอลัมน์ student_code, first_name, last_name, grade)'"></span>
+                        <span class="shrink-0 px-3 py-1 rounded-full bg-primary/10 text-primary font-semibold">เลือกไฟล์</span>
+                    </label>
+                </div>
+
+                <div class="lg:col-span-3 flex justify-end">
+                    <button type="submit"
+                        class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-white font-semibold hover:bg-primary-hover shadow-xs transition-colors cursor-pointer">
+                        <span>ตรวจสอบข้อมูลเกรด (Preview)</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+                </div>
+
+                @if ($errors->hasAny(['semester', 'academic_year', 'file']))
+                    <div class="lg:col-span-12 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 space-y-1">
+                        @foreach (['semester', 'academic_year', 'file'] as $field)
+                            @error($field)
+                                <div>• {{ $message }}</div>
+                            @enderror
+                        @endforeach
+                    </div>
+                @endif
+            </form>
+        </div>
+
+        {{-- ส่วนที่ 3: รายชื่อนักศึกษาที่เรียนวิชานี้และแก้ไขเกรดรายบุคคล --}}
+        <div class="mt-8 bg-surface rounded-2xl border border-border shadow-xs overflow-hidden">
+            <div class="p-6 border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-base font-bold text-foreground">รายชื่อนักศึกษาที่มีผลการเรียนในรายวิชานี้</h2>
+                    <p class="text-xs text-muted mt-0.5">
+                        ทั้งหมด {{ $gradeRecords->total() }} คน — สามารถปรับแก้เกรดรายบุคคลได้โดยตรง (เมื่อเปลี่ยนเกรด ระบบจะปรับสถานะเป็นรอยืนยันใหม่)
+                    </p>
+                </div>
+
+                <form action="{{ route('admin.courses.show', $course) }}" method="GET" class="flex items-center gap-2 text-xs">
+                    <input type="text" name="grade_search" value="{{ $gradeSearch }}" placeholder="ค้นหารหัส 12 หลัก หรือชื่อ..."
+                        class="px-3.5 py-2 rounded-xl border border-border bg-canvas text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 w-56">
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl bg-foreground text-white font-semibold hover:opacity-90 cursor-pointer">
+                        ค้นหา
+                    </button>
+                    @if ($gradeSearch !== '')
+                        <a href="{{ route('admin.courses.show', $course) }}"
+                            class="px-3 py-2 rounded-xl border border-border text-muted hover:text-foreground">
+                            ล้างค่า
+                        </a>
+                    @endif
+                </form>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-canvas/70 border-b border-border text-muted uppercase tracking-wider text-[11px]">
+                            <th class="py-3.5 px-5 font-semibold">รหัสนักศึกษา</th>
+                            <th class="py-3.5 px-4 font-semibold">ชื่อ - นามสกุล</th>
+                            <th class="py-3.5 px-4 font-semibold text-center">ชั้นปี / หมู่</th>
+                            <th class="py-3.5 px-4 font-semibold text-center">ภาคเรียน / ปี</th>
+                            <th class="py-3.5 px-4 font-semibold text-center">สถานะ</th>
+                            <th class="py-3.5 px-4 font-semibold">เกรด</th>
+                            <th class="py-3.5 px-5 font-semibold text-right">จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-border">
+                        @forelse ($gradeRecords as $record)
+                            @php
+                                $student = $record->student;
+                                $studentFullName = trim(($student?->first_name ?? '').' '.($student?->last_name ?? ''));
+                                $statusBadge = match ($record->status) {
+                                    'verified' => ['label' => 'ยืนยันแล้ว', 'class' => 'bg-emerald-100 text-emerald-800'],
+                                    'rejected' => ['label' => 'ปฏิเสธ', 'class' => 'bg-rose-100 text-rose-800'],
+                                    default => ['label' => 'รอยืนยัน', 'class' => 'bg-amber-100 text-amber-800'],
+                                };
+                            @endphp
+                            <tr x-data="{ selectedGrade: @js($record->grade) }" class="hover:bg-canvas/40 transition-colors">
+                                <td class="py-3.5 px-5 font-mono font-bold text-primary whitespace-nowrap">
+                                    {{ $student?->student_code ?? '-' }}
+                                </td>
+                                <td class="py-3.5 px-4 font-semibold text-foreground">
+                                    {{ $studentFullName !== '' ? $studentFullName : '-' }}
+                                </td>
+                                <td class="py-3.5 px-4 text-center text-muted whitespace-nowrap">
+                                    ปี {{ $student?->year_level ?? '-' }}
+                                    @if (! empty($student?->section))
+                                        / หมู่ {{ $student->section }}
+                                    @endif
+                                </td>
+                                <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                                    {{ $record->semester }}/{{ $record->academic_year }}
+                                </td>
+                                <td class="py-3.5 px-4 text-center whitespace-nowrap">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $statusBadge['class'] }}">
+                                        {{ $statusBadge['label'] }}
+                                    </span>
+                                </td>
+                                <td class="py-3.5 px-4">
+                                    <div class="flex items-center gap-2">
+                                        <select x-model="selectedGrade"
+                                            class="px-2.5 py-1.5 rounded-lg border border-border bg-canvas text-foreground font-bold focus:outline-none focus:ring-2 focus:ring-primary/30">
+                                            @foreach ($allowedGrades as $gradeOption)
+                                                <option value="{{ $gradeOption }}">{{ $gradeOption }}</option>
+                                            @endforeach
+                                        </select>
+                                        <button type="button"
+                                            @click="openGradeEditConfirm(@js(route('admin.courses.grades.update', [$course, $record])), @js($studentFullName), @js($student?->student_code ?? ''), @js($record->grade), selectedGrade)"
+                                            :disabled="selectedGrade === @js($record->grade)"
+                                            class="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-primary text-white hover:bg-primary-hover disabled:bg-muted/30 disabled:cursor-not-allowed transition-colors cursor-pointer">
+                                            บันทึก
+                                        </button>
+                                    </div>
+                                </td>
+                                <td class="py-3.5 px-5 text-right whitespace-nowrap">
+                                    <button type="button"
+                                        @click="openGradeDeleteConfirm(@js(route('admin.courses.grades.destroy', [$course, $record])), @js($studentFullName), @js($student?->student_code ?? ''))"
+                                        class="px-3 py-1.5 rounded-full text-[11px] font-semibold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer">
+                                        ลบออกจากวิชา
+                                    </button>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="py-10 text-center text-muted">
+                                    ยังไม่มีรายชื่อนักศึกษาที่มีผลการเรียนในรายวิชานี้
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+
+            @if ($gradeRecords->hasPages())
+                <div class="p-4 border-t border-border">
+                    {{ $gradeRecords->links() }}
+                </div>
+            @endif
+        </div>
+
+        {{-- ฟอร์มซ่อนสำหรับส่งคำสั่งแก้ไข/ลบเกรดรายบุคคล --}}
+        <form x-ref="gradeEditForm" method="POST" class="hidden">
+            @csrf
+            @method('PUT')
+            <input type="hidden" name="grade" :value="gradeEditTarget.newGrade">
+        </form>
+
+        <form x-ref="gradeDeleteForm" method="POST" class="hidden">
+            @csrf
+            @method('DELETE')
+        </form>
 
         {{-- Modal แก้ไขรายวิชา (รวม Prerequisites, ผู้สอน, และทักษะ) --}}
         <div x-show="showEditModal" x-cloak
@@ -368,6 +614,56 @@
                         ยืนยันลบรายวิชา
                     </button>
                 </form>
+            </div>
+        </div>
+
+        {{-- Modal ยืนยันการแก้ไขเกรดรายบุคคล --}}
+        <div x-show="showConfirmGradeEditModal" x-cloak
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+            <div @click.away="showConfirmGradeEditModal = false"
+                class="bg-surface rounded-2xl border border-border max-w-md w-full p-6 shadow-xl">
+                <h3 class="text-base font-bold text-foreground mb-2">ยืนยันการแก้ไขเกรด</h3>
+                <p class="text-xs text-muted leading-relaxed mb-5">
+                    ต้องการเปลี่ยนเกรดของ <span class="font-bold text-foreground" x-text="gradeEditTarget.studentName"></span>
+                    (<span class="font-mono" x-text="gradeEditTarget.studentCode"></span>)
+                    จาก <span class="font-bold text-foreground" x-text="gradeEditTarget.oldGrade"></span>
+                    เป็น <span class="font-bold text-primary" x-text="gradeEditTarget.newGrade"></span> ใช่หรือไม่?
+                    <span class="block mt-2 text-amber-700">หมายเหตุ: สถานะผลการเรียนจะปรับเป็น "รอยืนยัน" เพื่อให้อาจารย์ประจำวิชากดยืนยันใน F02</span>
+                </p>
+                <div class="flex justify-end gap-2 text-xs">
+                    <button type="button" @click="showConfirmGradeEditModal = false"
+                        class="px-4 py-2 rounded-full border border-border text-muted hover:text-foreground cursor-pointer">
+                        ยกเลิก
+                    </button>
+                    <button type="button" @click="submitGradeEdit()"
+                        class="px-5 py-2 rounded-full bg-primary text-white font-semibold hover:bg-primary-hover cursor-pointer">
+                        ยืนยันแก้ไขเกรด
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {{-- Modal ยืนยันการลบผลการเรียนรายบุคคล --}}
+        <div x-show="showConfirmGradeDeleteModal" x-cloak
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+            <div @click.away="showConfirmGradeDeleteModal = false"
+                class="bg-surface rounded-2xl border border-border max-w-md w-full p-6 shadow-xl">
+                <h3 class="text-base font-bold text-rose-700 mb-2">ยืนยันการลบผลการเรียนออกจากวิชา</h3>
+                <p class="text-xs text-muted leading-relaxed mb-5">
+                    ต้องการลบข้อมูลผลการเรียนของ <span class="font-bold text-foreground" x-text="gradeDeleteTarget.studentName"></span>
+                    (<span class="font-mono" x-text="gradeDeleteTarget.studentCode"></span>)
+                    ออกจากรายวิชา {{ $course->course_code }} ใช่หรือไม่?
+                </p>
+                <div class="flex justify-end gap-2 text-xs">
+                    <button type="button" @click="showConfirmGradeDeleteModal = false"
+                        class="px-4 py-2 rounded-full border border-border text-muted hover:text-foreground cursor-pointer">
+                        ยกเลิก
+                    </button>
+                    <button type="button" @click="submitGradeDelete()"
+                        class="px-5 py-2 rounded-full bg-rose-600 text-white font-semibold hover:bg-rose-700 cursor-pointer">
+                        ยืนยันลบข้อมูล
+                    </button>
+                </div>
             </div>
         </div>
 
